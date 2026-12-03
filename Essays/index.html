@@ -19,12 +19,21 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 #app{position:relative;min-height:100vh}
 
 /* ---------- dashboard ---------- */
-.dash-top{display:flex;align-items:center;justify-content:space-between;padding:20px 32px;background:#fff;border-bottom:1px solid var(--line)}
+.dash-top{display:flex;align-items:center;justify-content:space-between;padding:20px 32px 20px 44px;background:#fff;border-bottom:1px solid var(--line)}
 .brand{font-weight:600;font-size:20px;letter-spacing:-.02em}
 .lang{display:flex;gap:4px;background:#f2f2f2;padding:4px;border-radius:12px}
 .lang button{padding:6px 12px;border-radius:9px;font-size:13px;font-weight:500;color:#777}
 .lang button.on{background:#fff;color:#111;box-shadow:0 1px 3px rgba(0,0,0,.08)}
-.dash{max-width:1040px;margin:0 auto;padding:48px 32px 80px}
+.shell{display:flex;align-items:flex-start;min-height:calc(100vh - 69px)}
+.side{width:248px;flex:none;position:sticky;top:0;align-self:flex-start;max-height:100vh;overflow:auto;padding:16px 16px 32px 20px;display:flex;flex-direction:column;gap:2px}
+.side a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;font-size:15px;font-weight:500;color:#555;text-decoration:none;transition:.12s}
+.side a:hover{background:#ececec;color:#111}
+.side a.on{background:#fff;color:#111;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.side a .si{width:22px;text-align:center;font-size:16px;flex:none}
+.side hr{border:0;border-top:1px solid #e6e6e6;margin:10px 4px}
+.ib.menu-btn{display:none;margin-right:6px}
+.scrim{display:none}
+.dash{flex:1;min-width:0;max-width:1040px;margin:0 auto;padding:40px 32px 80px}
 .sec-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
 .sec-head h2{margin:0;font-size:20px;font-weight:500}
 .add-btn{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border:1px solid #e4e4e4;border-radius:14px;background:#fff;color:#6b6b6b;font-size:16px;font-weight:500;transition:.15s}
@@ -119,6 +128,13 @@ button.crumb:hover{background:#f4f4f4;color:#111}
 
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes pop{from{opacity:0;transform:translateY(6px) scale(.98)}to{opacity:1;transform:none}}
+@media (max-width:860px){
+  .ib.menu-btn{display:grid}
+  .dash-top{padding:14px 16px}
+  .side{position:fixed;left:0;top:0;bottom:0;align-self:stretch;z-index:50;background:#f5f5f5;transform:translateX(-102%);transition:transform .2s;width:272px;max-height:none;padding-top:20px;box-shadow:0 0 40px rgba(0,0,0,.18)}
+  .shell.open .side{transform:none}
+  .shell.open .scrim{display:block;position:fixed;inset:0;background:rgba(10,10,10,.35);z-index:45}
+}
 @media (max-width:720px){
   .dash{padding:28px 16px 60px}
   .dash-top{padding:14px 16px}
@@ -143,7 +159,7 @@ button.crumb:hover{background:#f4f4f4;color:#111}
    ========================================================= */
 const I18N = {
   en: {
-    brand: "Chetta", pageTitle: "Essay Drafts", essays: "Essays", addEssay: "Add essay",
+    brand: "Chetta", pageTitle: "Essay Drafts", nav_home: "Home", nav_universities: "Universities", nav_scholarships: "Scholarships", nav_interviews: "Interviews", nav_activities: "Activities", nav_truecost: "True Cost", nav_studentprofiles: "Student Profiles", nav_ai: "Profile Analyzer", nav_practice: "SAT Prep", nav_extracurriculars: "Extracurriculars", nav_essays: "Essays", nav_pricing: "Pricing", nav_feedback: "Feedback", menu: "Menu", essays: "Essays", addEssay: "Add essay",
     noEssays: "No essays yet. Press “Add essay” to start your first draft.",
     chooseType: "Choose an essay type", choosePrompt: "Choose a prompt", search: "Search…", noMatches: "No prompts match your search.",
     grp_background: "Background and identity", grp_challenges: "Challenges and circumstances", grp_growth: "Growth and reflection", grp_curiosity: "Curiosity and interests", grp_choice: "Your own topic", openEssay: "Open essay", close: "Close", back: "Back",
@@ -159,7 +175,7 @@ const I18N = {
     type_ucas: "UCAS Personal Essay", type_mit: "MIT Short Answer Essays"
   },
   uz: {
-    brand: "Chetta", pageTitle: "Esse qoralamalari", essays: "Esselar", addEssay: "Esse qo'shish",
+    brand: "Chetta", pageTitle: "Esse qoralamalari", nav_home: "Bosh sahifa", nav_universities: "Universitetlar", nav_scholarships: "Stipendiyalar", nav_interviews: "Intervyular", nav_activities: "Faoliyatlar", nav_truecost: "Haqiqiy xarajat", nav_studentprofiles: "Talaba profillari", nav_ai: "Profil Tahlilchisi", nav_practice: "SAT Tayyorgarlik", nav_extracurriculars: "Qo'shimcha faoliyat", nav_essays: "Esselar", nav_pricing: "Narxlar", nav_feedback: "Fikr-mulohaza", menu: "Menyu", essays: "Esselar", addEssay: "Esse qo'shish",
     noEssays: "Hozircha esselar yo'q. Birinchi qoralamani boshlash uchun “Esse qo'shish” tugmasini bosing.",
     chooseType: "Esse turini tanlang", choosePrompt: "Savolni tanlang", search: "Qidirish…", noMatches: "Qidiruv bo'yicha hech narsa topilmadi.",
     grp_background: "Kelib chiqish va o'ziga xoslik", grp_challenges: "Qiyinchiliklar va sharoitlar", grp_growth: "O'sish va mulohaza", grp_curiosity: "Qiziqishlar va ishtiyoq", grp_choice: "O'zingiz tanlagan mavzu", openEssay: "Esseni ochish", close: "Yopish", back: "Orqaga",
@@ -175,7 +191,7 @@ const I18N = {
     type_ucas: "UCAS Personal Essay", type_mit: "MIT Short Answer Essays"
   },
   ru: {
-    brand: "Chetta", pageTitle: "Черновики эссе", essays: "Эссе", addEssay: "Добавить эссе",
+    brand: "Chetta", pageTitle: "Черновики эссе", nav_home: "Главная", nav_universities: "Университеты", nav_scholarships: "Стипендии", nav_interviews: "Интервью", nav_activities: "Активности", nav_truecost: "Реальная стоимость", nav_studentprofiles: "Профили студентов", nav_ai: "Анализатор профиля", nav_practice: "Подготовка к SAT", nav_extracurriculars: "Внеучебная деятельность", nav_essays: "Эссе", nav_pricing: "Тарифы", nav_feedback: "Обратная связь", menu: "Меню", essays: "Эссе", addEssay: "Добавить эссе",
     noEssays: "Пока нет эссе. Нажмите «Добавить эссе», чтобы начать первый черновик.",
     chooseType: "Выберите тип эссе", choosePrompt: "Выберите вопрос", search: "Поиск…", noMatches: "Ничего не найдено.",
     grp_background: "Происхождение и идентичность", grp_challenges: "Трудности и обстоятельства", grp_growth: "Рост и размышления", grp_curiosity: "Любопытство и интересы", grp_choice: "Своя тема", openEssay: "Открыть эссе", close: "Закрыть", back: "Назад",
@@ -398,21 +414,40 @@ function renderDashboard() {
   const list = store.essays.slice().sort((a, b) => b.updated - a.updated);
   app.innerHTML = `
     <header class="dash-top">
-      <div class="brand">${t("brand")}</div>
+      <div style="display:flex;align-items:center"><button class="ib menu-btn" id="menuBtn" aria-label="${esc(t("menu"))}" title="${esc(t("menu"))}"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="brand">${t("brand")}</div></div>
       <div class="lang" role="group" aria-label="${esc(t("language"))}">
         ${["en", "uz", "ru"].map(l => `<button data-l="${l}" class="${l === lang ? "on" : ""}">${l.toUpperCase()}</button>`).join("")}
       </div>
     </header>
+    <div class="shell" id="shell">
+    <div class="scrim" id="scrim"></div>
+    <nav class="side" aria-label="Main">${sideHtml()}</nav>
     <main class="dash">
       <div class="sec-head">
         <h2>${t("essays")}</h2>
         <button class="add-btn" id="addBtn">${ICON.plus}<span>${t("addEssay")}</span></button>
       </div>
       ${list.length ? `<div class="grid">${list.map(cardHtml).join("")}</div>` : `<div class="empty">${t("noEssays")}</div>`}
-    </main>`;
+    </main>
+    </div>`;
+  const shell = $("#shell");
+  $("#menuBtn").onclick = () => shell.classList.toggle("open");
+  $("#scrim").onclick = () => shell.classList.remove("open");
   app.querySelectorAll(".lang button").forEach(b => b.onclick = () => setLang(b.dataset.l));
   $("#addBtn").onclick = openPicker;
   app.querySelectorAll(".card").forEach(c => c.onclick = () => { location.hash = "#/essay/" + c.dataset.id; });
+}
+const NAV = [
+  ["/", "🏠", "home"], ["/Universities/", "🏛️", "universities"], ["/Scholarships/", "🎓", "scholarships"],
+  ["/Interviews/", "🎤", "interviews"], ["/Activities/", "🧭", "activities"], ["/TrueCost/", "💰", "truecost"],
+  ["/StudentProfiles/", "👥", "studentprofiles"], "hr",
+  ["/ProfileAnalyzer/", "✦", "ai"], ["/SatPrep/", "📝", "practice"], ["/Extracurriculars/", "🏅", "extracurriculars"],
+  ["/Essays/", "✍️", "essays", true], "hr",
+  ["/Pricing/", "💳", "pricing"], ["/Feedback/", "💬", "feedback"]
+];
+function sideHtml() {
+  return NAV.map(n => n === "hr" ? "<hr>" :
+    `<a href="${n[0]}" class="${n[3] ? "on" : ""}"${n[3] ? ' aria-current="page"' : ""}><span class="si">${n[1]}</span><span>${esc(t("nav_" + n[2]))}</span></a>`).join("");
 }
 function cardHtml(e) {
   const T = TYPES[e.type];
