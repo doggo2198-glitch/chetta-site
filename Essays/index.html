@@ -26,10 +26,9 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 .lang button.on{background:#fff;color:#111;box-shadow:0 1px 3px rgba(0,0,0,.08)}
 .shell{display:flex;align-items:flex-start;min-height:calc(100vh - 69px)}
 .side{width:248px;flex:none;position:sticky;top:0;align-self:flex-start;max-height:100vh;overflow:auto;padding:16px 16px 32px 20px;display:flex;flex-direction:column;gap:2px}
-.side a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;font-size:15px;font-weight:500;color:#555;text-decoration:none;transition:.12s}
+.side a{display:flex;align-items:center;padding:10px 14px;border-radius:12px;font-size:15px;font-weight:500;color:#555;text-decoration:none;transition:.12s}
 .side a:hover{background:#ececec;color:#111}
 .side a.on{background:#fff;color:#111;box-shadow:0 1px 3px rgba(0,0,0,.06)}
-.side a .si{width:22px;text-align:center;font-size:16px;flex:none}
 .side hr{border:0;border-top:1px solid #e6e6e6;margin:10px 4px}
 .ib.menu-btn{display:none;margin-right:6px}
 .scrim{display:none}
@@ -438,16 +437,16 @@ function renderDashboard() {
   app.querySelectorAll(".card").forEach(c => c.onclick = () => { location.hash = "#/essay/" + c.dataset.id; });
 }
 const NAV = [
-  ["/", "🏠", "home"], ["/Universities/", "🏛️", "universities"], ["/Scholarships/", "🎓", "scholarships"],
-  ["/Interviews/", "🎤", "interviews"], ["/Activities/", "🧭", "activities"], ["/TrueCost/", "💰", "truecost"],
-  ["/StudentProfiles/", "👥", "studentprofiles"], "hr",
-  ["/ProfileAnalyzer/", "✦", "ai"], ["/SatPrep/", "📝", "practice"], ["/Extracurriculars/", "🏅", "extracurriculars"],
-  ["/Essays/", "✍️", "essays", true], "hr",
-  ["/Pricing/", "💳", "pricing"], ["/Feedback/", "💬", "feedback"]
+  ["/", "home"], ["/Universities/", "universities"], ["/Scholarships/", "scholarships"],
+  ["/Interviews/", "interviews"], ["/Activities/", "activities"], ["/TrueCost/", "truecost"],
+  ["/StudentProfiles/", "studentprofiles"], "hr",
+  ["/ProfileAnalyzer/", "ai"], ["/SatPrep/", "practice"], ["/Extracurriculars/", "extracurriculars"],
+  ["/Essays/", "essays", true], "hr",
+  ["/Pricing/", "pricing"], ["/Feedback/", "feedback"]
 ];
 function sideHtml() {
   return NAV.map(n => n === "hr" ? "<hr>" :
-    `<a href="${n[0]}" class="${n[3] ? "on" : ""}"${n[3] ? ' aria-current="page"' : ""}><span class="si">${n[1]}</span><span>${esc(t("nav_" + n[2]))}</span></a>`).join("");
+    `<a href="${n[0]}" class="${n[2] ? "on" : ""}"${n[2] ? ' aria-current="page"' : ""}>${esc(t("nav_" + n[1]))}</a>`).join("");
 }
 function cardHtml(e) {
   const T = TYPES[e.type];
