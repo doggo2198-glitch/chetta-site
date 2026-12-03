@@ -29,7 +29,14 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 .side a{display:flex;align-items:center;padding:10px 14px;border-radius:12px;font-size:15px;font-weight:500;color:#555;text-decoration:none;transition:.12s}
 .side a:hover{background:#ececec;color:#111}
 .side a.on{background:#fff;color:#111;box-shadow:0 1px 3px rgba(0,0,0,.06)}
-.side hr{border:0;border-top:1px solid #e6e6e6;margin:10px 4px}
+.side .grp{display:flex;align-items:center;justify-content:space-between;width:100%;padding:10px 14px;border-radius:12px;font-size:15px;font-weight:500;color:#555;text-align:left;transition:.12s}
+.side .grp:hover{background:#ececec;color:#111}
+.side .grp.has-on{color:#111}
+.side .grp svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .18s;flex:none}
+.side .grp[aria-expanded="true"] svg{transform:rotate(180deg)}
+.side .sub{display:none;flex-direction:column;gap:2px;margin:2px 0 6px 14px;padding-left:10px;border-left:1.5px solid #e4e4e4}
+.side .sub.open{display:flex}
+.side .sub a{padding:8px 12px;font-size:14.5px}
 .ib.menu-btn{display:none;margin-right:6px}
 .scrim{display:none}
 .dash{flex:1;min-width:0;max-width:1040px;margin:0 auto;padding:40px 32px 80px}
@@ -158,7 +165,7 @@ button.crumb:hover{background:#f4f4f4;color:#111}
    ========================================================= */
 const I18N = {
   en: {
-    brand: "Chetta", pageTitle: "Essay Drafts", nav_home: "Home", nav_universities: "Universities", nav_scholarships: "Scholarships", nav_interviews: "Interviews", nav_activities: "Activities", nav_truecost: "True Cost", nav_studentprofiles: "Student Profiles", nav_ai: "Profile Analyzer", nav_practice: "SAT Prep", nav_extracurriculars: "Extracurriculars", nav_essays: "Essays", nav_pricing: "Pricing", nav_feedback: "Feedback", menu: "Menu", essays: "Essays", addEssay: "Add essay",
+    brand: "Chetta", pageTitle: "Essay Drafts", nav_home: "Home", nav_universities: "Universities", nav_scholarships: "Scholarships", nav_interviews: "Interviews", nav_activities: "Activities", nav_truecost: "True Cost", nav_studentprofiles: "Student Profiles", nav_ai: "Profile Analyzer", nav_practice: "SAT Prep", nav_extracurriculars: "Extracurriculars", nav_essays: "Essays", nav_pricing: "Pricing", nav_feedback: "Feedback", menu: "Menu", nav_resources: "Resources", nav_tools: "Tools", essays: "Essays", addEssay: "Add essay",
     noEssays: "No essays yet. Press “Add essay” to start your first draft.",
     chooseType: "Choose an essay type", choosePrompt: "Choose a prompt", search: "Search…", noMatches: "No prompts match your search.",
     grp_background: "Background and identity", grp_challenges: "Challenges and circumstances", grp_growth: "Growth and reflection", grp_curiosity: "Curiosity and interests", grp_choice: "Your own topic", openEssay: "Open essay", close: "Close", back: "Back",
@@ -174,7 +181,7 @@ const I18N = {
     type_ucas: "UCAS Personal Essay", type_mit: "MIT Short Answer Essays"
   },
   uz: {
-    brand: "Chetta", pageTitle: "Esse qoralamalari", nav_home: "Bosh sahifa", nav_universities: "Universitetlar", nav_scholarships: "Stipendiyalar", nav_interviews: "Intervyular", nav_activities: "Faoliyatlar", nav_truecost: "Haqiqiy xarajat", nav_studentprofiles: "Talaba profillari", nav_ai: "Profil Tahlilchisi", nav_practice: "SAT Tayyorgarlik", nav_extracurriculars: "Qo'shimcha faoliyat", nav_essays: "Esselar", nav_pricing: "Narxlar", nav_feedback: "Fikr-mulohaza", menu: "Menyu", essays: "Esselar", addEssay: "Esse qo'shish",
+    brand: "Chetta", pageTitle: "Esse qoralamalari", nav_home: "Bosh sahifa", nav_universities: "Universitetlar", nav_scholarships: "Stipendiyalar", nav_interviews: "Intervyular", nav_activities: "Faoliyatlar", nav_truecost: "Haqiqiy xarajat", nav_studentprofiles: "Talaba profillari", nav_ai: "Profil Tahlilchisi", nav_practice: "SAT Tayyorgarlik", nav_extracurriculars: "Qo'shimcha faoliyat", nav_essays: "Esselar", nav_pricing: "Narxlar", nav_feedback: "Fikr-mulohaza", menu: "Menyu", nav_resources: "Resurslar", nav_tools: "Vositalar", essays: "Esselar", addEssay: "Esse qo'shish",
     noEssays: "Hozircha esselar yo'q. Birinchi qoralamani boshlash uchun “Esse qo'shish” tugmasini bosing.",
     chooseType: "Esse turini tanlang", choosePrompt: "Savolni tanlang", search: "Qidirish…", noMatches: "Qidiruv bo'yicha hech narsa topilmadi.",
     grp_background: "Kelib chiqish va o'ziga xoslik", grp_challenges: "Qiyinchiliklar va sharoitlar", grp_growth: "O'sish va mulohaza", grp_curiosity: "Qiziqishlar va ishtiyoq", grp_choice: "O'zingiz tanlagan mavzu", openEssay: "Esseni ochish", close: "Yopish", back: "Orqaga",
@@ -190,7 +197,7 @@ const I18N = {
     type_ucas: "UCAS Personal Essay", type_mit: "MIT Short Answer Essays"
   },
   ru: {
-    brand: "Chetta", pageTitle: "Черновики эссе", nav_home: "Главная", nav_universities: "Университеты", nav_scholarships: "Стипендии", nav_interviews: "Интервью", nav_activities: "Активности", nav_truecost: "Реальная стоимость", nav_studentprofiles: "Профили студентов", nav_ai: "Анализатор профиля", nav_practice: "Подготовка к SAT", nav_extracurriculars: "Внеучебная деятельность", nav_essays: "Эссе", nav_pricing: "Тарифы", nav_feedback: "Обратная связь", menu: "Меню", essays: "Эссе", addEssay: "Добавить эссе",
+    brand: "Chetta", pageTitle: "Черновики эссе", nav_home: "Главная", nav_universities: "Университеты", nav_scholarships: "Стипендии", nav_interviews: "Интервью", nav_activities: "Активности", nav_truecost: "Реальная стоимость", nav_studentprofiles: "Профили студентов", nav_ai: "Анализатор профиля", nav_practice: "Подготовка к SAT", nav_extracurriculars: "Внеучебная деятельность", nav_essays: "Эссе", nav_pricing: "Тарифы", nav_feedback: "Обратная связь", menu: "Меню", nav_resources: "Ресурсы", nav_tools: "Инструменты", essays: "Эссе", addEssay: "Добавить эссе",
     noEssays: "Пока нет эссе. Нажмите «Добавить эссе», чтобы начать первый черновик.",
     chooseType: "Выберите тип эссе", choosePrompt: "Выберите вопрос", search: "Поиск…", noMatches: "Ничего не найдено.",
     grp_background: "Происхождение и идентичность", grp_challenges: "Трудности и обстоятельства", grp_growth: "Рост и размышления", grp_curiosity: "Любопытство и интересы", grp_choice: "Своя тема", openEssay: "Открыть эссе", close: "Закрыть", back: "Назад",
@@ -432,21 +439,36 @@ function renderDashboard() {
   const shell = $("#shell");
   $("#menuBtn").onclick = () => shell.classList.toggle("open");
   $("#scrim").onclick = () => shell.classList.remove("open");
+  shell.querySelectorAll(".grp").forEach(b => b.onclick = () => {
+    const open = b.getAttribute("aria-expanded") !== "true";
+    b.setAttribute("aria-expanded", open);
+    $("#sub-" + b.dataset.g).classList.toggle("open", open);
+    navOpen[b.dataset.g] = open;
+  });
   app.querySelectorAll(".lang button").forEach(b => b.onclick = () => setLang(b.dataset.l));
   $("#addBtn").onclick = openPicker;
   app.querySelectorAll(".card").forEach(c => c.onclick = () => { location.hash = "#/essay/" + c.dataset.id; });
 }
 const NAV = [
-  ["/", "home"], ["/Universities/", "universities"], ["/Scholarships/", "scholarships"],
-  ["/Interviews/", "interviews"], ["/Activities/", "activities"], ["/TrueCost/", "truecost"],
-  ["/StudentProfiles/", "studentprofiles"], "hr",
-  ["/ProfileAnalyzer/", "ai"], ["/SatPrep/", "practice"], ["/Extracurriculars/", "extracurriculars"],
-  ["/Essays/", "essays", true], "hr",
-  ["/Pricing/", "pricing"], ["/Feedback/", "feedback"]
+  { href: "/", key: "home" },
+  { group: "resources", items: [
+    ["/Universities/", "universities"], ["/Scholarships/", "scholarships"], ["/Interviews/", "interviews"],
+    ["/Activities/", "activities"], ["/TrueCost/", "truecost"], ["/StudentProfiles/", "studentprofiles"] ] },
+  { group: "tools", items: [
+    ["/ProfileAnalyzer/", "ai"], ["/SatPrep/", "practice"], ["/Extracurriculars/", "extracurriculars"], ["/Essays/", "essays", true] ] },
+  { href: "/Pricing/", key: "pricing" },
+  { href: "/Feedback/", key: "feedback" }
 ];
+const navOpen = {};
 function sideHtml() {
-  return NAV.map(n => n === "hr" ? "<hr>" :
-    `<a href="${n[0]}" class="${n[2] ? "on" : ""}"${n[2] ? ' aria-current="page"' : ""}>${esc(t("nav_" + n[1]))}</a>`).join("");
+  const link = (h, k, on) => `<a href="${h}" class="${on ? "on" : ""}"${on ? ' aria-current="page"' : ""}>${esc(t("nav_" + k))}</a>`;
+  return NAV.map(n => {
+    if (!n.group) return link(n.href, n.key, false);
+    const hasOn = n.items.some(i => i[2]);
+    const open = n.group in navOpen ? navOpen[n.group] : hasOn;
+    return `<button class="grp${hasOn ? " has-on" : ""}" data-g="${n.group}" aria-expanded="${open}"><span>${esc(t("nav_" + n.group))}</span><svg viewBox="0 0 12 8"><path d="M1 1.5L6 6.5L11 1.5"/></svg></button>
+      <div class="sub${open ? " open" : ""}" id="sub-${n.group}">${n.items.map(i => link(i[0], i[1], i[2])).join("")}</div>`;
+  }).join("");
 }
 function cardHtml(e) {
   const T = TYPES[e.type];
