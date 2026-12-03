@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chetta — Essay Drafts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f5f5; --card:#fff; --ink:#0b0b0b; --muted:#8a8a8a; --line:#ebebeb;
+  --accent:#1eaef2; --accent-soft:#c4e8fb; --accent-bg:#eef9ff; --radius:22px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+#app{position:relative;min-height:100vh}
+
+/* ---------- dashboard ---------- */
+.dash-top{display:flex;align-items:center;justify-content:space-between;padding:20px 32px;background:#fff;border-bottom:1px solid var(--line)}
+.brand{font-weight:600;font-size:20px;letter-spacing:-.02em}
+.lang{display:flex;gap:4px;background:#f2f2f2;padding:4px;border-radius:12px}
+.lang button{padding:6px 12px;border-radius:9px;font-size:13px;font-weight:500;color:#777}
+.lang button.on{background:#fff;color:#111;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.dash{max-width:1040px;margin:0 auto;padding:48px 32px 80px}
+.sec-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+.sec-head h2{margin:0;font-size:20px;font-weight:500}
+.add-btn{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border:1px solid #e4e4e4;border-radius:14px;background:#fff;color:#6b6b6b;font-size:16px;font-weight:500;transition:.15s}
+.add-btn:hover{color:#111;border-color:#cfcfcf;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.add-btn svg{width:18px;height:18px}
+.grid{display:flex;flex-wrap:wrap;gap:32px}
+.card{width:228px;text-align:left;display:block}
+.thumb{position:relative;width:228px;height:160px;background:#f3f3f3;border:2px solid #e8e8e8;border-radius:20px;overflow:hidden;transition:.15s}
+.card:hover .thumb{border-color:#d3d3d3;transform:translateY(-2px)}
+.thumb-ico{position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.85);display:grid;place-items:center;font-size:8px;font-weight:600;color:#999;letter-spacing:-.02em}
+.thumb-page{position:absolute;left:42px;top:34px;width:140px;bottom:0;background:#fff;border:1px solid #ececec;border-bottom:0;border-radius:6px 6px 0 0;padding:16px 14px;display:flex;flex-direction:column;gap:7px}
+.thumb-page i{display:block;height:4px;border-radius:3px;background:#e9e9e9}
+.thumb-page i:nth-child(3n){width:70%}
+.thumb-page i:nth-child(4n){width:85%}
+.card-title{margin:18px 0 14px;font-size:17px;font-weight:500;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:180px}
+.pill{display:inline-block;padding:8px 14px;border-radius:12px;background:#f3f3f3;color:#8a8a8a;font-size:16px}
+.empty{border:2px dashed #e0e0e0;border-radius:20px;padding:44px 24px;text-align:center;color:var(--muted);font-size:16px;line-height:1.6;background:rgba(255,255,255,.5)}
+
+/* ---------- modal ---------- */
+.overlay{position:fixed;inset:0;background:rgba(10,10,10,.38);z-index:40;display:flex;align-items:center;justify-content:center;padding:20px;animation:fade .15s}
+.modal{width:100%;max-width:560px;max-height:92vh;overflow:auto;background:#fff;border-radius:28px;padding:28px;box-shadow:0 30px 80px rgba(0,0,0,.25);animation:pop .18s}
+.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.modal-head h3{margin:0;font-size:20px;font-weight:600}
+.ib{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;color:#555;transition:.12s;position:relative}
+.ib:hover{background:#f3f3f3;color:#111}
+.ib.on{background:#eef9ff;color:var(--accent)}
+.ib svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ib[disabled]{opacity:.35;cursor:not-allowed}
+.list{display:flex;flex-direction:column;gap:14px}
+.row{display:flex;align-items:center;gap:18px;width:100%;text-align:left;padding:18px 20px;border:2px solid var(--line);border-radius:20px;background:#fff;font-size:18px;font-weight:500;transition:.12s}
+.row:hover{border-color:#d6d6d6}
+.row.sel{border-color:var(--accent);background:var(--accent-bg)}
+.row .lbl{flex:1}
+.radio{width:30px;height:30px;border-radius:50%;border:2px solid #dcdcdc;display:grid;place-items:center;flex:none}
+.row.sel .radio{border-color:var(--accent)}
+.row.sel .radio::after{content:"";width:16px;height:16px;border-radius:50%;background:var(--accent)}
+.badge{display:inline-grid;place-items:center;flex:none;border-radius:9px;font-weight:600;letter-spacing:-.03em;line-height:1}
+.primary{margin-top:22px;width:100%;padding:18px;border-radius:18px;background:#0b0b0b;color:#fff;font-size:17px;font-weight:500;transition:.15s}
+.primary:hover{background:#262626}
+.primary[disabled]{background:#d9d9d9;cursor:not-allowed}
+
+.pmodal{max-width:680px;padding:0;display:flex;flex-direction:column;height:min(78vh,680px);overflow:hidden}
+.psearch{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line);flex:none}
+.psearch .sicon{width:22px;height:22px;stroke:#8a8a8a;fill:none;stroke-width:1.8;stroke-linecap:round;flex:none}
+.psearch input{flex:1;min-width:0;border:0;outline:0;font:inherit;font-size:20px;padding:10px 4px;background:none;color:var(--ink)}
+.psearch input::placeholder{color:#8a8a8a}
+.plist{flex:1;overflow:auto;padding:14px 12px 20px}
+.pgroup{padding:14px 12px 10px;font-size:19px;font-weight:500}
+.popt{display:block;width:100%;text-align:left;padding:14px 12px;border-radius:12px;font-size:19px;line-height:1.5}
+.popt.hl{background:#f3f3f3}
+.pempty{padding:40px 12px;text-align:center;color:var(--muted)}
+
+/* ---------- editor ---------- */
+.ed-top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:6px;height:72px;padding:0 20px;background:#fff;box-shadow:0 1px 0 #ececec}
+.crumb{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;font-size:16px;color:#555;min-width:0}
+button.crumb:hover{background:#f4f4f4;color:#111}
+.crumb.static{cursor:default}
+.crumb.c-type{max-width:190px}
+.crumb.c-prompt{max-width:min(36vw,620px)}
+.ell{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.chev{width:20px;height:20px;flex:none;stroke:#999;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin:0 6px}
+.sp{flex:1}
+.tool-sep{width:8px}
+.glyph-b{font-weight:700;font-size:21px}
+.glyph-i{font-style:italic;font-family:Georgia,serif;font-size:22px}
+.glyph-u{text-decoration:underline;text-underline-offset:3px;font-size:20px}
+.ed-main{display:flex;justify-content:center;padding:98px 24px 120px}
+.sheet{width:100%;max-width:1060px;min-height:calc(100vh - 72px - 220px);background:#fff;border-radius:var(--radius);padding:112px clamp(24px,12vw,127px) 56px;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.prompt{margin:0;font-size:clamp(20px,2.4vw,26px);font-weight:500;line-height:1.85;letter-spacing:-.01em}
+.editor{margin-top:44px;min-height:200px;font-size:clamp(18px,2.1vw,24px);line-height:1.7;outline:none;white-space:pre-wrap;word-break:break-word;color:#111}
+.editor:empty::before{content:attr(data-placeholder);color:#8a8a8a;pointer-events:none}
+.sugg{margin-top:auto;padding-top:56px;transition:opacity .2s}
+.sugg.hide{opacity:0;pointer-events:none;height:0;padding:0;overflow:hidden}
+.sugg h3{margin:0 0 18px;font-size:19px;font-weight:500}
+.chips{display:flex;flex-direction:column;gap:16px}
+.chip{width:100%;text-align:left;padding:20px 22px;border:2.5px solid var(--accent-soft);border-radius:18px;color:var(--accent);font-size:clamp(16px,1.9vw,21px);font-weight:500;background:#fff;transition:.12s}
+.chip:hover{background:var(--accent-bg)}
+.chip.on{background:var(--accent-bg);border-color:var(--accent)}
+.statusbar{position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:35;display:flex;align-items:center;gap:18px;padding:16px 28px 14px;background:#fff;border-radius:26px 26px 0 0;box-shadow:0 -2px 16px rgba(0,0,0,.07);color:#8a8a8a;font-size:18px;white-space:nowrap}
+.statusbar i{width:1px;height:24px;background:#e3e3e3}
+
+/* ---------- menu ---------- */
+.menu{position:fixed;z-index:80;min-width:230px;max-width:min(92vw,420px);background:#fff;border:1px solid #ececec;border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.14);padding:8px;animation:pop .12s}
+.menu-item{display:flex;align-items:center;justify-content:space-between;gap:18px;width:100%;text-align:left;padding:11px 14px;border-radius:10px;font-size:15px}
+.menu-item:hover{background:#f4f4f4}
+.menu-item.active{background:var(--accent-bg);color:#0a85c2}
+.menu-item.danger{color:#d13b3b}
+.mi-s{color:#9a9a9a;font-size:13px;flex:none}
+.mi-l{overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#111;color:#fff;padding:12px 20px;border-radius:14px;font-size:14px;z-index:90;animation:fade .15s}
+
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:translateY(6px) scale(.98)}to{opacity:1;transform:none}}
+@media (max-width:720px){
+  .dash{padding:28px 16px 60px}
+  .dash-top{padding:14px 16px}
+  .grid{gap:22px}
+  .ed-top{padding:0 8px;gap:0}
+  .crumb.c-type .ell{display:none}
+  .crumb.c-prompt{max-width:30vw}
+  .ib{width:38px;height:38px}
+  .ed-main{padding:20px 12px 110px}
+  .sheet{padding:40px 22px 32px}
+  .statusbar{font-size:15px;padding:12px 20px 10px;gap:12px}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="layer"></div>
+
+<script>
+/* =========================================================
+   i18n  (EN / UZ / RU)
+   ========================================================= */
+const I18N = {
+  en: {
+    brand: "Chetta", pageTitle: "Essay Drafts", essays: "Essays", addEssay: "Add essay",
+    noEssays: "No essays yet. Press “Add essay” to start your first draft.",
+    chooseType: "Choose an essay type", choosePrompt: "Choose a prompt", search: "Search…", noMatches: "No prompts match your search.",
+    grp_background: "Background and identity", grp_challenges: "Challenges and circumstances", grp_growth: "Growth and reflection", grp_curiosity: "Curiosity and interests", grp_choice: "Your own topic", openEssay: "Open essay", close: "Close", back: "Back",
+    draft: "Draft", newDraft: "New draft (copy of this one)", deleteEssay: "Delete essay",
+    copyText: "Copy text", copied: "Copied to clipboard",
+    confirmDelete: "Delete this essay and all of its drafts?",
+    saved: "All changes saved", saving: "Saving…", words: "{n} words", wordsOne: "1 word", wordsShort: "{n}w",
+    suggested: "Suggested approaches", startWriting: "Start writing your draft here…",
+    undo: "Undo", redo: "Redo", bold: "Bold", italic: "Italic", underline: "Underline",
+    dictate: "Dictate", dictateStop: "Stop dictation", more: "More", switchPrompt: "Switch prompt", switchDraft: "Switch draft",
+    micUnsupported: "Your browser doesn't support voice dictation.", language: "Language",
+    type_commonapp: "Common App Essay", type_uc: "UC Personal Insight Questions",
+    type_ucas: "UCAS Personal Essay", type_mit: "MIT Short Answer Essays"
+  },
+  uz: {
+    brand: "Chetta", pageTitle: "Esse qoralamalari", essays: "Esselar", addEssay: "Esse qo'shish",
+    noEssays: "Hozircha esselar yo'q. Birinchi qoralamani boshlash uchun “Esse qo'shish” tugmasini bosing.",
+    chooseType: "Esse turini tanlang", choosePrompt: "Savolni tanlang", search: "Qidirish…", noMatches: "Qidiruv bo'yicha hech narsa topilmadi.",
+    grp_background: "Kelib chiqish va o'ziga xoslik", grp_challenges: "Qiyinchiliklar va sharoitlar", grp_growth: "O'sish va mulohaza", grp_curiosity: "Qiziqishlar va ishtiyoq", grp_choice: "O'zingiz tanlagan mavzu", openEssay: "Esseni ochish", close: "Yopish", back: "Orqaga",
+    draft: "Qoralama", newDraft: "Yangi qoralama (bunisining nusxasi)", deleteEssay: "Esseni o'chirish",
+    copyText: "Matnni nusxalash", copied: "Nusxalandi",
+    confirmDelete: "Bu esse va uning barcha qoralamalari o'chirilsinmi?",
+    saved: "Barcha o'zgarishlar saqlandi", saving: "Saqlanmoqda…", words: "So'zlar: {n}", wordsOne: "So'zlar: 1", wordsShort: "{n}s",
+    suggested: "Tavsiya etilgan yondashuvlar", startWriting: "Qoralamangizni shu yerda yozishni boshlang…",
+    undo: "Bekor qilish", redo: "Qaytarish", bold: "Qalin", italic: "Kursiv", underline: "Tagiga chizilgan",
+    dictate: "Ovoz bilan yozish", dictateStop: "Ovoz bilan yozishni to'xtatish", more: "Ko'proq", switchPrompt: "Savolni almashtirish", switchDraft: "Qoralamani almashtirish",
+    micUnsupported: "Brauzeringiz ovoz bilan yozishni qo'llab-quvvatlamaydi.", language: "Til",
+    type_commonapp: "Common App Essay", type_uc: "UC Personal Insight Questions",
+    type_ucas: "UCAS Personal Essay", type_mit: "MIT Short Answer Essays"
+  },
+  ru: {
+    brand: "Chetta", pageTitle: "Черновики эссе", essays: "Эссе", addEssay: "Добавить эссе",
+    noEssays: "Пока нет эссе. Нажмите «Добавить эссе», чтобы начать первый черновик.",
+    chooseType: "Выберите тип эссе", choosePrompt: "Выберите вопрос", search: "Поиск…", noMatches: "Ничего не найдено.",
+    grp_background: "Происхождение и идентичность", grp_challenges: "Трудности и обстоятельства", grp_growth: "Рост и размышления", grp_curiosity: "Любопытство и интересы", grp_choice: "Своя тема", openEssay: "Открыть эссе", close: "Закрыть", back: "Назад",
+    draft: "Черновик", newDraft: "Новый черновик (копия этого)", deleteEssay: "Удалить эссе",
+    copyText: "Скопировать текст", copied: "Скопировано",
+    confirmDelete: "Удалить это эссе и все его черновики?",
+    saved: "Все изменения сохранены", saving: "Сохранение…", words: "Слов: {n}", wordsOne: "Слов: 1", wordsShort: "{n}с",
+    suggested: "Предлагаемые подходы", startWriting: "Начните писать черновик здесь…",
+    undo: "Отменить", redo: "Повторить", bold: "Жирный", italic: "Курсив", underline: "Подчёркнутый",
+    dictate: "Диктовка", dictateStop: "Остановить диктовку", more: "Ещё", switchPrompt: "Сменить вопрос", switchDraft: "Сменить черновик",
+    micUnsupported: "Ваш браузер не поддерживает голосовой ввод.", language: "Язык",
+    type_commonapp: "Common App Essay", type_uc: "UC Personal Insight Questions",
+    type_ucas: "UCAS Personal Essay", type_mit: "MIT Short Answer Essays"
+  }
+};
+
+let lang = (() => {
+  try { const s = localStorage.getItem("chetta_lang"); if (I18N[s]) return s; } catch (e) {}
+  const n = (navigator.language || "en").slice(0, 2).toLowerCase();
+  return I18N[n] ? n : "en";
+})();
+function t(key, vars) {
+  let s = (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key;
+  if (vars) for (const k in vars) s = s.replace("{" + k + "}", vars[k]);
+  return s;
+}
+function setLang(l) {
+  lang = l;
+  try { localStorage.setItem("chetta_lang", l); } catch (e) {}
+  document.documentElement.lang = l;
+  route();
+}
+
+/* =========================================================
+   Essay types & prompts (application content stays in English
+   because students write the essay in English)
+   ========================================================= */
+const TYPES = {
+  commonapp: {
+    badge: { txt: "CA", bg: "#111", fg: "#fff" },
+    approaches: [],
+    prompts: [
+      { group: "background", full: "Some students have a background, identity, interest, or talent that is so meaningful they believe their application would be incomplete without it. If this sounds like you, then please share your story.", text: "Some students have a background, identity, interest, or talent that is so meaningful they believe their application would be incomplete without it.",
+        placeholder: "One part of my background that shapes how I see the world is…",
+        approaches: [
+          { label: "A routine that says something important about you", starter: "A routine that says something important about me is…" },
+          { label: "A part of yourself you came to understand differently", starter: "For a long time I saw this part of myself as… until…" },
+          { label: "One part of you in different places", starter: "The same part of me shows up differently when I'm at…" }
+        ] },
+      { group: "challenges", text: "The lessons we take from obstacles we encounter can be fundamental to later success. Recount a time when you faced a challenge, setback, or failure. How did it affect you, and what did you learn from the experience?",
+        placeholder: "The setback that changed how I work is…",
+        approaches: [
+          { label: "The moment things went wrong", starter: "I knew it had gone wrong when…" },
+          { label: "What you did next", starter: "The next morning, instead of giving up, I…" },
+          { label: "What you'd tell your past self", starter: "If I could go back, I'd tell myself…" }
+        ] },
+      { group: "challenges", text: "Reflect on a time when you questioned or challenged a belief or idea. What prompted your thinking? What was the outcome?",
+        placeholder: "I used to believe that…",
+        approaches: [
+          { label: "The belief you grew up with", starter: "Where I'm from, everyone believed that…" },
+          { label: "What made you doubt it", starter: "The first crack appeared when…" },
+          { label: "Where you landed", starter: "I now think… but I still wonder…" }
+        ] },
+      { group: "growth", text: "Reflect on something that someone has done for you that has made you happy or thankful in a surprising way. How has this gratitude affected or motivated you?",
+        placeholder: "I didn't expect anyone to notice, but…",
+        approaches: [
+          { label: "The unexpected act of kindness", starter: "I didn't expect anyone to notice, but…" },
+          { label: "Why it surprised you", starter: "What surprised me most was…" },
+          { label: "How you pass it on", starter: "Since then, I try to do the same by…" }
+        ] },
+      { group: "growth", text: "Discuss an accomplishment, event, or realization that sparked a period of personal growth and a new understanding of yourself or others.",
+        placeholder: "The moment I realized I had changed was…",
+        approaches: [
+          { label: "A turning point", starter: "Everything shifted when…" },
+          { label: "The before and after", starter: "Before, I would have… Now, I…" },
+          { label: "What you understand now", starter: "I now understand that other people…" }
+        ] },
+      { group: "curiosity", text: "Describe a topic, idea, or concept you find so engaging that it makes you lose all track of time. Why does it captivate you? What or who do you turn to when you want to learn more?",
+        placeholder: "I lose all track of time when I'm…",
+        approaches: [
+          { label: "The topic that absorbs you", starter: "I lose all track of time when I'm…" },
+          { label: "How you chase the answers", starter: "When I get stuck, I go to…" },
+          { label: "Who you share it with", starter: "The first person I tell about it is…" }
+        ] },
+      { group: "choice", text: "Share an essay on any topic of your choice. It can be one you've already written, one that responds to a different prompt, or one of your own design.",
+        placeholder: "The story only I can tell is…",
+        approaches: [
+          { label: "A story only you can tell", starter: "The story only I can tell is…" },
+          { label: "A small moment with a big meaning", starter: "It lasted less than a minute, but…" },
+          { label: "Something you'd explain at a dinner table", starter: "If you gave me five minutes, I'd explain…" }
+        ] }
+    ]
+  },
+  uc: {
+    badge: { txt: "UC", bg: "#1f8fd6", fg: "#fff" },
+    approaches: [
+      { label: "Open with a specific moment", starter: "It was a Tuesday afternoon when…" },
+      { label: "Show the impact, not just the action", starter: "Because of what I did, …" },
+      { label: "Name what you learned", starter: "What this taught me is…" }
+    ],
+    prompts: [
+      { text: "Describe a time you took a leadership role and how you positively influenced others, helped resolve disputes, or contributed to a group effort.", placeholder: "The moment I stepped up to lead was…" },
+      { text: "Describe how you express your creative side. What does creativity mean to you?", placeholder: "I'm most creative when…" },
+      { text: "What would you say is your greatest talent or skill, and how have you developed and demonstrated it over time?", placeholder: "My strongest skill is… and I built it by…" },
+      { text: "Describe an educational opportunity you've had or a barrier you've faced, and how it has affected your education.", placeholder: "The biggest factor shaping my education has been…" },
+      { text: "Describe the most significant challenge you've faced and the steps you took to overcome it.", placeholder: "The hardest thing I've faced is…" },
+      { text: "Think about your favorite academic subject and explain how it has influenced you both inside and outside the classroom.", placeholder: "My favorite subject changed how I see…" },
+      { text: "What have you done to make your school or your community a better place?", placeholder: "I noticed a problem in my community…" },
+      { text: "Beyond what you've already shared, what do you believe makes you a strong candidate for admission to the University of California?", placeholder: "Something my application doesn't show yet is…" }
+    ]
+  },
+  ucas: {
+    badge: { txt: "UK", bg: "#2b2b6b", fg: "#fff" },
+    approaches: [
+      { label: "Start with what first sparked your interest", starter: "My interest in this subject began when…" },
+      { label: "Link your studies to the course", starter: "My studies in… have prepared me for…" },
+      { label: "Show curiosity beyond the classroom", starter: "Outside of school, I've explored this by…" }
+    ],
+    prompts: [
+      { text: "Why do you want to study this course or subject?", placeholder: "I want to study this subject because…" },
+      { text: "How have your qualifications and studies helped you prepare for this course?", placeholder: "My studies have prepared me by…" },
+      { text: "What else have you done outside of education that would help you succeed on this course?", placeholder: "Outside the classroom, I have…" }
+    ]
+  },
+  mit: {
+    badge: { txt: "M", bg: "#333", fg: "#fff" },
+    approaches: [
+      { label: "Be specific and personal", starter: "Specifically, I…" },
+      { label: "Show how you think, not just what you did", starter: "The way I approached it was…" },
+      { label: "Keep it short and honest", starter: "Honestly, the reason is simple:" }
+    ],
+    prompts: [
+      { text: "Describe the world you come from and how it has shaped your dreams and aspirations.", placeholder: "Where I come from, …" },
+      { text: "Tell us about something you do simply for the pleasure of it.", placeholder: "I do this for no reason other than…" },
+      { text: "Describe how you contribute to your community and why it matters to you.", placeholder: "I contribute to my community by…" },
+      { text: "Tell us about a time you faced a challenge and how you responded.", placeholder: "The challenge was…" },
+      { text: "Describe a time you made something, or fixed something, with your own hands or ideas.", placeholder: "I built/fixed… because…" }
+    ]
+  }
+};
+const TYPE_ORDER = ["commonapp", "uc", "ucas", "mit"];
+
+/* =========================================================
+   Storage
+   ========================================================= */
+const KEY = "chetta_essays_v1";
+let store = { essays: [] };
+try {
+  const raw = JSON.parse(localStorage.getItem(KEY));
+  if (raw && Array.isArray(raw.essays)) store = raw;
+} catch (e) {}
+function persist() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+
+/* =========================================================
+   Helpers
+   ========================================================= */
+const app = document.getElementById("app");
+const layer = document.getElementById("layer");
+const $ = (s, r) => (r || document).querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const stripHtml = h => { const d = document.createElement("div"); d.innerHTML = h || ""; return d.innerText || d.textContent || ""; };
+const countWords = txt => (txt.trim().match(/\S+/g) || []).length;
+const wordsLabel = n => n === 1 ? t("wordsOne") : t("words", { n });
+const ICON = {
+  back: '<svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>',
+  chev: '<svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>',
+  plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+  undo: '<svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>',
+  redo: '<svg viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg>',
+  mic: '<svg viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0" style="fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round"/><path d="M12 18v3.5" style="fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round"/></svg>',
+  dots: '<svg viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>',
+  x: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>'
+};
+function badge(type, size) {
+  const b = TYPES[type].badge;
+  return `<span class="badge" style="width:${size}px;height:${size}px;background:${b.bg};color:${b.fg};font-size:${Math.round(size * (b.txt.length > 2 ? .3 : .38))}px">${b.txt}</span>`;
+}
+function toast(msg) {
+  const el = document.createElement("div");
+  el.className = "toast"; el.textContent = msg;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 1800);
+}
+
+/* floating menu */
+let menuEl = null, menuOutside = null;
+function closeMenu() {
+  if (menuEl) { menuEl.remove(); menuEl = null; }
+  if (menuOutside) { document.removeEventListener("mousedown", menuOutside, true); menuOutside = null; }
+}
+function openMenu(anchor, items, align) {
+  closeMenu();
+  const m = document.createElement("div");
+  m.className = "menu";
+  items.forEach(it => {
+    const b = document.createElement("button");
+    b.className = "menu-item" + (it.active ? " active" : "") + (it.danger ? " danger" : "");
+    b.innerHTML = `<span class="mi-l">${esc(it.label)}</span>${it.sub ? `<span class="mi-s">${esc(it.sub)}</span>` : ""}`;
+    b.onclick = () => { closeMenu(); it.onClick(); };
+    m.appendChild(b);
+  });
+  document.body.appendChild(m);
+  const r = anchor.getBoundingClientRect();
+  const w = m.offsetWidth;
+  let left = align === "right" ? r.right - w : r.left;
+  left = Math.max(12, Math.min(left, window.innerWidth - w - 12));
+  m.style.top = (r.bottom + 8) + "px";
+  m.style.left = left + "px";
+  menuEl = m;
+  menuOutside = ev => { if (!m.contains(ev.target) && !anchor.contains(ev.target)) closeMenu(); };
+  setTimeout(() => document.addEventListener("mousedown", menuOutside, true), 0);
+}
+
+/* =========================================================
+   Dashboard
+   ========================================================= */
+function renderDashboard() {
+  document.title = "Chetta — " + t("pageTitle");
+  const list = store.essays.slice().sort((a, b) => b.updated - a.updated);
+  app.innerHTML = `
+    <header class="dash-top">
+      <div class="brand">${t("brand")}</div>
+      <div class="lang" role="group" aria-label="${esc(t("language"))}">
+        ${["en", "uz", "ru"].map(l => `<button data-l="${l}" class="${l === lang ? "on" : ""}">${l.toUpperCase()}</button>`).join("")}
+      </div>
+    </header>
+    <main class="dash">
+      <div class="sec-head">
+        <h2>${t("essays")}</h2>
+        <button class="add-btn" id="addBtn">${ICON.plus}<span>${t("addEssay")}</span></button>
+      </div>
+      ${list.length ? `<div class="grid">${list.map(cardHtml).join("")}</div>` : `<div class="empty">${t("noEssays")}</div>`}
+    </main>`;
+  app.querySelectorAll(".lang button").forEach(b => b.onclick = () => setLang(b.dataset.l));
+  $("#addBtn").onclick = openPicker;
+  app.querySelectorAll(".card").forEach(c => c.onclick = () => { location.hash = "#/essay/" + c.dataset.id; });
+}
+function cardHtml(e) {
+  const T = TYPES[e.type];
+  const txt = stripHtml(e.drafts[e.active].html);
+  const n = countWords(txt);
+  const lines = n ? Array.from({ length: Math.min(9, 3 + Math.floor(n / 25)) }, () => "<i></i>").join("") : "";
+  return `<button class="card" data-id="${e.id}">
+    <div class="thumb"><span class="thumb-ico">${T.badge.txt}</span><div class="thumb-page">${lines}</div></div>
+    <div class="card-title">${esc(T.prompts[e.prompt].text)}</div>
+    <span class="pill">${t("wordsShort", { n })}</span>
+  </button>`;
+}
+
+/* =========================================================
+   Add-essay picker
+   ========================================================= */
+let pickerKeyHandler = null;
+function closePicker() {
+  layer.innerHTML = "";
+  if (pickerKeyHandler) { document.removeEventListener("keydown", pickerKeyHandler); pickerKeyHandler = null; }
+}
+function openPicker() {
+  let sel = null;
+  layer.innerHTML = `
+    <div class="overlay" id="ov">
+      <div class="modal" role="dialog" aria-modal="true" aria-label="${esc(t("chooseType"))}">
+        <div class="modal-head"><h3>${t("chooseType")}</h3><button class="ib" id="pClose" aria-label="${esc(t("close"))}">${ICON.x}</button></div>
+        <div class="list" role="radiogroup">
+          ${TYPE_ORDER.map(k => `<button class="row" role="radio" aria-checked="false" data-k="${k}">${badge(k, 38)}<span class="lbl">${esc(t("type_" + k))}</span><span class="radio"></span></button>`).join("")}
+        </div>
+        <button class="primary" id="pOpen" disabled>${t("openEssay")}</button>
+      </div>
+    </div>`;
+  const rows = layer.querySelectorAll(".row");
+  const openBtn = $("#pOpen");
+  rows.forEach(r => r.onclick = () => {
+    sel = r.dataset.k;
+    rows.forEach(x => { const on = x === r; x.classList.toggle("sel", on); x.setAttribute("aria-checked", on); });
+    openBtn.disabled = false;
+  });
+  $("#pClose").onclick = closePicker;
+  $("#ov").addEventListener("mousedown", ev => { if (ev.target.id === "ov") closePicker(); });
+  pickerKeyHandler = ev => { if (ev.key === "Escape") closePicker(); };
+  document.addEventListener("keydown", pickerKeyHandler);
+  openBtn.onclick = () => { if (sel) openPromptPicker(sel); };
+}
+
+function openPromptPicker(type) {
+  const T = TYPES[type];
+  const items = T.prompts.map((p, i) => ({ i, text: p.full || p.text, group: p.group }));
+  const modal = $(".modal", layer);
+  modal.classList.add("pmodal");
+  modal.setAttribute("aria-label", t("choosePrompt"));
+  modal.innerHTML = `
+    <div class="psearch">
+      <button class="ib" id="pBack" aria-label="${esc(t("back"))}" title="${esc(t("back"))}">${ICON.back}</button>
+      <svg class="sicon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="pQ" type="text" autocomplete="off" placeholder="${esc(t("search"))}" aria-label="${esc(t("search"))}">
+      <button class="ib" id="pX" aria-label="${esc(t("close"))}" title="${esc(t("close"))}">${ICON.x}</button>
+    </div>
+    <div class="plist" id="pList" role="listbox" aria-label="${esc(t("choosePrompt"))}"></div>`;
+  const list = $("#pList"), q = $("#pQ");
+  let shown = [], active = 0;
+
+  function setActive(k, scroll) {
+    active = k;
+    list.querySelectorAll(".popt").forEach(b => b.classList.toggle("hl", +b.dataset.k === k));
+    if (scroll) { const el = list.querySelector('.popt[data-k="' + k + '"]'); if (el) el.scrollIntoView({ block: "nearest" }); }
+  }
+  function choose(x) {
+    if (!x) return;
+    const e = { id: uid(), type, prompt: x.i, drafts: [{ html: "" }], active: 0, created: Date.now(), updated: Date.now() };
+    store.essays.push(e);
+    persist();
+    closePicker();
+    location.hash = "#/essay/" + e.id;
+  }
+  function draw() {
+    const term = q.value.trim().toLowerCase();
+    active = 0;
+    shown = items.filter(x => !term || x.text.toLowerCase().includes(term));
+    if (!shown.length) { list.innerHTML = `<div class="pempty">${esc(t("noMatches"))}</div>`; return; }
+    let html = "", last = null;
+    shown.forEach((x, k) => {
+      if (x.group !== last) { if (x.group) html += `<div class="pgroup">${esc(t("grp_" + x.group))}</div>`; last = x.group; }
+      html += `<button class="popt${k === 0 ? " hl" : ""}" role="option" data-k="${k}">${esc(x.text)}</button>`;
+    });
+    list.innerHTML = html;
+    list.querySelectorAll(".popt").forEach(b => {
+      b.onclick = () => choose(shown[+b.dataset.k]);
+      b.onmouseenter = () => setActive(+b.dataset.k, false);
+    });
+  }
+  q.addEventListener("input", draw);
+  q.addEventListener("keydown", ev => {
+    if (ev.key === "ArrowDown") { ev.preventDefault(); if (shown.length) setActive(Math.min(active + 1, shown.length - 1), true); }
+    else if (ev.key === "ArrowUp") { ev.preventDefault(); if (shown.length) setActive(Math.max(active - 1, 0), true); }
+    else if (ev.key === "Enter") { ev.preventDefault(); choose(shown[active]); }
+  });
+  $("#pBack").onclick = () => { closePicker(); openPicker(); };
+  $("#pX").onclick = closePicker;
+  draw();
+  q.focus();
+}
+
+/* =========================================================
+   Editor
+   ========================================================= */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null, recOn = false, saveTimer = null, selHandler = null;
+
+function stopMic() {
+  recOn = false;
+  if (rec) { try { rec.stop(); } catch (e) {} rec = null; }
+}
+
+function renderEditor(e) {
+  const T = TYPES[e.type];
+  const P = T.prompts[e.prompt];
+  const approaches = (P.approaches && P.approaches.length) ? P.approaches : T.approaches;
+  const draft = e.drafts[e.active];
+  document.title = "Chetta — " + t("type_" + e.type);
+
+  app.innerHTML = `
+    <header class="ed-top">
+      <button class="ib" id="eBack" aria-label="${esc(t("back"))}" title="${esc(t("back"))}">${ICON.back}</button>
+      <span class="crumb static c-type">${badge(e.type, 28)}<span class="ell">${esc(t("type_" + e.type))}</span></span>
+      ${ICON.chev}
+      <button class="crumb c-prompt" id="ePrompt" title="${esc(t("switchPrompt"))}"><span class="ell">${esc(P.text)}</span></button>
+      ${ICON.chev}
+      <button class="crumb" id="eDraft" title="${esc(t("switchDraft"))}"><span>${t("draft")} ${e.active + 1}</span></button>
+      <div class="sp"></div>
+      <button class="ib" id="tUndo" aria-label="${esc(t("undo"))}" title="${esc(t("undo"))}">${ICON.undo}</button>
+      <button class="ib" id="tRedo" aria-label="${esc(t("redo"))}" title="${esc(t("redo"))}">${ICON.redo}</button>
+      <span class="tool-sep"></span>
+      <button class="ib" id="tB" data-cmd="bold" aria-label="${esc(t("bold"))}" title="${esc(t("bold"))}"><span class="glyph-b">B</span></button>
+      <button class="ib" id="tI" data-cmd="italic" aria-label="${esc(t("italic"))}" title="${esc(t("italic"))}"><span class="glyph-i">I</span></button>
+      <button class="ib" id="tU" data-cmd="underline" aria-label="${esc(t("underline"))}" title="${esc(t("underline"))}"><span class="glyph-u">U</span></button>
+      <button class="ib" id="tMic" aria-label="${esc(t("dictate"))}" title="${esc(t("dictate"))}">${ICON.mic}</button>
+      <button class="ib" id="tMore" aria-label="${esc(t("more"))}" title="${esc(t("more"))}">${ICON.dots}</button>
+    </header>
+    <main class="ed-main">
+      <section class="sheet">
+        <h1 class="prompt">${esc(P.text)}</h1>
+        <div id="editor" class="editor" contenteditable="true" spellcheck="true" role="textbox" aria-multiline="true" data-placeholder="${esc(P.placeholder || t("startWriting"))}"></div>
+        <div class="sugg" id="sugg">
+          <h3>${t("suggested")}</h3>
+          <div class="chips">
+            ${approaches.map((a, i) => `<button class="chip" data-i="${i}">${esc(a.label)}</button>`).join("")}
+          </div>
+        </div>
+      </section>
+    </main>
+    <div class="statusbar"><span id="saveState">${t("saved")}</span><i></i><span id="wc"></span></div>`;
+
+  const ed = $("#editor");
+  ed.innerHTML = draft.html || "";
+  const sugg = $("#sugg");
+  const saveState = $("#saveState");
+  const wc = $("#wc");
+
+  function refresh() {
+    const n = countWords(ed.innerText || "");
+    wc.textContent = wordsLabel(n);
+    sugg.classList.toggle("hide", n > 0);
+    return n;
+  }
+  refresh();
+
+  ed.addEventListener("input", () => {
+    if (!ed.textContent.trim() && ed.innerHTML !== "") ed.innerHTML = "";
+    draft.html = ed.innerHTML;
+    e.updated = Date.now();
+    refresh();
+    saveState.textContent = t("saving");
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => { persist(); saveState.textContent = t("saved"); }, 450);
+  });
+  ed.addEventListener("paste", ev => {
+    ev.preventDefault();
+    const txt = (ev.clipboardData || window.clipboardData).getData("text/plain");
+    document.execCommand("insertText", false, txt);
+  });
+
+  /* navigation */
+  $("#eBack").onclick = () => { flush(); location.hash = ""; };
+  function flush() { clearTimeout(saveTimer); draft.html = ed.innerHTML; persist(); }
+
+  /* prompt + draft switchers */
+  $("#ePrompt").onclick = ev => openMenu(ev.currentTarget, T.prompts.map((p, i) => ({
+    label: p.text, active: i === e.prompt,
+    onClick: () => { flush(); e.prompt = i; persist(); renderEditor(e); }
+  })));
+  $("#eDraft").onclick = ev => {
+    flush();
+    const items = e.drafts.map((d, i) => ({
+      label: t("draft") + " " + (i + 1), sub: wordsLabel(countWords(stripHtml(d.html))), active: i === e.active,
+      onClick: () => { e.active = i; persist(); renderEditor(e); }
+    }));
+    items.push({ label: "+ " + t("newDraft"), onClick: () => addDraft() });
+    openMenu(ev.currentTarget, items);
+  };
+  function addDraft() {
+    flush();
+    e.drafts.push({ html: draft.html });
+    e.active = e.drafts.length - 1;
+    e.updated = Date.now();
+    persist(); renderEditor(e);
+  }
+
+  /* toolbar */
+  const keepFocus = ev => ev.preventDefault();
+  app.querySelectorAll(".ed-top .ib").forEach(b => b.addEventListener("mousedown", keepFocus));
+  $("#tUndo").onclick = () => { ed.focus(); document.execCommand("undo"); };
+  $("#tRedo").onclick = () => { ed.focus(); document.execCommand("redo"); };
+  app.querySelectorAll("[data-cmd]").forEach(b => b.onclick = () => { ed.focus(); document.execCommand(b.dataset.cmd); updateFmt(); });
+  function updateFmt() {
+    app.querySelectorAll("[data-cmd]").forEach(b => {
+      let on = false;
+      try { on = document.queryCommandState(b.dataset.cmd); } catch (err) {}
+      b.classList.toggle("on", on);
+    });
+  }
+  if (selHandler) document.removeEventListener("selectionchange", selHandler);
+  selHandler = () => { if (document.activeElement === ed) updateFmt(); };
+  document.addEventListener("selectionchange", selHandler);
+
+  /* dictation */
+  const mic = $("#tMic");
+  mic.onclick = () => {
+    if (!SR) { toast(t("micUnsupported")); return; }
+    if (recOn) { stopMic(); mic.classList.remove("on"); mic.title = t("dictate"); return; }
+    rec = new SR();
+    rec.lang = "en-US"; rec.continuous = true; rec.interimResults = false;
+    rec.onresult = ev => {
+      let s = "";
+      for (let i = ev.resultIndex; i < ev.results.length; i++) if (ev.results[i].isFinal) s += ev.results[i][0].transcript;
+      if (s) {
+        ed.focus();
+        const pre = ed.innerText.length && !/\s$/.test(ed.innerText) ? " " : "";
+        document.execCommand("insertText", false, pre + s.trim());
+      }
+    };
+    rec.onend = () => { if (recOn) { try { rec.start(); } catch (err) {} } else mic.classList.remove("on"); };
+    rec.onerror = () => { recOn = false; mic.classList.remove("on"); };
+    recOn = true;
+    try { rec.start(); mic.classList.add("on"); mic.title = t("dictateStop"); } catch (err) { recOn = false; }
+  };
+
+  /* more menu */
+  $("#tMore").onclick = ev => openMenu(ev.currentTarget, [
+    { label: t("newDraft"), onClick: addDraft },
+    { label: t("copyText"), onClick: () => {
+        const txt = ed.innerText;
+        (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => toast(t("copied")), () => {
+          const r = document.createRange(); r.selectNodeContents(ed);
+          const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+          document.execCommand("copy"); s.removeAllRanges(); toast(t("copied"));
+        });
+      } },
+    { label: t("deleteEssay"), danger: true, onClick: () => {
+        if (!confirm(t("confirmDelete"))) return;
+        store.essays = store.essays.filter(x => x.id !== e.id);
+        persist(); location.hash = "";
+      } }
+  ], "right");
+
+  /* suggested approaches */
+  app.querySelectorAll(".chip").forEach(c => c.onclick = () => {
+    const a = approaches[+c.dataset.i];
+    app.querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x === c));
+    ed.dataset.placeholder = a.starter;
+    ed.focus();
+  });
+}
+
+/* =========================================================
+   Router
+   ========================================================= */
+function route() {
+  closeMenu(); closePicker(); stopMic();
+  if (selHandler) { document.removeEventListener("selectionchange", selHandler); selHandler = null; }
+  const m = location.hash.match(/^#\/essay\/(.+)$/);
+  if (m) {
+    const e = store.essays.find(x => x.id === m[1]);
+    if (e) { window.scrollTo(0, 0); return renderEditor(e); }
+  }
+  renderDashboard();
+}
+window.addEventListener("hashchange", route);
+document.documentElement.lang = lang;
+route();
+</script>
+</body>
+</html>
