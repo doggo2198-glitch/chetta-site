@@ -56,7 +56,15 @@ nav.scrolled{box-shadow:0 8px 24px rgba(15,23,41,.06);border-bottom-color:transp
 @keyframes ddFade{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
 .nav-dd-item{display:flex;align-items:center;gap:.65rem;padding:.65rem .75rem;border-radius:9px;cursor:pointer;color:var(--g700);font-size:.85rem;font-weight:500;transition:background .12s}
 .nav-dd-item:hover{background:var(--g50);color:var(--g900)}
-.nav-dd-item-icon{width:18px;text-align:center;flex-shrink:0;font-size:.95rem}
+.nav-dd-item-icon{width:18px;display:flex;align-items:center;justify-content:center;opacity:.7;flex-shrink:0;font-size:.95rem}
+.ni{width:18px;height:18px;fill:currentColor;flex:none;display:block}
+.nav-dd-item:hover .nav-dd-item-icon{opacity:1}
+.u-dd-item .ni{width:16px;height:16px;opacity:.65}
+.ti{width:24px;height:24px;fill:currentColor;display:block}
+.trust-icon.blue{color:var(--blue)}
+.trust-icon.purple{color:#7c3aed}
+.trust-icon.green{color:var(--green,#16a34a)}
+.trust-icon.amber{color:var(--amber,#d97706)}
 .nav-hamburger{display:none;background:none;border:none;cursor:pointer;padding:.5rem;margin-right:.2rem;flex-shrink:0;flex-direction:column;justify-content:center;gap:5px}
 .nav-hamburger span{display:block;width:21px;height:2px;background:var(--g700);border-radius:2px;transition:all .2s}
 .nav-hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
@@ -781,11 +789,11 @@ html[data-theme="dark"] .trust-item{border-color:var(--d-border)}
       </button>
       <div class="nav-dd-menu">
         <div class="nav-dd-menu-inner">
-          <div class="nav-dd-item" onclick="window.location.href='/Universities/'"><span class="nav-dd-item-icon">🏛️</span><span data-i18n="nav_universities">Universities</span></div>
-          <div class="nav-dd-item" onclick="window.location.href='/Scholarships/'"><span class="nav-dd-item-icon">🎓</span><span data-i18n="nav_scholarships">Scholarships</span></div>
-          <div class="nav-dd-item" onclick="window.location.href='/Interviews/'"><span class="nav-dd-item-icon">🎤</span><span data-i18n="nav_interviews">Interviews</span></div>
-          <div class="nav-dd-item" onclick="window.location.href='/Activities/'"><span class="nav-dd-item-icon">🧭</span><span data-i18n="nav_activities">Activities</span></div>
-          <div class="nav-dd-item" onclick="window.location.href='/TrueCost/'"><span class="nav-dd-item-icon">💰</span><span data-i18n="nav_truecost">True Cost</span></div><div class="nav-dd-item" onclick="window.location.href='/StudentProfiles/'"><span class="nav-dd-item-icon">📊</span><span data-i18n="nav_studentprofiles">Student Profiles</span></div>
+          <div class="nav-dd-item" onclick="window.location.href='/Universities/'"><span class="nav-dd-item-icon"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 8v2h20V8L12 3zM4 11v7h3v-7H4zm6 0v7h4v-7h-4zm7 0v7h3v-7h-3zM2 20v2h20v-2H2z"/></svg></span><span data-i18n="nav_universities">Universities</span></div>
+          <div class="nav-dd-item" onclick="window.location.href='/Scholarships/'"><span class="nav-dd-item-icon"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zM5 13.2v4L12 21l7-3.8v-4L12 17l-7-3.8z"/></svg></span><span data-i18n="nav_scholarships">Scholarships</span></div>
+          <div class="nav-dd-item" onclick="window.location.href='/Interviews/'"><span class="nav-dd-item-icon"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11h-2z"/></svg></span><span data-i18n="nav_interviews">Interviews</span></div>
+          <div class="nav-dd-item" onclick="window.location.href='/Activities/'"><span class="nav-dd-item-icon"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.5 5.5-2.1 6.9-6.9 2.1 2.1-6.9 6.9-2.1zM12 10.8a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/></svg></span><span data-i18n="nav_activities">Activities</span></div>
+          <div class="nav-dd-item" onclick="window.location.href='/TrueCost/'"><span class="nav-dd-item-icon"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15v1.2h-2V17c-1.3-.2-2.2-1-2.4-2.2h2c.1.5.6.8 1.4.8.8 0 1.3-.3 1.3-.8 0-.5-.4-.7-1.6-1-1.6-.4-2.7-.9-2.7-2.4 0-1.1.9-1.9 2-2.1V7h2v1c1.1.2 1.9.9 2.1 2h-2c-.1-.4-.5-.7-1.2-.7-.7 0-1.1.3-1.1.7 0 .4.3.6 1.5.9 1.7.4 2.8.9 2.8 2.4 0 1.2-.9 2-2.1 2.3z"/></svg></span><span data-i18n="nav_truecost">True Cost</span></div><div class="nav-dd-item" onclick="window.location.href='/StudentProfiles/'"><span class="nav-dd-item-icon"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM9 13c-3 0-7 1.5-7 4.5V20h14v-2.5C16 14.5 12 13 9 13zm8 .2c-.4 0-.8 0-1.2.1 1.2.9 2.2 2.1 2.2 4.2V20h4v-2.3c0-2.3-3.1-4.5-5-4.5z"/></svg></span><span data-i18n="nav_studentprofiles">Student Profiles</span></div>
         </div>
       </div>
     </div>
@@ -796,10 +804,10 @@ html[data-theme="dark"] .trust-item{border-color:var(--d-border)}
       </button>
       <div class="nav-dd-menu">
         <div class="nav-dd-menu-inner">
-          <div class="nav-dd-item" onclick="window.location.href='/ProfileAnalyzer/'"><span class="nav-dd-item-icon">✦</span><span data-i18n="nav_ai">Profile Analyzer</span></div>
-          <div class="nav-dd-item" onclick="window.location.href='/Essays/'"><span class="nav-dd-item-icon">✍️</span><span data-i18n="nav_essays">Essays</span></div>
-          <div class="nav-dd-item" onclick="window.location.href='/SatPrep/'"><span class="nav-dd-item-icon">📝</span><span data-i18n="nav_practice">SAT Prep</span></div>
-          <div class="nav-dd-item" onclick="(window.chettaPlan==='pro'||window.chettaPlan==='lifetime')?window.location.href='/Extracurriculars/':(document.getElementById('upgradeOv')?document.getElementById('upgradeOv').classList.add('open'):window.location.href='/Pricing/')"><span class="nav-dd-item-icon">🏅</span><span data-i18n="nav_extracurriculars">Extracurriculars</span></div>
+          <div class="nav-dd-item" onclick="window.location.href='/ProfileAnalyzer/'"><span class="nav-dd-item-icon"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 6.3L21 10.5l-6.8 2.2L12 19.5l-2.2-6.8L3 10.5l6.8-2.2L12 2zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg></span><span data-i18n="nav_ai">Profile Analyzer</span></div>
+          <div class="nav-dd-item" onclick="window.location.href='/Essays/'"><span class="nav-dd-item-icon"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></span><span data-i18n="nav_essays">Essays</span></div>
+          <div class="nav-dd-item" onclick="window.location.href='/SatPrep/'"><span class="nav-dd-item-icon"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V9h5.5L13 3.5zM8 13h8v1.5H8V13zm0 3.5h8V18H8v-1.5z"/></svg></span><span data-i18n="nav_practice">SAT Prep</span></div>
+          <div class="nav-dd-item" onclick="(window.chettaPlan==='pro'||window.chettaPlan==='lifetime')?window.location.href='/Extracurriculars/':(document.getElementById('upgradeOv')?document.getElementById('upgradeOv').classList.add('open'):window.location.href='/Pricing/')"><span class="nav-dd-item-icon"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 16.8 6.1 20l1.2-6.5L2.5 8.9 9.1 8 12 2z"/></svg></span><span data-i18n="nav_extracurriculars">Extracurriculars</span></div>
         </div>
       </div>
     </div>
@@ -827,10 +835,10 @@ html[data-theme="dark"] .trust-item{border-color:var(--d-border)}
       <span class="user-pro-badge" id="navPlanBadge" style="display:none">PRO</span>
       <div class="u-dd" id="uDd">
         <div class="u-dd-head"><div class="u-dd-name" id="ddName"></div><div class="u-dd-email" id="ddEmail"></div></div>
-        <div class="u-dd-item" onclick="showPage('universities')">🏛 <span data-i18n="nav_universities">Universities</span></div>
-        <div class="u-dd-item" onclick="window.location.href='/Dashboard/'">📊 <span data-i18n="dd_dashboard">Dashboard</span></div>
-        <div class="u-dd-item" onclick="showPage('scholarships')">🎓 <span data-i18n="nav_scholarships">Scholarships</span></div>
-        <div class="u-dd-item" onclick="window.location.href='/ProfileAnalyzer/'">✦ <span data-i18n="nav_ai">Profile Analyzer</span></div>
+        <div class="u-dd-item" onclick="showPage('universities')"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 8v2h20V8L12 3zM4 11v7h3v-7H4zm6 0v7h4v-7h-4zm7 0v7h3v-7h-3zM2 20v2h20v-2H2z"/></svg><span data-i18n="nav_universities">Universities</span></div>
+        <div class="u-dd-item" onclick="window.location.href='/Dashboard/'"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10h4v10H4zm6 0V4h4v16h-4zm6 0v-7h4v7h-4z"/></svg><span data-i18n="dd_dashboard">Dashboard</span></div>
+        <div class="u-dd-item" onclick="showPage('scholarships')"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zM5 13.2v4L12 21l7-3.8v-4L12 17l-7-3.8z"/></svg><span data-i18n="nav_scholarships">Scholarships</span></div>
+        <div class="u-dd-item" onclick="window.location.href='/ProfileAnalyzer/'"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 6.3L21 10.5l-6.8 2.2L12 19.5l-2.2-6.8L3 10.5l6.8-2.2L12 2zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg><span data-i18n="nav_ai">Profile Analyzer</span></div>
         <div class="u-dd-item" id="darkModeItem" onclick="event.stopPropagation();toggleDarkMode()">
           <span id="darkModeIcon">🌙</span> <span data-i18n="dd_darkmode" style="flex:1">Dark mode</span>
           <span class="dm-switch" id="darkModeSwitch"><span class="dm-knob"></span></span>
@@ -1141,22 +1149,22 @@ html[data-theme="dark"] .trust-item{border-color:var(--d-border)}
     <h2 class="sec-title">Trusted by 100,000+ students.</h2>
     <div class="trust-grid">
       <div class="trust-item">
-        <div class="trust-icon blue">🎓</div>
+        <div class="trust-icon blue"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM9 13c-3 0-7 1.5-7 4.5V20h14v-2.5C16 14.5 12 13 9 13zm8 .2c-.4 0-.8 0-1.2.1 1.2.9 2.2 2.1 2.2 4.2V20h4v-2.3c0-2.3-3.1-4.5-5-4.5z"/></svg></div>
         <div class="trust-num" data-target="100000" data-suffix="+">0</div>
         <div class="trust-label">Students</div>
       </div>
       <div class="trust-item">
-        <div class="trust-icon purple">🏛</div>
+        <div class="trust-icon purple"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 8v2h20V8L12 3zM4 11v7h3v-7H4zm6 0v7h4v-7h-4zm7 0v7h3v-7h-3zM2 20v2h20v-2H2z"/></svg></div>
         <div class="trust-num" data-target="500" data-suffix="+">0</div>
         <div class="trust-label">Universities</div>
       </div>
       <div class="trust-item">
-        <div class="trust-icon green">💰</div>
+        <div class="trust-icon green"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15v1.2h-2V17c-1.3-.2-2.2-1-2.4-2.2h2c.1.5.6.8 1.4.8.8 0 1.3-.3 1.3-.8 0-.5-.4-.7-1.6-1-1.6-.4-2.7-.9-2.7-2.4 0-1.1.9-1.9 2-2.1V7h2v1c1.1.2 1.9.9 2.1 2h-2c-.1-.4-.5-.7-1.2-.7-.7 0-1.1.3-1.1.7 0 .4.3.6 1.5.9 1.7.4 2.8.9 2.8 2.4 0 1.2-.9 2-2.1 2.3z"/></svg></div>
         <div class="trust-num" data-prefix="$" data-target="2" data-suffix="B+">0</div>
         <div class="trust-label">Scholarships matched</div>
       </div>
       <div class="trust-item">
-        <div class="trust-icon amber">🌍</div>
+        <div class="trust-icon amber"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM4.1 11a8 8 0 0 1 4.2-5.1A15 15 0 0 0 7.1 11h-3zm0 2h3a15 15 0 0 0 1.2 5.1A8 8 0 0 1 4.1 13zM12 4.1c.8 1 1.700 3.100 2 6.900h-4c.3-3.800 1.200-5.900 2-6.900zM10 13h4c-.3 3.800-1.200 5.900-2 6.900-.8-1-1.700-3.100-2-6.900zm5.900-2a15 15 0 0 0-1.200-5.100A8 8 0 0 1 19.900 11h-4zm-1.200 7.100A15 15 0 0 0 15.900 13h4a8 8 0 0 1-5.200 5.100z"/></svg></div>
         <div class="trust-num" data-target="40" data-suffix="+">0</div>
         <div class="trust-label">Countries</div>
       </div>
