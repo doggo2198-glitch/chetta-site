@@ -17,15 +17,15 @@
     en: { home: 'Home', resources: 'Resources', tools: 'Tools', pricing: 'Pricing', feedback: 'Feedback', back: 'Back',
       universities: 'Universities', scholarships: 'Scholarships', interviews: 'Interviews', activities: 'Activities',
       truecost: 'True Cost', studentprofiles: 'Student Profiles', ai: 'Profile Analyzer', practice: 'SAT Prep',
-      extracurriculars: 'Extracurriculars', essays: 'Essays' },
+      extracurriculars: 'Extracurriculars', essays: 'Essays', documents: 'Documents' },
     uz: { home: 'Bosh sahifa', resources: 'Resurslar', tools: 'Vositalar', pricing: 'Narxlar', feedback: 'Fikr-mulohaza', back: 'Orqaga',
       universities: 'Universitetlar', scholarships: 'Stipendiyalar', interviews: 'Intervyular', activities: 'Faoliyatlar',
       truecost: 'Haqiqiy xarajat', studentprofiles: 'Talaba profillari', ai: 'Profil Tahlilchisi', practice: 'SAT Tayyorgarlik',
-      extracurriculars: "Qo'shimcha faoliyat", essays: 'Esselar' },
+      extracurriculars: "Qo'shimcha faoliyat", essays: 'Esselar', documents: 'Hujjatlar' },
     ru: { home: 'Главная', resources: 'Ресурсы', tools: 'Инструменты', pricing: 'Тарифы', feedback: 'Обратная связь', back: 'Назад',
       universities: 'Университеты', scholarships: 'Стипендии', interviews: 'Интервью', activities: 'Активности',
       truecost: 'Реальная стоимость', studentprofiles: 'Профили студентов', ai: 'Анализатор профиля', practice: 'Подготовка к SAT',
-      extracurriculars: 'Внеучебная деятельность', essays: 'Эссе' }
+      extracurriculars: 'Внеучебная деятельность', essays: 'Эссе', documents: 'Документы' }
   };
 
   var ICONS = {
@@ -38,6 +38,7 @@
     ai: '<path d="M12 2l2.2 6.3L21 10.5l-6.8 2.2L12 19.5l-2.2-6.8L3 10.5l6.8-2.2L12 2zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/>',
     practice: '<path fill-rule="evenodd" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V9h5.5L13 3.5zM8 13h8v1.5H8V13zm0 3.5h8V18H8v-1.5z"/>',
     extracurriculars: '<path d="M12 2l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 16.8 6.1 20l1.2-6.5L2.5 8.9 9.1 8 12 2z"/>',
+    documents: '<path d="M10 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8l-2-2z"/>',
     essays: '<path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>'
   };
 
@@ -45,7 +46,7 @@
     { href: '/', key: 'home' },
     { group: 'resources', items: [
       ['/Universities/', 'universities'], ['/Scholarships/', 'scholarships', '/scholarshipprofile'], ['/Interviews/', 'interviews'],
-      ['/Activities/', 'activities'], ['/TrueCost/', 'truecost'], ['/StudentProfiles/', 'studentprofiles'] ] },
+      ['/Activities/', 'activities'], ['/TrueCost/', 'truecost'], ['/StudentProfiles/', 'studentprofiles'], ['/Documents/', 'documents'] ] },
     { group: 'tools', items: [
       ['/ProfileAnalyzer/', 'ai'], ['/SatPrep/', 'practice'], ['/Extracurriculars/', 'extracurriculars', null, true], ['/Essays/', 'essays'] ] },
     { href: '/Pricing/', key: 'pricing' },
