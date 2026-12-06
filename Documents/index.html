@@ -133,6 +133,17 @@ nav{position:sticky;top:0;z-index:900;background:rgba(255,255,255,.94);backdrop-
 .auth-err{background:#fef2f2;border:1px solid #fecaca;color:var(--red);border-radius:8px;padding:.55rem .8rem;font-size:.79rem;display:none}
 .auth-err.show{display:block}
 
+/* LANGUAGE TOGGLE */
+.lang-seg{display:inline-flex;align-items:center;gap:2px;background:var(--g100);border-radius:14px;padding:4px}
+.lang-seg-btn{border:none;background:transparent;color:var(--g500);font-family:'DM Sans',sans-serif;font-size:.85rem;font-weight:600;padding:.42rem .95rem;border-radius:11px;cursor:pointer;transition:background .15s,color .15s,box-shadow .15s}
+.lang-seg-btn:hover{color:var(--g900)}
+.lang-seg-btn.on{background:#fff;color:var(--g900);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+html[data-theme="dark"] .lang-seg{background:var(--d-surface2)}
+html[data-theme="dark"] .lang-seg-btn{color:var(--d-text-mute)}
+html[data-theme="dark"] .lang-seg-btn:hover{color:var(--d-text)}
+html[data-theme="dark"] .lang-seg-btn.on{background:var(--d-border);color:var(--d-text);box-shadow:none}
+@media(max-width:560px){.lang-seg-btn{padding:.38rem .6rem;font-size:.78rem}}
+
 /* ===== PAGE HEADER ===== */
 .page-hd{position:relative;overflow:hidden;background:linear-gradient(120deg,#dfe8ff 0%,#e9eeff 50%,#cfdcff 100%);padding:2.8rem 3rem 2.7rem;min-height:270px;display:flex;align-items:center}
 .page-hd-img{position:absolute;top:0;right:0;bottom:0;width:52%;background:#b9ccf5 url("https://commons.wikimedia.org/wiki/Special:FilePath/Low_Memorial_Library_Columbia_University_College_Walk_Court_Yard_05.jpg?width=1200") center 30%/cover no-repeat;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 38%);mask-image:linear-gradient(to right,transparent 0,#000 38%)}
@@ -383,15 +394,10 @@ html[data-theme="dark"] .doc-search-x{background:var(--d-border);color:var(--d-t
   </div>
   <div class="nav-right">
 
-    <div class="lang-sw" id="langSw">
-      <button class="lang-btn" onclick="toggleLangMenu(event)">
-        <span id="cflag">🇬🇧</span><span id="clbl">ENG</span><span style="font-size:.52rem;opacity:.45">▼</span>
-      </button>
-      <div class="lang-dd" id="langDd">
-        <div class="lang-opt sel" onclick="setLang('en')" id="lang-en">🇬🇧 <span>English</span><span class="lang-native">ENG</span></div>
-        <div class="lang-opt" onclick="setLang('uz')" id="lang-uz">🇺🇿 <span>O'zbek</span><span class="lang-native">UZ</span></div>
-        <div class="lang-opt" onclick="setLang('ru')" id="lang-ru">🇷🇺 <span>Русский</span><span class="lang-native">RU</span></div>
-      </div>
+    <div class="lang-seg" id="langSw" role="group" aria-label="Language">
+      <button type="button" class="lang-seg-btn on" id="lang-en" onclick="setLang('en')">EN</button>
+      <button type="button" class="lang-seg-btn" id="lang-uz" onclick="setLang('uz')">UZ</button>
+      <button type="button" class="lang-seg-btn" id="lang-ru" onclick="setLang('ru')">RU</button>
     </div>
 
     <div id="authBtns" style="display:flex;align-items:center;gap:.45rem">
@@ -767,12 +773,10 @@ function applyLang(l) {
   document.querySelectorAll('[data-i18n-ph]').forEach(function (el) { el.placeholder = t(el.getAttribute('data-i18n-ph')); });
   document.querySelectorAll('[data-i18n-aria]').forEach(function (el) { el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'))); });
   const pl = document.querySelector('.pl-text'); if (pl) pl.textContent = t('loading');
-  document.getElementById('cflag').textContent = LANG_META[lang].f;
-  document.getElementById('clbl').textContent = LANG_META[lang].l;
-  ['en', 'uz', 'ru'].forEach(function (x) { const o = document.getElementById('lang-' + x); if (o) o.classList.toggle('sel', x === lang); });
+  ['en', 'uz', 'ru'].forEach(function (x) { const o = document.getElementById('lang-' + x); if (o) o.classList.toggle('on', x === lang); });
   render();
 }
-function setLang(l) { applyLang(l); document.getElementById('langSw').classList.remove('open'); }
+function setLang(l) { applyLang(l); }
 
 window.addEventListener('hashchange', function () {
   const h = (location.hash || '').replace('#', '').toLowerCase();
