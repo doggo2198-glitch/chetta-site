@@ -18,7 +18,8 @@
     'html[data-theme="dark"] .lang-seg-btn{color:var(--d-text-mute,#6b7494)}' +
     'html[data-theme="dark"] .lang-seg-btn:hover{color:var(--d-text,#e8eaf3)}' +
     'html[data-theme="dark"] .lang-seg-btn.on{background:var(--d-border,#272f4c);color:var(--d-text,#e8eaf3);box-shadow:none}' +
-    '@media(max-width:560px){.lang-seg{padding:3px;border-radius:12px}.lang-seg-btn{padding:.36rem .55rem;font-size:.76rem;border-radius:9px}}';
+    '@media(max-width:560px){.lang-seg{padding:3px;border-radius:12px}.lang-seg-btn{padding:.36rem .55rem;font-size:.76rem;border-radius:9px}}' +
+    '@media(max-width:440px){.lang-seg{padding:2px;gap:0}.lang-seg-btn{padding:.3rem .38rem;font-size:.7rem}}';
   var st = document.createElement('style');
   st.id = 'chetta-langseg-css';
   st.textContent = css;
