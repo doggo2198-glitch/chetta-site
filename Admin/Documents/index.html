@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chetta — Documents editor</title>
+<meta name="robots" content="noindex, nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--navy:#0f1729;--blue:#2563eb;--blue2:#3b82f6;--bluepale:#eff6ff;--g50:#f9fafb;--g100:#f3f4f6;--g200:#e5e7eb;--g300:#d1d5db;--g400:#9ca3af;--g500:#6b7280;--g600:#4b5563;--g700:#374151;--g900:#111827;--green:#16a34a;--gpale:#f0fdf4;--amber:#d97706;--apale:#fffbeb;--red:#dc2626;--rpale:#fef2f2;--shadowlg:0 12px 40px rgba(0,0,0,.1),0 4px 12px rgba(0,0,0,.05)}
+body{font-family:'DM Sans',sans-serif;background:var(--g50);color:var(--g900);min-height:100vh;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font-family:inherit}
+.gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:1.5rem}
+.gate-card{background:#fff;border:1px solid var(--g200);border-radius:22px;padding:2.5rem 2rem;max-width:360px;width:100%;text-align:center;box-shadow:var(--shadowlg)}
+.gate-logo{font-family:'Instrument Serif',serif;font-size:1.6rem;margin-bottom:.4rem}
+.gate-logo em{color:var(--blue);font-style:normal}
+.gate-sub{font-size:.85rem;color:var(--g500);margin-bottom:1.75rem}
+.gate-btn{width:100%;background:var(--g900);color:#fff;border:none;padding:.75rem 1rem;border-radius:10px;font-size:.9rem;font-weight:600;cursor:pointer}
+.gate-err{color:var(--red);font-size:.82rem;margin-top:1rem;display:none}
+.gate-err.show{display:block}
+.app{display:none;max-width:1180px;margin:0 auto;padding:1.75rem 1.5rem 4rem}
+.app.open{display:block}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1.25rem}
+.hd h1{font-family:'Instrument Serif',serif;font-size:1.9rem;letter-spacing:-.5px}
+.hd h1 em{color:var(--blue);font-style:normal}
+.btn{display:inline-flex;align-items:center;gap:.4rem;background:#fff;border:1.5px solid var(--g200);color:var(--g700);padding:.5rem .9rem;border-radius:9px;font-size:.82rem;font-weight:600;cursor:pointer;text-decoration:none}
+.btn:hover{border-color:var(--g300);background:var(--g50)}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.primary:hover{background:#1d4ed8}
+.btn.danger{color:var(--red);border-color:#fecaca}
+.btn.danger:hover{background:var(--rpale)}
+.btn:disabled{opacity:.5;cursor:default}
+.bar{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap;margin-bottom:1rem}
+.bar label{font-size:.78rem;font-weight:700;color:var(--g500);text-transform:uppercase;letter-spacing:.5px}
+select,input[type=text],input[type=url],textarea{width:100%;background:#fff;border:1.5px solid var(--g200);border-radius:10px;padding:.6rem .8rem;font-size:.9rem;color:var(--g900);outline:none}
+select:focus,input:focus,textarea:focus{border-color:var(--blue2)}
+.bar select{width:auto;min-width:200px}
+.cols{display:grid;grid-template-columns:310px minmax(0,1fr);gap:1.25rem;align-items:start}
+.panel{background:#fff;border:1.5px solid var(--g200);border-radius:16px}
+.list{overflow:hidden}
+.row{display:flex;align-items:center;gap:.7rem;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid var(--g100);padding:.75rem 1rem;cursor:pointer}
+.row:last-child{border-bottom:none}
+.row:hover{background:var(--g50)}
+.row.on{background:var(--bluepale)}
+.row svg{width:20px;height:20px;fill:var(--navy);flex-shrink:0}
+.row-t{font-size:.88rem;font-weight:600;line-height:1.3;flex:1;min-width:0}
+.tag{font-size:.66rem;font-weight:700;padding:.12rem .45rem;border-radius:100px;white-space:nowrap}
+.tag.edited{background:var(--bluepale);color:var(--blue)}
+.tag.custom{background:var(--gpale);color:var(--green)}
+.tag.hidden{background:var(--apale);color:var(--amber)}
+.empty{padding:2.5rem 1.5rem;text-align:center;color:var(--g400);font-size:.9rem}
+.ed{padding:1.4rem 1.5rem 1.6rem}
+.ed-hd{display:flex;gap:.8rem;align-items:center;margin-bottom:1.1rem;flex-wrap:wrap}
+.ed-hd h2{font-family:'Instrument Serif',serif;font-size:1.5rem;letter-spacing:-.3px;flex:1;min-width:0}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem;margin-bottom:1rem}
+.grid2{display:grid;grid-template-columns:1fr 1.4fr;gap:.9rem;margin-bottom:1.1rem}
+.f{margin-bottom:.95rem}
+.f>label,.fl{display:block;font-size:.76rem;font-weight:700;color:var(--g500);text-transform:uppercase;letter-spacing:.4px;margin-bottom:.35rem}
+.f .hint{font-weight:500;text-transform:none;letter-spacing:0;color:var(--g400)}
+textarea{resize:vertical;min-height:84px;line-height:1.5}
+.chk{display:flex;align-items:center;gap:.5rem;font-size:.88rem;font-weight:600;padding-top:1.45rem}
+.chk input{width:17px;height:17px}
+.icprev{display:flex;gap:.5rem;align-items:center}
+.icprev svg{width:26px;height:26px;fill:var(--navy);flex-shrink:0}
+.tabs{display:inline-flex;gap:2px;background:var(--g100);border-radius:12px;padding:3px;margin:.2rem 0 1rem}
+.tabs button{border:none;background:none;padding:.4rem .95rem;border-radius:9px;font-size:.83rem;font-weight:700;color:var(--g500);cursor:pointer}
+.tabs button.on{background:#fff;color:var(--g900);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.actions{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;border-top:1px solid var(--g100);padding-top:1.1rem;margin-top:.5rem}
+.actions .sp{flex:1}
+.note{font-size:.8rem;line-height:1.6;color:var(--g500);background:#fff;border:1.5px dashed var(--g200);border-radius:12px;padding:.9rem 1.1rem;margin-top:1.25rem}
+.note code{background:var(--g100);padding:.1rem .35rem;border-radius:5px;font-size:.76rem;word-break:break-all}
+.toast{position:fixed;left:50%;bottom:1.5rem;transform:translateX(-50%) translateY(20px);background:var(--g900);color:#fff;padding:.7rem 1.1rem;border-radius:11px;font-size:.86rem;font-weight:600;opacity:0;pointer-events:none;transition:all .2s;z-index:50;max-width:92vw}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.toast.err{background:var(--red)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.4);display:none;align-items:center;justify-content:center;padding:1rem;z-index:40}
+.modal.open{display:flex}
+.modal-card{background:#fff;border-radius:18px;padding:1.5rem;max-width:440px;width:100%;box-shadow:var(--shadowlg)}
+.modal-card h3{font-family:'Instrument Serif',serif;font-size:1.4rem;margin-bottom:1rem}
+@media(max-width:860px){.cols{grid-template-columns:1fr}.grid3,.grid2{grid-template-columns:1fr}.chk{padding-top:0}}
+</style>
+</head>
+<body>
+
+<div class="gate" id="gate">
+  <div class="gate-card">
+    <div class="gate-logo">Chetta<em>.</em> Admin</div>
+    <div class="gate-sub">Documents editor. Sign in with the admin Google account.</div>
+    <button class="gate-btn" onclick="doAdminSignIn()">Sign in with Google</button>
+    <div class="gate-err" id="gate-err">This account does not have access.</div>
+  </div>
+</div>
+
+<div class="app" id="app">
+  <div class="hd">
+    <h1>Documents<em>.</em> editor</h1>
+    <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+      <a class="btn" href="/Documents/" target="_blank" rel="noopener">View public page</a>
+      <a class="btn" href="/Admin/">Admin home</a>
+      <button class="btn" onclick="doSignOut()">Sign out</button>
+    </div>
+  </div>
+
+  <div class="bar">
+    <label for="dest">Destination</label>
+    <select id="dest"></select>
+    <button class="btn primary" id="addBtn">+ Add document</button>
+  </div>
+
+  <div class="cols">
+    <div class="panel list" id="list"></div>
+    <div class="panel" id="editor"><div class="empty">Choose a document on the left to edit it.</div></div>
+  </div>
+
+  <div class="note">
+    <strong>How it works.</strong> Fields you leave unchanged keep the built-in text. Anything you change is saved to Firestore (collection <code>docContent</code>) and shows on the public Documents pages in EN, UZ and RU. "Reset" brings back the built-in text. Hidden documents disappear from the public pages. Saving needs this Firestore rule:
+    <br><code>match /docContent/{id} { allow read: if true; allow write: if request.auth != null &amp;&amp; request.auth.token.email == "oybekxakimjanov9@gmail.com"; }</code>
+  </div>
+</div>
+
+<div class="modal" id="modal">
+  <div class="modal-card">
+    <h3>Add a document</h3>
+    <div class="f"><label for="nDest">Destination</label><select id="nDest"></select></div>
+    <div class="f"><label for="nTitle">Title (English)</label><input type="text" id="nTitle" maxlength="120" placeholder="e.g. Study plan"></div>
+    <div class="f"><label for="nDesc">Short description (English)</label><input type="text" id="nDesc" maxlength="160" placeholder="Shown on the card"></div>
+    <div style="display:flex;gap:.6rem;justify-content:flex-end;margin-top:1rem">
+      <button class="btn" id="nCancel">Cancel</button>
+      <button class="btn primary" id="nCreate">Create</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>window.DOC_ADMIN = true;</script>
+<script src="/Documents/data.js"></script>
+<script src="/Documents/info-common.js"></script>
+<script src="/Documents/info-en.js"></script>
+<script src="/Documents/info-uz.js"></script>
+<script src="/Documents/info-ru.js"></script>
+<script src="/Documents/content.js"></script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+import { getFirestore, collection, getDocs, doc, setDoc, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDPkGPVQOS46RcH8sQk2VbMCzFXyQCQZCY", authDomain: "chetta-81630.firebaseapp.com", projectId: "chetta-81630",
+  storageBucket: "chetta-81630.firebasestorage.app", messagingSenderId: "504724785390", appId: "1:504724785390:web:3e0abeaec0cd16a2ea8bff"
+};
+const ADMIN_EMAIL = "oybekxakimjanov9@gmail.com";
+const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getFirestore(app);
+window.doAdminSignIn = async () => { try { await signInWithPopup(auth, new GoogleAuthProvider()); } catch (e) { console.error(e); } };
+window.doSignOut = () => signOut(auth);
+
+const LANGS = ['en', 'uz', 'ru'];
+const ICON_KEYS = ['passport','cap','translate','pencil','coin','plane','mail','book','file','people','shield','check','flag','uni','star','compass','pin'];
+const DC = window.DocContent, P = DC.pristine;
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+let ovr = {};                 // key -> override object
+let dest = 'usa';
+let sel = null;               // {r,id,custom}
+let ln = 'en';
+let form = null;              // per-language values being edited
+let dirty = false;
+
+function toast(msg, err) { const t = $('toast'); t.textContent = msg; t.className = 'toast show' + (err ? ' err' : ''); clearTimeout(toast.h); toast.h = setTimeout(() => t.className = 'toast', 3200); }
+
+/* ---------- data helpers ---------- */
+function destinations() {
+  const d = [['usa', P.DL.en.tab_usa], ['uk', P.DL.en.tab_uk], ['europe', P.DL.en.tab_europe]];
+  P.COUNTRIES.forEach(c => d.push([c.id, P.DL.en['cn_' + c.id] + ' (Other)']));
+  return d;
+}
+function baseEntries(r) {
+  const c = P.COUNTRIES.filter(x => x.id === r)[0];
+  return (c ? c.docs : (P.DOCS[r] || [])).map(e => e.slice());
+}
+function defaultInfo(r, id, l) {
+  const key = id === 'visa' ? 'v_' + r : window.DOC_KIND[id];
+  return (window.DOC_INFO[l] && window.DOC_INFO[l][key]) || null;
+}
+function defaults(r, id, l, custom) {
+  if (custom) return { t: '', d: '', w: '', s: '', tp: '', tm: '' };
+  const i = defaultInfo(r, id, l) || {};
+  return { t: P.DL[l]['d_' + r + '_' + id + '_t'] || '', d: P.DL[l]['d_' + r + '_' + id + '_d'] || '', w: i.w || '', s: (i.s || []).join('\n'), tp: (i.t || []).join('\n'), tm: i.tm || '' };
+}
+function effective(r, id, l, custom) {
+  const o = ovr[DC.keyOf(r, id)] || {}, d = defaults(r, id, l, custom);
+  const pick = (f, v) => (v && v[l]) ? (Array.isArray(v[l]) ? v[l].join('\n') : v[l]) : d[f];
+  return { t: pick('t', o.t), d: pick('d', o.d), w: pick('w', o.w), s: pick('s', o.s), tp: pick('tp', o.tp), tm: pick('tm', o.tm) };
+}
+function entriesForDest() {
+  const out = baseEntries(dest).map(e => ({ r: dest, id: e[1], icon: e[0], badge: e[2], custom: false }));
+  Object.values(ovr).filter(o => o.r === dest && o.custom).sort((a, b) => (a.order || 0) - (b.order || 0))
+    .forEach(o => out.push({ r: dest, id: o.id, icon: o.icon || 'file', badge: o.badge || 'req', custom: true }));
+  return out;
+}
+const svg = k => '<svg viewBox="0 0 24 24" aria-hidden="true">' + (ICONS[k] || ICONS.file) + '</svg>';
+
+/* ---------- list ---------- */
+function renderDests() {
+  $('dest').innerHTML = destinations().map(d => '<option value="' + d[0] + '"' + (d[0] === dest ? ' selected' : '') + '>' + esc(d[1]) + '</option>').join('');
+  $('nDest').innerHTML = $('dest').innerHTML;
+}
+function renderList() {
+  const items = entriesForDest();
+  $('list').innerHTML = items.length ? items.map(e => {
+    const o = ovr[DC.keyOf(e.r, e.id)];
+    const title = (o && o.t && o.t.en) || P.DL.en['d_' + e.r + '_' + e.id + '_t'] || ('Untitled');
+    const tags = (e.custom ? '<span class="tag custom">custom</span>' : (o ? '<span class="tag edited">edited</span>' : '')) + (o && o.hidden ? '<span class="tag hidden">hidden</span>' : '');
+    return '<button class="row' + (sel && sel.id === e.id && sel.r === e.r ? ' on' : '') + '" data-id="' + esc(e.id) + '">' + svg((o && o.icon) || e.icon) + '<span class="row-t">' + esc(title) + '</span>' + tags + '</button>';
+  }).join('') : '<div class="empty">No documents here yet.</div>';
+  $('list').querySelectorAll('.row').forEach(b => b.onclick = () => openDoc(dest, b.dataset.id));
+}
+
+/* ---------- editor ---------- */
+function saveField() {
+  if (!form) return;
+  form[ln] = { t: $('fT').value, d: $('fD').value, w: $('fW').value, s: $('fS').value, tp: $('fTp').value, tm: $('fTm').value };
+}
+function loadField() {
+  const v = form[ln];
+  $('fT').value = v.t; $('fD').value = v.d; $('fW').value = v.w; $('fS').value = v.s; $('fTp').value = v.tp; $('fTm').value = v.tm;
+  const base = sel.custom ? null : defaults(sel.r, sel.id, ln, false);
+  $('fT').placeholder = base ? base.t : 'Title'; $('fD').placeholder = base ? base.d : 'Shown on the card';
+  document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.l === ln));
+}
+function openDoc(r, id) {
+  if (dirty && !confirm('Discard unsaved changes?')) return;
+  const entry = entriesForDest().filter(e => e.id === id)[0]; if (!entry) return;
+  sel = { r, id, custom: entry.custom }; ln = 'en'; dirty = false;
+  const o = ovr[DC.keyOf(r, id)] || {};
+  form = {}; LANGS.forEach(l => form[l] = effective(r, id, l, sel.custom));
+  const badge = o.badge || entry.badge, icon = o.icon || entry.icon;
+  $('editor').innerHTML =
+    '<div class="ed"><div class="ed-hd"><h2 id="edTitle"></h2>' +
+    '<a class="btn" id="prev" target="_blank" rel="noopener">Preview</a></div>' +
+    '<div class="grid3">' +
+      '<div class="f"><label for="fB">Status</label><select id="fB"><option value="req">Required</option><option value="var">Varies</option><option value="guide">Guide</option></select></div>' +
+      '<div class="f"><label for="fI">Icon</label><div class="icprev"><span id="icp"></span><select id="fI">' + ICON_KEYS.map(k => '<option>' + k + '</option>').join('') + '</select></div></div>' +
+      '<label class="chk"><input type="checkbox" id="fH"> Hide from public pages</label>' +
+    '</div>' +
+    '<div class="grid2"><div class="f"><label for="fSn">Official source name <span class="hint">(optional)</span></label><input type="text" id="fSn" maxlength="80" placeholder="e.g. travel.state.gov"></div>' +
+    '<div class="f"><label for="fSu">Official source link <span class="hint">(https://…)</span></label><input type="url" id="fSu" placeholder="https://"></div></div>' +
+    '<div class="tabs">' + LANGS.map(l => '<button data-l="' + l + '">' + l.toUpperCase() + '</button>').join('') + '</div>' +
+    '<div class="f"><label for="fT">Title</label><input type="text" id="fT" maxlength="120"></div>' +
+    '<div class="f"><label for="fD">Short description <span class="hint">(card subtitle)</span></label><input type="text" id="fD" maxlength="200"></div>' +
+    '<div class="f"><label for="fW">What is it?</label><textarea id="fW" rows="4"></textarea></div>' +
+    '<div class="f"><label for="fS">How to get it <span class="hint">(one step per line)</span></label><textarea id="fS" rows="7"></textarea></div>' +
+    '<div class="f"><label for="fTp">Tips <span class="hint">(one tip per line)</span></label><textarea id="fTp" rows="5"></textarea></div>' +
+    '<div class="f"><label for="fTm">Typical timing</label><input type="text" id="fTm" maxlength="160"></div>' +
+    '<div class="actions"><button class="btn primary" id="bSave">Save changes</button><span class="sp"></span>' +
+    (sel.custom ? '<button class="btn danger" id="bDel">Delete document</button>' : '<button class="btn danger" id="bReset">Reset to built-in</button>') +
+    '</div></div>';
+  $('edTitle').textContent = form.en.t || 'Untitled';
+  $('fB').value = badge; $('fI').value = icon; $('icp').innerHTML = svg(icon); $('fH').checked = !!o.hidden;
+  $('fSn').value = (o.src && o.src.n) || ''; $('fSu').value = (o.src && o.src.u) || '';
+  $('prev').href = '/Documents/Document/?r=' + encodeURIComponent(r) + '&d=' + encodeURIComponent(id);
+  loadField();
+  document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { saveField(); ln = b.dataset.l; loadField(); });
+  $('editor').querySelectorAll('input,textarea,select').forEach(el => el.addEventListener('input', () => { dirty = true; if (el.id === 'fI') $('icp').innerHTML = svg(el.value); if (el.id === 'fT' && ln === 'en') $('edTitle').textContent = el.value || 'Untitled'; }));
+  $('bSave').onclick = save;
+  if ($('bDel')) $('bDel').onclick = remove;
+  if ($('bReset')) $('bReset').onclick = reset;
+  renderList();
+}
+
+/* ---------- save / reset / delete ---------- */
+const lines = s => String(s || '').split('\n').map(x => x.trim()).filter(Boolean);
+async function save() {
+  saveField();
+  const { r, id, custom } = sel;
+  const payload = { r, id, updatedAt: serverTimestamp(), updatedBy: auth.currentUser.email };
+  const entry = entriesForDest().filter(e => e.id === id)[0];
+  if (custom) { payload.custom = true; payload.order = (ovr[DC.keyOf(r, id)] || {}).order || Date.now(); }
+  const badge = $('fB').value, icon = $('fI').value;
+  if (custom || badge !== baseEntries(r).filter(e => e[1] === id)[0][2]) payload.badge = badge;
+  if (custom || icon !== baseEntries(r).filter(e => e[1] === id)[0][0]) payload.icon = icon;
+  if ($('fH').checked) payload.hidden = true;
+  const url = $('fSu').value.trim();
+  if (url && !DC.safeUrl(url)) { toast('Source link must start with https://', true); return; }
+  if (url) payload.src = { n: $('fSn').value.trim(), u: url };
+  const fields = { t: 't', d: 'd', w: 'w', s: 's', tp: 'tp', tm: 'tm' };
+  Object.keys(fields).forEach(f => {
+    LANGS.forEach(l => {
+      const def = defaults(r, id, l, custom)[f], val = String(form[l][f] || '').trim();
+      if (!val || val === def.trim()) return;
+      (payload[f] = payload[f] || {})[l] = (f === 's' || f === 'tp') ? lines(val) : val;
+    });
+  });
+  if (custom && !(payload.t && payload.t.en)) { toast('English title is required', true); return; }
+  const meaningful = custom || payload.hidden || payload.badge || payload.icon || payload.src || ['t','d','w','s','tp','tm'].some(f => payload[f]);
+  try {
+    if (!meaningful) { await deleteDoc(doc(db, 'docContent', DC.keyOf(r, id))); delete ovr[DC.keyOf(r, id)]; }
+    else { await setDoc(doc(db, 'docContent', DC.keyOf(r, id)), payload); payload.updatedAt = Date.now(); ovr[DC.keyOf(r, id)] = payload; }
+    DC.applyList(Object.values(ovr)); dirty = false; renderList(); toast(meaningful ? 'Saved' : 'Nothing changed, back to built-in');
+  } catch (e) { console.error(e); toast('Could not save: ' + (e.code === 'permission-denied' ? 'Firestore rules do not allow this yet (see note below)' : e.message), true); }
+}
+async function reset() {
+  if (!confirm('Remove all your edits for this document and use the built-in text?')) return;
+  try { await deleteDoc(doc(db, 'docContent', DC.keyOf(sel.r, sel.id))); delete ovr[DC.keyOf(sel.r, sel.id)]; DC.applyList(Object.values(ovr)); dirty = false; openDoc(sel.r, sel.id); toast('Reset to built-in'); }
+  catch (e) { toast('Could not reset: ' + e.message, true); }
+}
+async function remove() {
+  if (!confirm('Delete this document for good?')) return;
+  try { await deleteDoc(doc(db, 'docContent', DC.keyOf(sel.r, sel.id))); delete ovr[DC.keyOf(sel.r, sel.id)]; DC.applyList(Object.values(ovr)); dirty = false; sel = null; form = null; $('editor').innerHTML = '<div class="empty">Document deleted.</div>'; renderList(); toast('Deleted'); }
+  catch (e) { toast('Could not delete: ' + e.message, true); }
+}
+
+/* ---------- add document ---------- */
+$('addBtn').onclick = () => { $('nDest').value = dest; $('nTitle').value = ''; $('nDesc').value = ''; $('modal').classList.add('open'); $('nTitle').focus(); };
+$('nCancel').onclick = () => $('modal').classList.remove('open');
+$('nCreate').onclick = async () => {
+  const title = $('nTitle').value.trim(); if (!title) { toast('Enter a title', true); return; }
+  const r = $('nDest').value, id = 'c' + Date.now().toString(36);
+  const payload = { r, id, custom: true, order: Date.now(), badge: 'req', icon: 'file', t: { en: title }, updatedAt: serverTimestamp(), updatedBy: auth.currentUser.email };
+  if ($('nDesc').value.trim()) payload.d = { en: $('nDesc').value.trim() };
+  try {
+    await setDoc(doc(db, 'docContent', DC.keyOf(r, id)), payload); payload.updatedAt = Date.now(); ovr[DC.keyOf(r, id)] = payload;
+    DC.applyList(Object.values(ovr)); $('modal').classList.remove('open');
+    dirty = false; dest = r; renderDests(); renderList(); openDoc(r, id); toast('Document created. Fill in the details and save.');
+  } catch (e) { toast('Could not create: ' + (e.code === 'permission-denied' ? 'Firestore rules do not allow this yet (see note below)' : e.message), true); }
+};
+$('dest').onchange = () => { if (dirty && !confirm('Discard unsaved changes?')) { $('dest').value = dest; return; } dest = $('dest').value; sel = null; form = null; dirty = false; $('editor').innerHTML = '<div class="empty">Choose a document on the left to edit it.</div>'; renderList(); };
+window.addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+
+/* ---------- auth + load ---------- */
+async function load() {
+  try {
+    const list = await DC.fetchAll();
+    ovr = {}; list.forEach(o => { if (o && o.r && o.id) ovr[DC.keyOf(o.r, o.id)] = o; });
+    DC.applyList(Object.values(ovr));
+  } catch (e) { console.error(e); toast('Could not load saved edits: ' + e.message, true); }
+  renderDests(); renderList();
+}
+onAuthStateChanged(auth, user => {
+  const ok = user && user.email === ADMIN_EMAIL;
+  $('gate').style.display = ok ? 'none' : 'flex';
+  $('app').classList.toggle('open', !!ok);
+  if (ok) load();
+  else if (user) { $('gate-err').classList.add('show'); signOut(auth); }
+});
+</script>
+</body>
+</html>

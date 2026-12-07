@@ -698,6 +698,8 @@ document.addEventListener('click',e=>{if(!e.target.closest('.nav-dd'))closeAllNa
 
 <!-- ===== DOCUMENTS PAGE ===== -->
 <script src="/Documents/data.js"></script>
+<script src="/Documents/info-common.js"></script>
+<script src="/Documents/content.js"></script>
 <script>
 const LANG_META = {en:{f:'🇬🇧',l:'ENG'},uz:{f:'🇺🇿',l:'UZ'},ru:{f:'🇷🇺',l:'RU'}};
 
@@ -840,6 +842,7 @@ function applyLang(l) {
 function setLang(l) { applyLang(l); }
 
 window.addEventListener('hashchange', function () { if (parseHash()) { resetSearch(); render(); } });
+document.addEventListener('docContentUpdated', function () { render(); });
 applyLang(lang);
 </script>
 </body>

@@ -744,6 +744,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('.nav-dd'))closeAllNa
 <script src="/Documents/info-en.js"></script>
 <script src="/Documents/info-uz.js"></script>
 <script src="/Documents/info-ru.js"></script>
+<script src="/Documents/content.js"></script>
 <script>
 const LANG_META = {en:{f:'🇬🇧',l:'ENG'},uz:{f:'🇺🇿',l:'UZ'},ru:{f:'🇷🇺',l:'RU'}};
 let lang = 'en';
@@ -760,23 +761,25 @@ function esc(s) { return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&l
 // find the document entry for this destination
 const COUNTRY = COUNTRIES.filter(c => c.id === R)[0] || null;
 const LIST = COUNTRY ? COUNTRY.docs : (DOCS[R] || []);
-const ENTRY = LIST.filter(d => d[1] === D)[0] || null;
+function getEntry() { return LIST.filter(d => d[1] === D)[0] || null; }
 const REGION_ICON = COUNTRY ? 'pin' : ((REGIONS.filter(r => r[0] === R)[0] || [])[1] || 'pin');
 
 function destName() { return COUNTRY ? t('cn_' + R) : t('tab_' + R); }
 function backHref() { return COUNTRY ? '/Documents/#other/' + R : '/Documents/#' + R; }
 
-function infoFor(l) {
-  const I = (DOC_INFO[l] || DOC_INFO.en);
-  const key = D === 'visa' ? 'v_' + R : DOC_KIND[D];
-  return I[key] || DOC_INFO.en[key] || null;
-}
 
 function render() {
+  const ENTRY = getEntry();
   const crumb = document.getElementById('ddCrumb');
   crumb.href = backHref();
   crumb.innerHTML = svg('arrow') + '<span>' + esc(u('back')) + ' / ' + esc(destName()) + '</span>';
 
+  if (!ENTRY && !DocContent.loaded) {
+    document.getElementById('ddHead').innerHTML = '<h1>&nbsp;</h1>';
+    document.getElementById('ddBody').innerHTML = '';
+    document.getElementById('ddRelated').innerHTML = '';
+    return;
+  }
   if (!ENTRY) {
     document.title = u('missing') + ' · Chetta';
     document.getElementById('ddHead').innerHTML = '<h1>' + esc(u('missing')) + '</h1><p>' + esc(u('missing_sub')) + '</p>';
@@ -788,7 +791,7 @@ function render() {
   const [icon, id, badge] = ENTRY;
   const title = t('d_' + R + '_' + id + '_t');
   const desc = t('d_' + R + '_' + id + '_d');
-  const info = infoFor(lang);
+  const info = DocContent.infoFor(R, D, lang);
   document.title = title + ' · ' + u('back') + ' · Chetta';
 
   document.getElementById('ddHead').innerHTML =
@@ -807,8 +810,9 @@ function render() {
       '<div class="dd-fact"><span>' + esc(u('status')) + '</span><span>' + esc(t('b_' + badge)) + '</span></div>' +
       '<div class="dd-fact"><span>' + esc(u('timing')) + '</span><span>' + esc(info.tm) + '</span></div></div>';
   }
-  if (id === 'visa' && DOC_SRC[R]) {
-    aside += '<div class="dd-card"><h3>' + esc(u('source')) + '</h3><a class="dd-src" href="' + DOC_SRC[R][1] + '" target="_blank" rel="noopener noreferrer">' + esc(DOC_SRC[R][0]) + ' &#8599;</a></div>';
+  const src = DocContent.sourceFor(R, id);
+  if (src) {
+    aside += '<div class="dd-card"><h3>' + esc(u('source')) + '</h3><a class="dd-src" href="' + esc(src[1]) + '" target="_blank" rel="noopener noreferrer">' + esc(src[0]) + ' &#8599;</a></div>';
   }
   aside += '<div class="dd-notice">' + esc(u('notice')) + '</div>';
   document.getElementById('ddBody').innerHTML = '<div class="dd-wrap"><div>' + main + '</div><aside class="dd-aside">' + aside + '</aside></div>';
@@ -838,6 +842,7 @@ function applyLang(l) {
 }
 function setLang(l) { applyLang(l); }
 applyLang(lang);
+document.addEventListener('docContentUpdated', render);
 
 </script>
 </body>
