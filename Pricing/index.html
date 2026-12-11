@@ -826,7 +826,8 @@ html[data-theme="dark"] #desmos-graph, html[data-theme="dark"] #desmos-sci{backg
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(min(300px,100%),1fr));
             gap: 32px;
-            margin-top: 60px;
+            margin: 60px auto 0;
+            max-width: 760px;
         }
  
         .pricing-card {
@@ -1573,27 +1574,6 @@ document.getElementById('authOv')?.addEventListener('click', function(e){ if(e.t
                 <button class="cta-button primary" onclick="handlePlanSelection('pro')">Get Pro Access</button>
             </div>
  
-            <!-- Lifetime Plan -->
-            <div class="pricing-card">
-                <h3 class="plan-name">Lifetime</h3>
-                <p class="plan-description">One-time payment, forever access</p>
-                
-                <div class="price-section">
-                    <div class="price">480 000 <span style="font-size:.5em;font-weight:600">so'm</span></div>
-                    <div class="billing-period">$39.99 · Pay once, use forever</div>
-                </div>
- 
-                <ul class="features-list">
-                    <li>All Pro features included</li>
-                    <li>Lifetime updates</li>
-                    <li>Priority email support</li>
-                    <li>Early access to new features</li>
-                    <li>Community access</li>
-                    <li>No recurring charges</li>
-                </ul>
- 
-                <button class="cta-button primary" onclick="handlePlanSelection('lifetime')">Get Lifetime Access</button>
-            </div>
         </div>
  
         <!-- FAQ Section -->
@@ -1651,8 +1631,6 @@ document.getElementById('authOv')?.addEventListener('click', function(e){ if(e.t
             let planLabel, priceText, periodText;
             if (plan === 'pro') {
                 planLabel = 'Pro (Lifetime)'; priceText = "50 000 so'm"; periodText = '$3.99 · One-time payment';
-            } else if (plan === 'lifetime') {
-                planLabel = 'Lifetime'; priceText = "480 000 so'm"; periodText = '$39.99 · One-time payment';
             }
 
             openPaymentModal(planLabel, priceText, periodText);
