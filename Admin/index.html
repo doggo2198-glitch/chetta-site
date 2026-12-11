@@ -108,7 +108,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--g50);color:var(--g900);mi
   </div>
 
   <div class="note">
-    <strong>How this works:</strong> when you manually confirm a Pro Monthly payment via Telegram, go to Firebase Console → Firestore Database → <code>users</code> collection → the user's document, and set <code>planExpiresAt</code> to a Timestamp 30 days from today (alongside <code>plan: "pro"</code>). This page reads that field and flags anyone overdue or due within 7 days. Lifetime users don't need this field — they never expire. Adding an <code>email</code> field to the same document (copied from Firebase Auth) will also make them easier to identify here instead of just their UID.
+    <strong>How this works:</strong> Pro is now a one-time payment. When you confirm it via Telegram, go to Firebase Console → Firestore Database → <code>users</code> collection → the user's document, set <code>plan: "pro"</code> and do <strong>not</strong> add <code>planExpiresAt</code>. Only older monthly subscribers should have that field. This page reads that field and flags anyone overdue or due within 7 days. Lifetime users don't need this field — they never expire. Adding an <code>email</code> field to the same document (copied from Firebase Auth) will also make them easier to identify here instead of just their UID.
   </div>
 </div>
 
