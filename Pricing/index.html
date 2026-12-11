@@ -1523,14 +1523,7 @@ document.getElementById('authOv')?.addEventListener('click', function(e){ if(e.t
             <h1>Simple, Transparent Pricing</h1>
             <p>Choose the plan that works best for your university admission journey. SAT & IELTS practice is free for all users.</p>
             
-            <div class="pricing-toggle">
-                <span class="toggle-label">Monthly</span>
-                <label class="toggle-switch">
-                    <input type="checkbox" id="billingToggle">
-                    <span class="toggle-slider"></span>
-                </label>
-                <span class="toggle-label">Lifetime <span class="save-badge">Save 80%</span></span>
-            </div>
+
         </div>
  
         <!-- Pricing Cards -->
@@ -1564,8 +1557,8 @@ document.getElementById('authOv')?.addEventListener('click', function(e){ if(e.t
                 <p class="plan-description">All features for serious applicants</p>
                 
                 <div class="price-section">
-                    <div class="price"><span id="proPrice">49 000 so'm</span></div>
-                    <div class="billing-period" id="proSavings">$3.99/month</div>
+                    <div class="price">50 000 <span style="font-size:.5em;font-weight:600">so'm</span></div>
+                    <div class="billing-period" id="proSavings">$3.99 · One-time payment, full-time access</div>
                 </div>
  
                 <ul class="features-list">
@@ -1577,7 +1570,7 @@ document.getElementById('authOv')?.addEventListener('click', function(e){ if(e.t
                     <li>Detailed application guidance</li>
                 </ul>
  
-                <button class="cta-button primary" onclick="handlePlanSelection('pro')">Start Free Trial</button>
+                <button class="cta-button primary" onclick="handlePlanSelection('pro')">Get Pro Access</button>
             </div>
  
             <!-- Lifetime Plan -->
@@ -1609,11 +1602,11 @@ document.getElementById('authOv')?.addEventListener('click', function(e){ if(e.t
             <div class="faq-grid">
                 <div class="faq-item">
                     <h3>Can I change plans anytime?</h3>
-                    <p>Yes! You can upgrade or downgrade your subscription at any time. Changes take effect immediately.</p>
+                    <p>Yes! You can upgrade your plan at any time.</p>
                 </div>
                 <div class="faq-item">
                     <h3>Is there a free trial?</h3>
-                    <p>Pro subscribers get a 14-day free trial. No credit card required to start exploring.</p>
+                    <p>You can start with the free Standard plan. No payment card required.</p>
                 </div>
                 <div class="faq-item">
                     <h3>What payment methods do you accept?</h3>
@@ -1624,38 +1617,21 @@ document.getElementById('authOv')?.addEventListener('click', function(e){ if(e.t
                     <p>Absolutely. We use industry-standard encryption and never store your card details on our servers.</p>
                 </div>
                 <div class="faq-item">
-                    <h3>What if I cancel my subscription?</h3>
-                    <p>You can cancel anytime with no penalties. Your Pro access continues until the end of your billing cycle.</p>
+                    <h3>Is Pro a subscription?</h3>
+                    <p>No. Pro is a one-time payment with full-time access and no recurring charges.</p>
                 </div>
                 <div class="faq-item">
                     <h3>Do you offer refunds?</h3>
-                    <p>We offer a 30-day money-back guarantee for all new subscriptions if you're not satisfied.</p>
+                    <p>We offer a 30-day money-back guarantee for all new purchases if you're not satisfied.</p>
                 </div>
             </div>
         </div>
     </div>
  
     <script>
-        // Toggle between monthly and lifetime pricing
-        const billingToggle = document.getElementById('billingToggle');
-        const proPrice = document.getElementById('proPrice');
-        const proSavings = document.getElementById('proSavings');
-
-        billingToggle.addEventListener('change', function() {
-            if (this.checked) {
-                // Lifetime selected
-                proPrice.textContent = '480 000 so\'m';
-                proSavings.textContent = '$39.99 · One-time payment';
-            } else {
-                // Monthly selected
-                proPrice.textContent = '49 000 so\'m';
-                proSavings.textContent = '$3.99/month · Billed monthly';
-            }
-        });
- 
         // ── Manual payment config ──
-        const PAYMENT_CARD_NUMBER = '4916 9903 3364 8076';
-        const PAYMENT_CARD_NAME   = 'XAKIMJANOV JAXONGIR';
+        const PAYMENT_CARD_NUMBER = '4916 9903 7727 1090';
+        const PAYMENT_CARD_NAME   = 'XAKIMJANOV OYBEK';
         const PAYMENT_TELEGRAM    = 'mb1ney'; // t.me/mb1ney — no @
 
         // Handle plan selection
@@ -1674,11 +1650,7 @@ document.getElementById('authOv')?.addEventListener('click', function(e){ if(e.t
 
             let planLabel, priceText, periodText;
             if (plan === 'pro') {
-                if (billingToggle.checked) {
-                    planLabel = 'Pro (Lifetime)'; priceText = "480 000 so'm"; periodText = '$39.99 · One-time payment';
-                } else {
-                    planLabel = 'Pro (Monthly)'; priceText = "49 000 so'm"; periodText = '$3.99/month';
-                }
+                planLabel = 'Pro (Lifetime)'; priceText = "50 000 so'm"; periodText = '$3.99 · One-time payment';
             } else if (plan === 'lifetime') {
                 planLabel = 'Lifetime'; priceText = "480 000 so'm"; periodText = '$39.99 · One-time payment';
             }
@@ -1750,7 +1722,7 @@ document.getElementById('authOv')?.addEventListener('click', function(e){ if(e.t
       <div class="pay-summary">
         <div class="pay-summary-label">Plan</div>
         <div class="pay-summary-plan" id="pay-plan-name">Pro</div>
-        <span class="pay-summary-price" id="pay-plan-price">49 000 so'm</span><span class="pay-summary-period" id="pay-plan-period">$3.99/month</span>
+        <span class="pay-summary-price" id="pay-plan-price">50 000 so'm</span><span class="pay-summary-period" id="pay-plan-period">$3.99 · One-time payment</span>
       </div>
 
       <div class="pay-step">
@@ -1760,11 +1732,11 @@ document.getElementById('authOv')?.addEventListener('click', function(e){ if(e.t
       <div class="pay-card-box">
         <div class="pay-card-label">Card number</div>
         <div class="pay-card-row">
-          <span class="pay-card-number" id="pay-card-number">4916 9903 3364 8076</span>
+          <span class="pay-card-number" id="pay-card-number">4916 9903 7727 1090</span>
           <button class="pay-copy-btn" id="pay-copy-btn" onclick="copyCardNumber()">⧉</button>
         </div>
         <div class="pay-card-label">Cardholder</div>
-        <div class="pay-card-name">XAKIMJANOV JAXONGIR</div>
+        <div class="pay-card-name">XAKIMJANOV OYBEK</div>
       </div>
 
       <div class="pay-step">
