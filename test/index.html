@@ -1009,10 +1009,11 @@ html[data-theme="dark"] .skill-item-bar{background:var(--d-surface2)}
 <style>
 /* MIT photo hero (test) */
 .mit-hero{position:relative;display:flex;flex-direction:column;align-items:center;gap:1rem;height:calc(100vh - 58px);height:calc(100svh - 58px);min-height:560px;padding:clamp(20px,4vh,48px) 20px 24px;text-align:center;overflow:hidden;background:#2b2748}
-.mit-hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%}
-@media(max-aspect-ratio:4/5){.mit-hero picture img{object-position:78% 50%}}
+.mit-hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
 .mit-hero::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(12,14,40,.66) 0,rgba(12,14,40,.46) 30%,transparent 50%,transparent 72%,rgba(4,22,12,.5))}
-.mit-hero>*:not(picture){position:relative;z-index:1}
+.mit-hero .mit-credit{position:absolute;right:8px;bottom:4px;z-index:2;font-size:10px;color:#fff;text-decoration:none;text-shadow:0 1px 4px #000}
+.mit-credit[hidden]{display:none}
+.mit-hero>*:not(picture):not(.mit-credit){position:relative;z-index:1}
 .mit-hero h1{margin:0;color:#fff;font:400 clamp(2.7rem,min(5.6vw,9vh),5.2rem)/1.05 'Instrument Serif',serif;letter-spacing:-1px;text-shadow:0 2px 24px rgba(3,20,50,.45);text-wrap:balance}
 .mit-hero h1 em{color:#ffd57a;font-style:italic}
 .mit-hero p{margin:0;max-width:540px;color:#fff;font-size:clamp(.95rem,2.2vh,1.1rem);line-height:1.55;text-shadow:0 1px 10px rgba(3,20,50,.7)}
@@ -1026,7 +1027,8 @@ html[data-theme="dark"] .skill-item-bar{background:var(--d-surface2)}
 @media(max-width:680px){.mit-acts{margin-top:auto;flex-direction:column;width:100%;max-width:320px}.mit-links{margin-top:0;gap:6px}.mit-links a{padding:.55rem .7rem;font-size:.78rem}.mit-hero h1{font-size:2.6rem}}
 </style>
 <div class="mit-hero">
-  <picture><img src="/test/mit-sunset.jpg" alt="MIT's Killian Court and Great Dome at sunset" fetchpriority="high"></picture>
+  <picture><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Great_Dome%2C_Massachusetts_Institute_of_Technology%2C_Cambridge_MA.jpg?width=1920" srcset="https://commons.wikimedia.org/wiki/Special:FilePath/Great_Dome%2C_Massachusetts_Institute_of_Technology%2C_Cambridge_MA.jpg?width=1280 1280w, https://commons.wikimedia.org/wiki/Special:FilePath/Great_Dome%2C_Massachusetts_Institute_of_Technology%2C_Cambridge_MA.jpg?width=1920 1920w, https://commons.wikimedia.org/wiki/Special:FilePath/Great_Dome%2C_Massachusetts_Institute_of_Technology%2C_Cambridge_MA.jpg?width=2560 2560w" sizes="(max-aspect-ratio: 4/5) 1100px, 100vw" alt="The Great Dome of MIT" fetchpriority="high" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/test/mit-sunset.jpg';document.getElementById('mit-credit').hidden=true"></picture>
+  <a id="mit-credit" class="mit-credit" href="https://commons.wikimedia.org/wiki/File:Great_Dome,_Massachusetts_Institute_of_Technology,_Cambridge_MA.jpg" target="_blank" rel="noopener">© John Phelan · CC BY 3.0</a>
   <h1 data-i18n="hero_h1">Get into your <em>dream university</em>.</h1>
   <p data-i18n="hero_sub">Chetta gives you the tools, data, and AI guidance to navigate the most competitive university admissions in the world.</p>
   <div class="mit-acts">
