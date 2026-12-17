@@ -153,12 +153,58 @@
   function regionOf(u) { return ["usa", "uk", "canada", "europe", "asia", "australia"].indexOf(u.r) >= 0 ? u.r : "other"; }
   function hue(str) { var h = 0; for (var i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) % 360; return h; }
   function initials(u) { var s = (u.s || u.n || "?").replace(/[^A-Za-zА-Яа-я0-9 ]/g, ""); var p = s.split(/\s+/).filter(Boolean); return (p.length > 1 ? p[0][0] + p[1][0] : s.slice(0, 2)).toUpperCase(); }
-  // Real university logo from the school's own site icon; falls back to the emoji from the university database.
+  // Each school's own logo, looked up across several sources (best resolution wins). No emojis: a school with no
+  // reachable logo shows a colored initials tile instead.
+  var LOGO = {};
+  function logoCandidates(h) {
+    return [
+      "https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&url=https://" + h + "&size=128",
+      "https://" + h + "/apple-touch-icon.png",
+      "https://www." + h + "/apple-touch-icon.png",
+      "https://icons.duckduckgo.com/ip3/" + h + ".ico"
+    ];
+  }
+  function probeImg(url) {
+    return new Promise(function (res) {
+      var im = new Image(); im.referrerPolicy = "no-referrer";
+      im.onload = function () { res({ url: url, w: im.naturalWidth }); };
+      im.onerror = function () { res(null); };
+      im.src = url;
+    });
+  }
+  var logoSlots = 0, logoQueue = [];
+  function logoRun(fn) { return new Promise(function (res) { logoQueue.push({ fn: fn, res: res }); logoPump(); }); }
+  function logoPump() {
+    while (logoSlots < 10 && logoQueue.length) {
+      var job = logoQueue.shift(); logoSlots++;
+      (function (j) { j.fn().then(function (v) { logoSlots--; j.res(v); logoPump(); }); })(job);
+    }
+  }
+  function resolveLogo(h) {
+    if (LOGO[h] !== undefined) return Promise.resolve(LOGO[h]);
+    return logoRun(async function () {
+      var weak = null, list = logoCandidates(h);
+      for (var k = 0; k < list.length; k++) {
+        var r = await probeImg(list[k]);
+        if (!r) continue;
+        if (r.w >= 64) { LOGO[h] = r.url; return r.url; }
+        if (!weak || r.w > weak.w) weak = r;
+      }
+      LOGO[h] = weak ? weak.url : null;
+      return LOGO[h];
+    });
+  }
+  function hydrateLogos(root) {
+    $$("img.cm-lg[data-h]:not([src])", root || document).forEach(function (im) {
+      resolveLogo(im.getAttribute("data-h")).then(function (url) {
+        if (url && im.isConnected) { im.src = url; im.parentNode.classList.add("ok"); }
+      });
+    });
+  }
   function logoHtml(u) {
-    var host = u.h || "";
-    var fb = u.e || initials(u);
-    return '<div class="cm-logo cm-logo-img"><span class="fb">' + esc(fb) + "</span>" +
-      (host ? '<img class="cm-lg" alt="" loading="lazy" referrerpolicy="no-referrer" src="https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&url=https://' + encodeURIComponent(host) + '&size=128">' : "") + "</div>";
+    var host = u.h || "", cached = host && LOGO[host], hh = hue(u.n || "");
+    return '<div class="cm-logo cm-logo-img' + (cached ? " ok" : "") + '"><span class="fb" style="background:linear-gradient(135deg,hsl(' + hh + ',60%,55%),hsl(' + ((hh + 40) % 360) + ',65%,42%));color:#fff;font-weight:700;font-size:1rem">' + esc(initials(u)) + "</span>" +
+      (host ? '<img class="cm-lg" alt="" referrerpolicy="no-referrer" data-h="' + esc(host) + '"' + (cached ? ' src="' + esc(cached) + '"' : "") + ">" : "") + "</div>";
   }
   function navLogoSrc() { var im = document.querySelector("nav .nav-logo img"); return im ? im.getAttribute("src") : ""; }
   function myListIds() { var a = lsGet(KEY.saved, []); return Array.isArray(a) ? a.filter(function (id) { return uniById(id); }) : []; }
@@ -200,6 +246,7 @@
     }).join("");
     if (list.length > S.shown) html += '<button type="button" class="cm-btn ghost sm" data-act="moreSchools" style="margin:.3rem auto 0;display:flex">+ ' + (list.length - S.shown) + "</button>";
     box.innerHTML = html;
+    hydrateLogos(box);
   }
   function toggleSchool(id) {
     var i = S.selected.indexOf(id);
@@ -619,6 +666,7 @@
       '<div class="cm-cols"><div class="cm-col">' + left + '</div><div class="cm-col">' + right + '</div></div><p class="cm-disc">' + esc(t("disclaimer")) + "</p>" +
       (saved && !S.isExample ? '<div style="text-align:center;margin-top:1rem"><button class="cm-link" data-act="deleteCurrent">🗑 ' + esc(t("remove_saved")) + "</button></div>" : "");
     requestAnimationFrame(function () { setTimeout(animateReport, 60); });
+    hydrateLogos($("#cmReport"));
     updateWi();
   }
   function animateReport() {
@@ -747,10 +795,6 @@
     if (!UNIS.length || !ENGINE) { console.error("Profile Analyzer: data/engine missing"); return; }
     loadDraft();
     var root = $("#cmRoot");
-    // Google returns a 16px generic globe when a site has no icon: treat that (and load errors) as "no logo" and show the emoji instead.
-    function dropBadLogo(e) { var im = e.target; if (!im || !im.classList || !im.classList.contains("cm-lg")) return; if (e.type === "error" || im.naturalWidth <= 16) im.remove(); else im.parentNode.classList.add("ok"); }
-    document.addEventListener("load", dropBadLogo, true);
-    document.addEventListener("error", dropBadLogo, true);
     root.addEventListener("click", onClick);
     root.addEventListener("input", onInput);
     root.addEventListener("change", onInput);

@@ -285,6 +285,6 @@ html[data-theme="dark"] .cm-boost{background:linear-gradient(160deg,#2a1c10,#1f1
 
 /* university logos: each school's own logo as a rounded square; emoji tile only if none exists */
 .cm-logo.cm-logo-img{width:54px;height:54px;border-radius:14px;background:transparent;border:none;color:inherit;overflow:hidden}
-.cm-logo-img .fb{display:grid;place-items:center;width:100%;height:100%;background:var(--cm-soft);font-size:1.45rem;line-height:1}
+.cm-logo-img .fb{display:grid;place-items:center;width:100%;height:100%;line-height:1}
 .cm-logo-img.ok .fb{display:none}
 .cm-logo-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:0;background:transparent}
