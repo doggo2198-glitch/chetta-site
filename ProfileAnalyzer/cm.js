@@ -158,7 +158,7 @@
     var host = u.h || "";
     var fb = u.e || initials(u);
     return '<div class="cm-logo cm-logo-img"><span class="fb">' + esc(fb) + "</span>" +
-      (host ? '<img class="cm-lg" alt="" loading="lazy" referrerpolicy="no-referrer" src="https://www.google.com/s2/favicons?domain=' + encodeURIComponent(host) + '&sz=128">' : "") + "</div>";
+      (host ? '<img class="cm-lg" alt="" loading="lazy" referrerpolicy="no-referrer" src="https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&url=https://' + encodeURIComponent(host) + '&size=128">' : "") + "</div>";
   }
   function navLogoSrc() { var im = document.querySelector("nav .nav-logo img"); return im ? im.getAttribute("src") : ""; }
   function myListIds() { var a = lsGet(KEY.saved, []); return Array.isArray(a) ? a.filter(function (id) { return uniById(id); }) : []; }
@@ -748,7 +748,7 @@
     loadDraft();
     var root = $("#cmRoot");
     // Google returns a 16px generic globe when a site has no icon: treat that (and load errors) as "no logo" and show the emoji instead.
-    function dropBadLogo(e) { var im = e.target; if (im && im.classList && im.classList.contains("cm-lg") && (e.type === "error" || im.naturalWidth <= 16)) im.remove(); }
+    function dropBadLogo(e) { var im = e.target; if (!im || !im.classList || !im.classList.contains("cm-lg")) return; if (e.type === "error" || im.naturalWidth <= 16) im.remove(); else im.parentNode.classList.add("ok"); }
     document.addEventListener("load", dropBadLogo, true);
     document.addEventListener("error", dropBadLogo, true);
     root.addEventListener("click", onClick);
