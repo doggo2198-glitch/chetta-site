@@ -282,3 +282,8 @@ html[data-theme="dark"] .cm-boost{background:linear-gradient(160deg,#2a1c10,#1f1
   .cm-sch-body{display:block!important}.cm-fold .body{display:block!important}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+
+/* university logos */
+.cm-logo.cm-logo-img{background:#fff;border:2px solid var(--cm-line);color:inherit}
+.cm-logo-img .fb{font-size:1.35rem;line-height:1}
+.cm-logo-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:7px;background:#fff}

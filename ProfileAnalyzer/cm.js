@@ -153,7 +153,14 @@
   function regionOf(u) { return ["usa", "uk", "canada", "europe", "asia", "australia"].indexOf(u.r) >= 0 ? u.r : "other"; }
   function hue(str) { var h = 0; for (var i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) % 360; return h; }
   function initials(u) { var s = (u.s || u.n || "?").replace(/[^A-Za-zА-Яа-я0-9 ]/g, ""); var p = s.split(/\s+/).filter(Boolean); return (p.length > 1 ? p[0][0] + p[1][0] : s.slice(0, 2)).toUpperCase(); }
-  function logoHtml(u) { return '<div class="cm-logo" style="background:linear-gradient(135deg,hsl(' + hue(u.n) + ',65%,52%),hsl(' + ((hue(u.n) + 40) % 360) + ',70%,42%))">' + esc(initials(u)) + "</div>"; }
+  // Real university logo from the school's own site icon; falls back to the emoji from the university database.
+  function logoHtml(u) {
+    var host = u.h || "";
+    var fb = u.e || initials(u);
+    return '<div class="cm-logo cm-logo-img"><span class="fb">' + esc(fb) + "</span>" +
+      (host ? '<img class="cm-lg" alt="" loading="lazy" referrerpolicy="no-referrer" src="https://www.google.com/s2/favicons?domain=' + encodeURIComponent(host) + '&sz=128">' : "") + "</div>";
+  }
+  function navLogoSrc() { var im = document.querySelector("nav .nav-logo img"); return im ? im.getAttribute("src") : ""; }
   function myListIds() { var a = lsGet(KEY.saved, []); return Array.isArray(a) ? a.filter(function (id) { return uniById(id); }) : []; }
 
   function renderPicker() {
@@ -163,7 +170,7 @@
     var head =
       '<label class="cm-search">' + IC.search + '<input id="cmQuery" type="text" placeholder="' + esc(t("s1_search")) + '" value="' + esc(S.query) + '" autocomplete="off"></label>' +
       '<button type="button" class="cm-opt' + (allMy ? " on" : "") + '" data-act="useMyList"' + (my.length ? "" : " disabled") + ' style="margin-top:.8rem">' +
-      '<div class="cm-logo" style="background:linear-gradient(135deg,#fde68a,#86efac);font-size:1.3rem">❤️</div><div class="meta"><div class="nm">' + esc(t("s1_list_title")) + '</div><div class="sub">' + esc(my.length ? t("s1_list_sub") + " · " + my.length : t("s1_list_empty")) + '</div></div><span class="cm-radio"></span></button>' +
+      '<div class="cm-logo cm-logo-img">' + (navLogoSrc() ? '<img alt="" src="' + esc(navLogoSrc()) + '" style="object-fit:contain;padding:5px">' : '<span class="fb">🎓</span>') + '</div><div class="meta"><div class="nm">' + esc(t("s1_list_title")) + '</div><div class="sub">' + esc(my.length ? t("s1_list_sub") + " · " + my.length : t("s1_list_empty")) + '</div></div><span class="cm-radio"></span></button>' +
       '<div class="cm-or">' + esc(t("s1_or")) + '</div><div class="cm-chips">' + chips + "</div>";
     var sel = "";
     if (S.selected.length) {
@@ -740,6 +747,10 @@
     if (!UNIS.length || !ENGINE) { console.error("Profile Analyzer: data/engine missing"); return; }
     loadDraft();
     var root = $("#cmRoot");
+    // Google returns a 16px generic globe when a site has no icon: treat that (and load errors) as "no logo" and show the emoji instead.
+    function dropBadLogo(e) { var im = e.target; if (im && im.classList && im.classList.contains("cm-lg") && (e.type === "error" || im.naturalWidth <= 16)) im.remove(); }
+    document.addEventListener("load", dropBadLogo, true);
+    document.addEventListener("error", dropBadLogo, true);
     root.addEventListener("click", onClick);
     root.addEventListener("input", onInput);
     root.addEventListener("change", onInput);
