@@ -44,11 +44,12 @@
 
   var NAV = [
     { href: '/', key: 'home' },
+    { href: '/ProfileAnalyzer/', key: 'ai' },
     { group: 'resources', items: [
       ['/Universities/', 'universities'], ['/Scholarships/', 'scholarships', '/scholarshipprofile'], ['/Interviews/', 'interviews'],
       ['/Activities/', 'activities'], ['/TrueCost/', 'truecost'], ['/StudentProfiles/', 'studentprofiles'], ['/Documents/', 'documents'] ] },
     { group: 'tools', items: [
-      ['/ProfileAnalyzer/', 'ai'], ['/SatPrep/', 'practice'], ['/Extracurriculars/', 'extracurriculars', null, true], ['/Essays/', 'essays'] ] },
+      ['/SatPrep/', 'practice'], ['/Extracurriculars/', 'extracurriculars', null, true], ['/Essays/', 'essays'] ] },
     { href: '/Pricing/', key: 'pricing' },
     { href: '/Feedback/', key: 'feedback' }
   ];

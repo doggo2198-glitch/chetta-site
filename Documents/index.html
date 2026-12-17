@@ -378,6 +378,7 @@ html[data-theme="dark"] .doc-search-x{background:var(--d-border);color:var(--d-t
   <button class="nav-hamburger" id="navHamburger" onclick="toggleMobileNav(event)" aria-label="Menu"><span></span><span></span><span></span></button>
   <div class="nav-links" id="navLinks">
     <button class="nl-btn" onclick="window.location.href='/'" id="nav-home" data-i18n="nav_home">Home</button>
+    <button class="nl-btn" id="nav-analyzer" onclick="window.location.href='/ProfileAnalyzer/'" data-i18n="nav_chance">Profile Analyzer</button>
     <div class="nav-dd" id="navResourcesDD">
       <button class="nl-btn nav-dd-trigger active" type="button" onclick="toggleNavDD('navResourcesDD')">
         <span data-i18n="nav_resources">Resources</span>
@@ -401,7 +402,6 @@ html[data-theme="dark"] .doc-search-x{background:var(--d-border);color:var(--d-t
       </button>
       <div class="nav-dd-menu">
         <div class="nav-dd-menu-inner">
-          <div class="nav-dd-item" onclick="window.location.href='/ProfileAnalyzer/'"><span class="nav-dd-item-icon">✦</span><span data-i18n="nav_ai">Profile Analyzer</span></div>
           <div class="nav-dd-item" onclick="window.location.href='/Essays/'"><span class="nav-dd-item-icon">✍️</span><span data-i18n="nav_essays">Essays</span></div>
           <div class="nav-dd-item" onclick="window.location.href='/SatPrep/'"><span class="nav-dd-item-icon">📝</span><span data-i18n="nav_practice">SAT Prep</span></div>
           <div class="nav-dd-item" onclick="(window.chettaPlan==='pro'||window.chettaPlan==='lifetime')?window.location.href='/Extracurriculars/':(document.getElementById('upgradeOv')?document.getElementById('upgradeOv').classList.add('open'):window.location.href='/Pricing/')"><span class="nav-dd-item-icon">🏅</span><span data-i18n="nav_extracurriculars">Extracurriculars</span></div>

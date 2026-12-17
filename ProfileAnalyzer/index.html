@@ -306,6 +306,7 @@ html[data-theme="dark"] #pageLoader{background:var(--d-surface)}
 @media(max-width:380px){nav #authBtns .btn-ghost{display:none!important}}
 @media(max-width:340px){nav .nav-logo em{display:none}nav .nav-logo{font-size:1.05rem}}
 </style>
+<link rel="stylesheet" href="/ProfileAnalyzer/cm.css">
 <script src="/sidebar.js" defer></script>
 <script src="/langseg.js" defer></script>
 </head>
@@ -355,6 +356,7 @@ html[data-theme="dark"] #pageLoader{background:var(--d-surface)}
   <button class="nav-hamburger" id="navHamburger" onclick="toggleMobileNav(event)" aria-label="Menu"><span></span><span></span><span></span></button>
   <div class="nav-links" id="navLinks">
     <button class="nl-btn" onclick="window.location.href='/'" id="nav-home" data-i18n="nav_home">Home</button>
+    <button class="nl-btn active" id="nav-analyzer" onclick="window.location.href='/ProfileAnalyzer/'" data-i18n="nav_chance" data-i-nav>Profile Analyzer</button>
     <div class="nav-dd" id="navResourcesDD">
       <button class="nl-btn nav-dd-trigger" type="button" onclick="toggleNavDD('navResourcesDD')">
         <span data-i18n="nav_resources">Resources</span>
@@ -371,13 +373,12 @@ html[data-theme="dark"] #pageLoader{background:var(--d-surface)}
       </div>
     </div>
     <div class="nav-dd" id="navToolsDD">
-      <button class="nl-btn nav-dd-trigger active" type="button" onclick="toggleNavDD('navToolsDD')">
+      <button class="nl-btn nav-dd-trigger" type="button" onclick="toggleNavDD('navToolsDD')">
         <span data-i18n="nav_tools">Tools</span>
         <svg class="nav-dd-chevron" viewBox="0 0 12 8" fill="none"><path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
       <div class="nav-dd-menu">
         <div class="nav-dd-menu-inner">
-          <div class="nav-dd-item" onclick="window.location.href='/ProfileAnalyzer/'"><span class="nav-dd-item-icon">✦</span><span data-i18n="nav_ai">Profile Analyzer</span></div>
           <div class="nav-dd-item" onclick="window.location.href='/Essays/'"><span class="nav-dd-item-icon">✍️</span><span data-i18n="nav_essays">Essays</span></div>
           <div class="nav-dd-item" onclick="window.location.href='/SatPrep/'"><span class="nav-dd-item-icon">📝</span><span data-i18n="nav_practice">SAT Prep</span></div>
           <div class="nav-dd-item" onclick="(window.chettaPlan==='pro'||window.chettaPlan==='lifetime')?window.location.href='/Extracurriculars/':(document.getElementById('upgradeOv')?document.getElementById('upgradeOv').classList.add('open'):window.location.href='/Pricing/')"><span class="nav-dd-item-icon">🏅</span><span data-i18n="nav_extracurriculars">Extracurriculars</span></div>
@@ -500,72 +501,77 @@ html[data-theme="dark"] #pageLoader{background:var(--d-surface)}
   </div>
 </div>
 
-<!-- ===== PAGE HEADER ===== -->
-<div class="page-hd">
-  <div class="page-hd-inner">
-    <div class="page-hd-eye">✦ Profile Analyzer</div>
-    <h2>Your <em>admission chances</em>, instantly.</h2>
-    <p>Fill in your profile and Chetta's AI will score your application and match you with universities and scholarships.</p>
-    <div class="trial-note" id="trialNote">🔒 Full details are a Pro feature</div>
-  </div>
-</div>
+<!-- ===== CHANCE ME ===== -->
+<div class="cm-root" id="cmRoot">
 
-<div class="wrap">
-
-  <div class="form-card">
-
-    <div class="grid2">
-      <div>
-        <label class="field-lbl">📊 GPA</label>
-        <input class="field-in" id="gpa" placeholder="e.g. 4.0">
+  <div class="cm-view" data-view="form">
+    <header class="cm-hero">
+      <h1 data-i="hero_title">Take your shot<br>at any school</h1>
+      <p data-i="hero_sub"></p>
+      <div class="cm-quick">
+        <div class="cm-quick-row">
+          <svg class="cm-quick-ic" viewBox="0 0 24 24"><path d="M6 2h8l5 5v13a2 2 0 01-2 2H6a2 2 0 01-2-2V4a2 2 0 012-2z" fill="#38bdf8"/><path d="M14 2v5h5" fill="#bae6fd"/><path d="M8 13h8M8 17h5" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span class="t" data-i="ex_title">See an example</span>
+          <button type="button" class="cm-pill" data-act="example" data-i="ex_btn">See example report</button>
+        </div>
+        <div class="cm-quick-row">
+          <svg class="cm-quick-ic" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5l8-3z" fill="#38bdf8"/><path d="M8.5 12l2.5 2.5L16 9.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="t" data-i="priv_title">How we protect your work and data</span>
+          <button type="button" class="cm-pill" data-act="privacy" data-i="priv_btn">Learn more</button>
+        </div>
       </div>
-      <div>
-        <label class="field-lbl">📝 SAT Score</label>
-        <input class="field-in" id="sat" placeholder="e.g. 1410">
+    </header>
+
+    <div class="cm-wrap">
+      <div id="cmDraftNote"></div>
+      <div id="cmLanding" style="display:grid;gap:1.2rem;margin-bottom:2.2rem"></div>
+      <div class="cm-steps">
+        <section class="cm-step">
+          <div class="cm-num">1</div>
+          <h2 data-i="s1_title">Choose schools</h2>
+          <div id="cmPicker"></div>
+        </section>
+        <section class="cm-step">
+          <div class="cm-num">2</div>
+          <h2 data-i="s2_title">About you</h2>
+          <div class="cm-sub" data-i="s2_prefill">Prefill from a document</div>
+          <div id="cmUpload"></div>
+          <div class="cm-sub" style="margin-top:1.6rem" data-i="s3_manual">Enter details manually</div>
+          <div class="cm-acc" id="cmAcc"></div>
+          <div style="margin-top:1.8rem">
+            <button type="button" class="cm-btn" id="cmSubmit" data-act="submit">Get my review</button>
+            <div class="cm-err" id="cmSubmitErr" role="alert"></div>
+            <div class="cm-hint" id="cmHint"></div>
+          </div>
+        </section>
       </div>
     </div>
-
-    <div class="grid2">
-      <div>
-        <label class="field-lbl">🌐 IELTS Score</label>
-        <input class="field-in" id="ielts" placeholder="e.g. 7.0">
-      </div>
-      <div>
-        <label class="field-lbl">🎓 Intended Major</label>
-        <input class="field-in" id="major" placeholder="e.g. Computer Science">
-      </div>
-    </div>
-
-    <div class="grid2">
-      <div>
-        <label class="field-lbl">🏛 Preferred Country</label>
-        <input class="field-in" id="country" placeholder="e.g. USA">
-      </div>
-      <div>
-        <label class="field-lbl">💰 Budget / Scholarship Need</label>
-        <input class="field-in" id="budget" placeholder="e.g. Need full scholarship">
-      </div>
-    </div>
-
-    <label class="field-lbl">⚡ Extracurricular Activities</label>
-    <textarea class="field-in" id="activities" placeholder="One per line, e.g.&#10;Built website&#10;Olympiad participant&#10;Volunteer work"></textarea>
-
-    <label class="field-lbl">🏆 Awards and Achievements</label>
-    <textarea class="field-in" id="awards" placeholder="One per line, e.g.&#10;Math Olympiad 3rd place&#10;Hackathon finalist"></textarea>
-
-    <label class="field-lbl">🔬 Projects / Research</label>
-    <textarea class="field-in" id="research" placeholder="e.g. AI project, Research project"></textarea>
-
-    <div class="actions">
-      <button class="h-btn-main" id="analyzeBtn" onclick="analyzeProfile()">✦ Analyze My Profile</button>
-      <button class="h-btn-sec" id="uniBtn" onclick="findUniversities()">🏛 Find Universities</button>
-    </div>
-
   </div>
 
-  <div id="result"></div>
+  <div class="cm-view" data-view="loading" hidden>
+    <div class="cm-loading">
+      <div id="cmLdBox">
+        <h2 data-i="loading_title">Reviewing your application</h2>
+        <div id="cmLd"></div>
+        <div class="cm-tip" id="cmTip"></div>
+        <div class="cm-long" id="cmLong"></div>
+      </div>
+      <div id="cmErrBox" hidden>
+        <p id="cmErrMsg" style="color:var(--cm-red);font-weight:500;line-height:1.6;margin-bottom:1.2rem"></p>
+        <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+          <button type="button" class="cm-btn sm" id="cmRetry" data-act="retry"></button>
+          <button type="button" class="cm-btn ghost sm" id="cmBackAns" data-act="backAnswers"></button>
+        </div>
+      </div>
+    </div>
+  </div>
 
+  <div class="cm-view" data-view="report" hidden>
+    <div class="cm-rep" id="cmReport"></div>
+  </div>
 </div>
+<div class="cm-modal" id="cmModal"></div>
+<div class="cm-toast" id="cmToast" role="status"></div>
 
 <!-- ===== FIREBASE AUTH (real wiring — shared with the rest of chetta.xyz) ===== -->
 <script type="module">
@@ -805,241 +811,7 @@ document.getElementById('authOv')?.addEventListener('click', function(e){ if(e.t
 </script>
 
 <!-- ===== PROFILE ANALYZER LOGIC ===== -->
-<script>
 
-const API = "https://chetta-site.onrender.com";
-
-// ==========================
-// PLAN GATING
-// ==========================
-// window.chettaPlan is set for real by the Firebase/Firestore script above.
-// "pro" or "lifetime" unlocks full detail; everyone else sees the overall
-// score/summary only, with the breakdown blurred behind a paywall.
-
-function isPro(){
-  return window.chettaPlan === "pro" || window.chettaPlan === "lifetime";
-}
-function isLocked(){
-  return !isPro();
-}
-
-window.updateTrialNote = function(){
-  const note = document.getElementById("trialNote");
-  if (!note) return;
-  if (isPro()){
-    note.textContent = "✦ Pro plan — unlimited full analyses";
-  } else {
-    note.innerHTML = "🔒 Full details are a Pro feature — <a href='/Pricing/'>upgrade to unlock</a>";
-  }
-};
-updateTrialNote();
-
-function blurWrap(innerHtml, unlockCopy){
-  return `
-    <div class="blur-wrap">
-      <div class="blur-inner">${innerHtml}</div>
-      <div class="blur-cta">
-        <div class="lock-ic">🔒</div>
-        <h4>Unlock the full breakdown</h4>
-        <p>${unlockCopy}</p>
-        <a class="btn-blue" href="/Pricing/">Upgrade to Pro</a>
-      </div>
-    </div>
-  `;
-}
-
-// ==========================
-// PROFILE ANALYSIS
-// ==========================
-
-async function analyzeProfile(){
-
-  const profile = getProfile();
-  const resultEl = document.getElementById("result");
-  const btn = document.getElementById("analyzeBtn");
-  const locked = isLocked();
-
-  resultEl.innerHTML = `<div class="loading-box">✦ Analyzing your profile…</div>`;
-  btn.disabled = true;
-
-  try {
-
-    const response = await fetch(API + "/api/profile", {
-      method:"POST",
-      headers:{ "Content-Type":"application/json" },
-      body:JSON.stringify(profile)
-    });
-
-    const data = await response.json();
-
-    const analysis = typeof data.analysis === "string" ? JSON.parse(data.analysis) : data.analysis;
-
-    // Overall score is ALWAYS shown, never blurred.
-    const scoreHtml = `
-      <div class="score-box">
-        <div class="score-num">${analysis.overallScore}</div>
-        <div class="score-lbl">/ 100 overall score</div>
-      </div>
-    `;
-
-    // Everything below (categories, strengths, weaknesses, recommendations)
-    // gets blurred for every non-Pro user, from the first analysis.
-    const detailsHtml = `
-      <div class="m-sec">Categories</div>
-      <ul class="cat-list">
-        <li class="cat-item"><span>Academics</span><b>${analysis.categories.academics}/100</b></li>
-        <li class="cat-item"><span>Extracurriculars</span><b>${analysis.categories.extracurriculars}/100</b></li>
-        <li class="cat-item"><span>Leadership</span><b>${analysis.categories.leadership}/100</b></li>
-        <li class="cat-item"><span>Achievements</span><b>${analysis.categories.achievements}/100</b></li>
-        <li class="cat-item"><span>Uniqueness</span><b>${analysis.categories.uniqueness}/100</b></li>
-      </ul>
-
-      <div class="m-sec">Strengths</div>
-      <ul class="plain strengths">${analysis.strengths.map(x=>`<li>${x}</li>`).join("")}</ul>
-
-      <div class="m-sec">Weaknesses</div>
-      <ul class="plain weaknesses">${analysis.weaknesses.map(x=>`<li>${x}</li>`).join("")}</ul>
-
-      <div class="m-sec">Recommendations</div>
-      <ul class="plain recs">${analysis.recommendations.map(x=>`<li>${x}</li>`).join("")}</ul>
-    `;
-
-    resultEl.innerHTML = `
-      <div class="result-card">
-        <div class="rc-head"><h3>✦ Profile Analyzer</h3></div>
-        <div class="rc-body">
-          ${scoreHtml}
-          ${locked
-            ? blurWrap(detailsHtml, "Your category breakdown, strengths, weaknesses, and recommendations are ready — upgrade to see them.")
-            : detailsHtml}
-        </div>
-      </div>
-    `;
-
-  } catch(error){
-    console.error(error);
-    resultEl.innerHTML = `<div class="loading-box">Something went wrong — profile analysis failed.</div>`;
-  } finally {
-    btn.disabled = false;
-  }
-
-}
-
-// ==========================
-// UNIVERSITY RECOMMENDATION
-// ==========================
-
-async function findUniversities(){
-
-  const profile = getProfile();
-  const resultEl = document.getElementById("result");
-  const btn = document.getElementById("uniBtn");
-  const locked = isLocked();
-
-  resultEl.innerHTML += `<div class="loading-box">🏛 Matching you with universities…</div>`;
-  btn.disabled = true;
-
-  try{
-
-    const response = await fetch(API + "/api/universities", {
-      method:"POST",
-      headers:{ "Content-Type":"application/json" },
-      body:JSON.stringify(profile)
-    });
-
-    const data = await response.json();
-
-    const universities = data.universities;
-
-    resultEl.innerHTML = resultEl.innerHTML.replace(/<div class="loading-box">🏛[^<]*<\/div>/, "");
-
-    const withCount = universities.withScholarship.length;
-    const withoutCount = universities.withoutScholarship.length;
-
-    // Summary badge is always visible; the actual list of matches is what
-    // gets blurred for every non-Pro user, from the first analysis.
-    const summaryHtml = `
-      <div class="score-box">
-        <div class="score-num">${withCount + withoutCount}</div>
-        <div class="score-lbl">matching universities found (${withCount} with scholarship)</div>
-      </div>
-    `;
-
-    const listHtml = `
-      <div class="m-sec">With Scholarship</div>
-      <ul class="uni-list">
-        ${universities.withScholarship.map(u=>`
-          <li class="uni-item">
-            <div class="ui-top"><span class="uname">${u.university}</span></div>
-            <div class="ui-body">
-              <div class="meta">
-                <span class="pill p-blue">🌍 ${u.country}</span>
-                <span class="pill p-blue">${u.chance} chance</span>
-                <span class="pill p-green">🎓 ${u.scholarship}</span>
-              </div>
-              <div class="reason">${u.reason}</div>
-            </div>
-          </li>
-        `).join("")}
-      </ul>
-
-      <div class="m-sec">Without Scholarship</div>
-      <ul class="uni-list">
-        ${universities.withoutScholarship.map(u=>`
-          <li class="uni-item">
-            <div class="ui-top"><span class="uname">${u.university}</span></div>
-            <div class="ui-body">
-              <div class="meta">
-                <span class="pill p-blue">🌍 ${u.country}</span>
-                <span class="pill p-blue">${u.chance} chance</span>
-              </div>
-              <div class="reason">${u.reason}</div>
-            </div>
-          </li>
-        `).join("")}
-      </ul>
-    `;
-
-    resultEl.innerHTML += `
-      <div class="result-card">
-        <div class="rc-head"><h3>🏛 University Recommendations</h3></div>
-        <div class="rc-body">
-          ${summaryHtml}
-          ${locked
-            ? blurWrap(listHtml, "Your full university list with names, chances, and scholarships is ready — upgrade to see it.")
-            : listHtml}
-        </div>
-      </div>
-    `;
-
-  } catch(error){
-    console.error(error);
-    resultEl.innerHTML += `<div class="loading-box">Something went wrong — university recommendation failed.</div>`;
-  } finally {
-    btn.disabled = false;
-  }
-
-}
-
-// ==========================
-// GET USER DATA
-// ==========================
-
-function getProfile(){
-  return {
-    gpa: document.getElementById("gpa").value,
-    sat: document.getElementById("sat").value,
-    ielts: document.getElementById("ielts").value,
-    major: document.getElementById("major").value,
-    country: document.getElementById("country").value,
-    budget: document.getElementById("budget").value,
-    activities: document.getElementById("activities").value.split("\n").filter(x=>x.trim()),
-    awards: document.getElementById("awards").value.split("\n").filter(x=>x.trim()),
-    research: document.getElementById("research").value
-  };
-}
-
-</script>
  <script
       type="module"
       src="https://static.cloudflareinsights.com/beacon.min.js"
@@ -1090,5 +862,10 @@ document.getElementById('navLinks')?.addEventListener('click',e=>{
 });
 document.addEventListener('click',e=>{if(!e.target.closest('.nav-dd'))closeAllNavDD();if(!e.target.closest('#navLinks')&&!e.target.closest('#navHamburger'))closeMobileNav();});
 </script>
+<script src="/ProfileAnalyzer/unis-data.js"></script>
+<script src="/ProfileAnalyzer/engine.js"></script>
+<script src="/ProfileAnalyzer/cm-i18n.js"></script>
+<script src="/ProfileAnalyzer/cm-sample.js"></script>
+<script src="/ProfileAnalyzer/cm.js"></script>
 </body>
 </html>
