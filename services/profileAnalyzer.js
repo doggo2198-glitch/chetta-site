@@ -428,6 +428,9 @@ export async function analyzeProfile(profile = {}) {
 
         try {
 
+            // The first attempt uses JSON mode. If the model burns its budget on reasoning and returns nothing
+            // ("json_validate_failed", empty failed_generation), later attempts think less and parse the JSON ourselves.
+            const strict = attempt === 1;
             const response = await groq.chat.completions.create({
                 model: MODEL,
                 messages: [
@@ -436,11 +439,10 @@ export async function analyzeProfile(profile = {}) {
                 ],
                 // Low temperature keeps scoring stable and repeatable for the same profile.
                 temperature: 0.25,
-                // Reasoning tokens count toward this limit, so leave generous room.
-                max_tokens: 7000,
-                // Think as hard as the model can: quality over speed.
-                reasoning_effort: "high",
-                response_format: { type: "json_object" }
+                // Reasoning tokens count toward this limit, so leave generous room for the JSON itself.
+                max_completion_tokens: 16000,
+                reasoning_effort: attempt === 1 ? "medium" : "low",
+                ...(strict ? { response_format: { type: "json_object" } } : {})
             });
 
             const text = cleanJSON(response?.choices?.[0]?.message?.content || "");

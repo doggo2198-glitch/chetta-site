@@ -8,8 +8,8 @@
   var ENGINE = window.ChettaChance;
   var MAX_SCHOOLS = 12;
   var MAX_FILE = 30 * 1024 * 1024;
-  // Flip to false to blur the school-by-school notes + what-if simulator for non-Pro users.
-  var FREE_FULL_REPORT = true;
+  // Free users get a preview; Pro / Lifetime users get the full analysis.
+  function isPro() { return window.chettaPlan === "pro" || window.chettaPlan === "lifetime"; }
 
   /* ---------- tiny helpers ---------- */
   function $(s, r) { return (r || document).querySelector(s); }
@@ -424,6 +424,37 @@
     $$(".cm-view").forEach(function (el) { el.hidden = el.getAttribute("data-view") !== v; });
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
+  /* Sections the student left empty score 0 (and drag the overall score down) instead of being skipped.
+     Overall = weighted average of the five section scores, so an empty section really costs something. */
+  var SEC_WEIGHT = { academics: 0.35, activities: 0.25, awards: 0.15, essays: 0.15, context: 0.10 };
+  function emptySections(d) {
+    var out = {};
+    out.academics = !(d.gpa.trim() || d.sat.trim() || d.act.trim() || d.engScore.trim());
+    out.activities = !d.acts.some(function (a) { return a.name.trim(); });
+    out.awards = !d.awards.some(function (a) { return a.name.trim(); });
+    out.essays = wordCount(d.essay) < 20;
+    out.context = !(d.research.trim() || d.context.trim());
+    return out;
+  }
+  function applyEmptyZeros(analysis, d) {
+    if (d.docText) return analysis;   // a document was uploaded: the AI may have read these sections from it
+    var empty = emptySections(d), names = [];
+    Object.keys(SEC_WEIGHT).forEach(function (k) {
+      if (!empty[k]) return;
+      analysis.sections[k] = { provided: true, forced: true, score: 0, summary: "", positives: [], concerns: [] };
+      names.push(t("cat_" + k));
+    });
+    var total = 0;
+    Object.keys(SEC_WEIGHT).forEach(function (k) { total += SEC_WEIGHT[k] * (analysis.sections[k].score || 0); });
+    if (names.length) {
+      analysis.aiOverall = analysis.overallScore;
+      analysis.overallScore = Math.round(total);
+      names.slice().reverse().forEach(function (n) { analysis.weaknesses.unshift(t("weak_empty").replace("{sec}", n)); });
+      analysis.weaknesses = analysis.weaknesses.slice(0, 6);
+    }
+    return analysis;
+  }
+
   function computeResults(analysis, draftSat, needsAid, schoolIds) {
     var sat = parseInt(draftSat, 10) || null;
     var comp = analysis.dataQuality ? analysis.dataQuality.completeness : 60;
@@ -469,6 +500,7 @@
       var analysis = typeof data.analysis === "string" ? JSON.parse(data.analysis) : data.analysis;
       if (!analysis || typeof analysis.overallScore !== "number" || !analysis.sections) throw new Error("bad shape");
       setLoadStep(3);
+      analysis = applyEmptyZeros(analysis, d);
       var results = computeResults(analysis, d.sat, d.aid === "full", ids);
       var rev = { id: uid(), t: Date.now(), lang: lang, schoolIds: ids, profile: stripProfile(d), analysis: analysis, results: results, outlook: ENGINE.outlook(results) };
       await new Promise(function (r) { setTimeout(r, 900); });
@@ -476,7 +508,7 @@
       afterReview(rev);
     } catch (e) {
       console.error(e); stopLoading();
-      $("#cmLdBox").hidden = true; $("#cmErrBox").hidden = false; $("#cmErrMsg").textContent = t("ld_err") + " (" + (e && e.message ? e.message : "error") + ")";
+      $("#cmLdBox").hidden = true; $("#cmErrBox").hidden = false; $("#cmErrMsg").textContent = t("ld_err") + " " + t("ld_err_hint");
     } finally { S.busy = false; }
   }
   function stripProfile(d) { var c = JSON.parse(JSON.stringify(d)); c.docText = c.docText ? c.docText.slice(0, 1500) : ""; return c; }
@@ -529,7 +561,13 @@
       keys.map(function (k) { var tr = a.traits[k]; return '<div class="cm-trait"><div class="row"><span class="nm">' + esc(t("tr_" + k)) + "</span><b>" + tr.score + '</b><button type="button" class="det" data-act="trait">' + esc(t("details")) + ' ▾</button></div><div class="bar"><i style="width:0" data-w="' + tr.score + '"></i></div><div class="sum">' + esc(tr.summary) + "</div></div>"; }).join("") + "</div>";
   }
   function swPanel(a) {
-    return '<div class="cm-panel"><h3>' + esc(t("sw_title")) + '</h3><div class="cm-sw"><div><h4>' + esc(t("strengths")) + "</h4>" + a.strengths.map(function (x) { return '<div class="cm-pt">' + IC.good + "<span>" + esc(x) + "</span></div>"; }).join("") + "</div><div><h4>" + esc(t("weaknesses")) + "</h4>" + a.weaknesses.map(function (x) { return '<div class="cm-pt">' + IC.bad + "<span>" + esc(x) + "</span></div>"; }).join("") + "</div></div></div>";
+    function col(list, icon) {
+      var shown = isPro() ? list : list.slice(0, 2), rest = isPro() ? [] : list.slice(2);
+      var h = shown.map(function (x) { return '<div class="cm-pt">' + icon + "<span>" + esc(x) + "</span></div>"; }).join("");
+      if (rest.length) h += gate(rest.map(function (x) { return '<div class="cm-pt">' + icon + "<span>" + esc(x) + "</span></div>"; }).join(""));
+      return h;
+    }
+    return '<div class="cm-panel"><h3>' + esc(t("sw_title")) + '</h3><div class="cm-sw"><div><h4>' + esc(t("strengths")) + "</h4>" + col(a.strengths, IC.good) + "</div><div><h4>" + esc(t("weaknesses")) + "</h4>" + col(a.weaknesses, IC.bad) + "</div></div></div>";
   }
   function foldList(items, ok) {
     return items.map(function (x) { return '<div class="cm-fold"><button type="button" data-act="fold">' + (ok ? IC.tick : IC.x) + "<span>" + esc(x.title) + "</span>" + IC.chev + '</button><div class="body">' + esc(x.detail || "") + "</div></div>"; }).join("");
@@ -537,7 +575,8 @@
   function catPanel(key, sec) {
     var head = '<div class="top"><h3>' + CAT_ICON[key] + esc(t("cat_" + key)) + '</h3><span class="sc">' + (sec.provided ? sec.score + "/100" : "—") + "</span></div>";
     if (!sec.provided) return '<div class="cm-panel cm-cat">' + head + '<div class="na">' + esc(t("not_provided")) + "</div></div>";
-    return '<div class="cm-panel cm-cat">' + head + '<div class="cm-track"><div class="cm-fill" data-w="' + sec.score + '"></div><div class="cm-knob" data-l="' + sec.score + '" style="left:0">' + miniMascot() + '</div></div><div class="cm-scale"><span>0</span><span>50</span><span>100</span></div><p class="sum">' + esc(sec.summary) + "</p>" + foldList(sec.positives, true) + foldList(sec.concerns, false) + "</div>";
+    if (sec.forced) return '<div class="cm-panel cm-cat">' + head + '<div class="cm-track"><div class="cm-fill" data-w="0"></div><div class="cm-knob" data-l="0" style="left:0">' + miniMascot() + '</div></div><div class="cm-scale"><span>0</span><span>50</span><span>100</span></div><div class="na">' + esc(t("empty_zero")) + "</div></div>";
+    return '<div class="cm-panel cm-cat">' + head + '<div class="cm-track"><div class="cm-fill" data-w="' + sec.score + '"></div><div class="cm-knob" data-l="' + sec.score + '" style="left:0">' + miniMascot() + '</div></div><div class="cm-scale"><span>0</span><span>50</span><span>100</span></div><p class="sum">' + esc(sec.summary) + "</p>" + gate(foldList(sec.positives, true) + foldList(sec.concerns, false)) + "</div>";
   }
   function miniMascot() { return '<svg width="30" height="30" viewBox="0 0 40 40"><rect x="4" y="6" width="32" height="30" rx="13" fill="#38bdf8"/><circle cx="15" cy="21" r="3.6" fill="#0b1220"/><circle cx="26" cy="21" r="3.6" fill="#0b1220"/><circle cx="16.2" cy="19.8" r="1.1" fill="#fff"/><circle cx="27.2" cy="19.8" r="1.1" fill="#fff"/><path d="M2 12l18-9 18 9-18 8z" fill="#2563eb"/></svg>'; }
 
@@ -546,24 +585,30 @@
     var rows = rev.results.slice().sort(function (a, b) { return b.p - a.p; }).map(function (r) {
       var n = notes[r.n.toLowerCase()] || null; if (!n) { var key = Object.keys(notes).filter(function (k) { return k.indexOf((r.s || r.n).toLowerCase()) >= 0 || r.n.toLowerCase().indexOf(k) >= 0; })[0]; n = key ? notes[key] : null; }
       var body = '<div class="cm-range"><i style="left:' + Math.min(r.low, 1) * 100 + "%;width:" + Math.max(2, (r.high - r.low) * 100) + '%"></i><b style="left:' + r.p * 100 + '%"></b></div><div style="font-size:.8rem;color:var(--cm-mute)">' + esc(t("sch_range")) + ": " + pctText(r.low) + " – " + pctText(r.high) + " · " + r.a + "%</div>";
-      if (n) body += "<dl><dt>" + esc(t("sch_fit")) + "</dt><dd>" + esc(n.fit) + "</dd><dt>" + esc(t("sch_gap")) + "</dt><dd>" + esc(n.gap) + "</dd><dt>" + esc(t("sch_tip")) + "</dt><dd>" + esc(n.tip) + "</dd></dl>";
+      if (n && !isPro()) body += lockedRow();
+      else if (n) body += "<dl><dt>" + esc(t("sch_fit")) + "</dt><dd>" + esc(n.fit) + "</dd><dt>" + esc(t("sch_gap")) + "</dt><dd>" + esc(n.gap) + "</dd><dt>" + esc(t("sch_tip")) + "</dt><dd>" + esc(n.tip) + "</dd></dl>";
       return '<div class="cm-sch"><button type="button" class="cm-sch-head" data-act="fold" data-open="sch">' + logoHtml(uniById(r.id) || { n: r.n, s: r.s }) + '<div class="meta"><div class="nm">' + esc(r.n) + '</div><div class="sub"><span class="cm-tier ' + r.tier + '">' + esc(t("tier_" + r.tier)) + "</span>" + esc(r.l) + '</div></div><div class="cm-pct">' + pctNum(r.p) + "%<small>" + esc(t("avg_chance")).toLowerCase() + "</small></div></button>" + '<div class="cm-sch-body">' + body + "</div></div>";
     }).join("");
-    return gate('<div class="cm-panel"><h3>' + esc(t("sch_title")) + "</h3>" + rows + "</div>");
+    return '<div class="cm-panel"><h3>' + esc(t("sch_title")) + "</h3>" + rows + "</div>";
   }
   function planPanel(a) {
     var cats = ["all", "academics", "activities", "awards", "essays", "context"];
     var f = S.planFilter;
     var chips = cats.map(function (c) { return '<button type="button" class="cm-chip' + (f === c ? " on" : "") + '" data-act="planFilter" data-v="' + c + '">' + esc(c === "all" ? t("plan_all") : t("cat_" + c)) + "</button>"; }).join("");
-    var recs = a.recommendations.filter(function (r) { return f === "all" || r.category === f; }).map(function (r) {
+    function card(r) {
       return '<div class="cm-rec"><h4>' + esc(r.title) + "</h4><p>" + esc(r.detail) + '</p><div class="cm-tags"><span class="cm-tag ' + r.impact + '">' + esc(t("impact_" + r.impact)) + '</span><span class="cm-tag">' + esc(t("tf_" + r.timeframe.replace(/ /g, "_"))) + '</span><span class="cm-tag">' + esc(t("cat_" + r.category)) + "</span></div></div>";
-    }).join("");
-    return gate('<div class="cm-panel" id="cmPlan"><h3>' + esc(t("plan_title")) + '</h3><div class="cm-filters">' + chips + "</div>" + (recs || '<div class="cm-empty">—</div>') + "</div>");
+    }
+    var list = a.recommendations.filter(function (r) { return f === "all" || r.category === f; });
+    var free = isPro() ? list : list.slice(0, 2), rest = isPro() ? [] : list.slice(2);
+    var recs = free.map(card).join("") + (rest.length ? gate(rest.map(card).join("")) : "");
+    return '<div class="cm-panel" id="cmPlan"><h3>' + esc(t("plan_title")) + '</h3><div class="cm-filters">' + chips + "</div>" + (recs || '<div class="cm-empty">—</div>') + "</div>";
   }
+  // Blurs content for free users and puts an unlock button on top.
   function gate(html) {
-    if (FREE_FULL_REPORT || window.chettaPlan === "pro" || window.chettaPlan === "lifetime") return html;
-    return '<div style="position:relative"><div style="filter:blur(6px);pointer-events:none;user-select:none">' + html + '</div><a href="/Pricing/" class="cm-btn sm" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)">🔒 Pro</a></div>';
+    if (isPro()) return html;
+    return '<div class="cm-lockwrap"><div class="cm-locked">' + html + '</div><a href="/Pricing/" class="cm-btn sm cm-unlock">🔒 ' + esc(t("unlock")) + "</a></div>";
   }
+  function lockedRow() { return '<a href="/Pricing/" class="cm-lockrow">🔒 ' + esc(t("locked_row")) + "</a>"; }
 
   /* what-if */
   var WEIGHTS = { acad: 0.3, act: 0.25, award: 0.15, essay: 0.2 };
@@ -663,6 +708,7 @@
       (S.isExample ? "" : '<button type="button" class="cm-btn sm' + (saved ? "" : "") + '" id="cmSaveBtn" data-act="' + (saved ? "deleteCurrent" : "saveCurrent") + '"' + (saved ? ' style="background:#16a34a"' : "") + ">" + (saved ? "✓ " + esc(t("saved_dash")) : "💾 " + esc(t("save_dash"))) + "</button>") +
       '<button type="button" class="cm-btn ghost sm" data-act="newReview">' + esc(t("new_review")) + '</button><button type="button" class="cm-btn ghost sm" data-act="print">' + esc(t("export_pdf")) + "</button></div>" +
       (S.isExample ? '<div class="cm-banner">' + esc(t("example_banner")) + "</div>" : "") +
+      (!S.isExample && !isPro() ? '<div class="cm-banner cm-pro-banner">🔒 ' + esc(t("preview_banner")) + ' <a href="/Pricing/">' + esc(t("unlock")) + "</a></div>" : "") +
       '<div class="cm-cols"><div class="cm-col">' + left + '</div><div class="cm-col">' + right + '</div></div><p class="cm-disc">' + esc(t("disclaimer")) + "</p>" +
       (saved && !S.isExample ? '<div style="text-align:center;margin-top:1rem"><button class="cm-link" data-act="deleteCurrent">🗑 ' + esc(t("remove_saved")) + "</button></div>" : "");
     requestAnimationFrame(function () { setTimeout(animateReport, 60); });
@@ -807,6 +853,7 @@
       lang = l; try { localStorage.setItem("cl", l); } catch (e) {}
       renderAll();
     };
+    document.addEventListener("chettaPlanResolved", function () { if (S.view === "report" && S.report) renderReport(); });
     renderAll();
     // deep link from the Dashboard
     var q = new URLSearchParams(location.search), rid = q.get("review");

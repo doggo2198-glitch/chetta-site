@@ -49,7 +49,7 @@
       ['/Universities/', 'universities'], ['/Scholarships/', 'scholarships', '/scholarshipprofile'], ['/Interviews/', 'interviews'],
       ['/Activities/', 'activities'], ['/TrueCost/', 'truecost'], ['/StudentProfiles/', 'studentprofiles'], ['/Documents/', 'documents'] ] },
     { group: 'tools', items: [
-      ['/SatPrep/', 'practice'], ['/Extracurriculars/', 'extracurriculars', null, true], ['/Essays/', 'essays'] ] },
+      ['/ProfileAnalyzer/', 'ai'], ['/SatPrep/', 'practice'], ['/Extracurriculars/', 'extracurriculars', null, true], ['/Essays/', 'essays'] ] },
     { href: '/Pricing/', key: 'pricing' },
     { href: '/Feedback/', key: 'feedback' }
   ];
