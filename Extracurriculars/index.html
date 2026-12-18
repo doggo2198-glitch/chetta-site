@@ -63,76 +63,12 @@ nav{position:sticky;top:0;z-index:900;background:rgba(255,255,255,.94);backdrop-
 
 .pro-mini-badge{background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-size:.55rem;font-weight:700;letter-spacing:.3px;padding:.1rem .4rem;border-radius:100px;margin-left:.3rem;vertical-align:middle}
 
-/* ── Extracurriculars: form ── */
-.ec-field-lbl{display:flex;align-items:center;gap:.4rem;font-size:.78rem;font-weight:600;color:var(--g700);margin-bottom:.4rem}
-.ec-field-lbl .ec-ico{font-size:.85rem}
-.ec-form-card{background:#fff;border:1.5px solid var(--g200);border-radius:var(--rxl);padding:2rem;box-shadow:var(--shadow)}
-.plan-input.ec-input{transition:all .15s;border-color:var(--g200)}
-.plan-input.ec-input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
-.ec-submit-btn{position:relative;overflow:hidden;letter-spacing:.2px}
-.ec-submit-btn:hover{background:#1d4ed8;transform:translateY(-1px);box-shadow:0 6px 18px rgba(37,99,235,.3)}
-.ec-submit-btn:active{transform:translateY(0)}
 
-/* ── Loading: radar scan ── */
-.ec-radar{position:relative;width:96px;height:96px;margin:0 auto 1.5rem;display:flex;align-items:center;justify-content:center}
-.ec-radar-ring{position:absolute;border-radius:50%;border:1.5px solid var(--blue);opacity:0;animation:ec-radar-pulse 2.4s ease-out infinite}
-.ec-radar-ring:nth-child(2){animation-delay:.6s}
-.ec-radar-ring:nth-child(3){animation-delay:1.2s}
-@keyframes ec-radar-pulse{
-  0%{width:16px;height:16px;opacity:.9}
-  100%{width:96px;height:96px;opacity:0}
-}
-.ec-radar-pin{position:relative;z-index:2;width:14px;height:14px;background:var(--blue);border-radius:50%;box-shadow:0 0 0 5px var(--bluepale)}
-.ec-progress-text{margin-top:.25rem;font-size:.92rem;color:var(--g900);font-weight:600;min-height:1.3em;transition:opacity .25s}
-.ec-progress-sub{font-size:.78rem;color:var(--g400);margin-top:.4rem}
 
 /* ── Result cards ── */
-.ec-card{position:relative;background:#fff;border:1.5px solid var(--g200);border-radius:var(--rl);padding:1.35rem 1.35rem 1.35rem 1.6rem;transition:all .18s cubic-bezier(.4,0,.2,1);overflow:hidden}
-.ec-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--ec-accent,var(--blue))}
-.ec-card:hover{border-color:rgba(37,99,235,.3);box-shadow:var(--shadowlg);transform:translateY(-2px)}
-.ec-card-top{display:flex;align-items:flex-start;gap:.75rem;margin-bottom:.55rem}
-.ec-card-avatar{flex-shrink:0;width:38px;height:38px;border-radius:10px;background:var(--ec-accent-pale,var(--bluepale));color:var(--ec-accent,var(--blue));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.95rem;font-family:'Instrument Serif',serif}
-.ec-card-name{font-weight:700;font-size:.98rem;color:var(--g900);line-height:1.35}
-.ec-card-org{font-size:.78rem;color:var(--g500);margin-top:.1rem;display:flex;align-items:center;gap:.3rem;flex-wrap:wrap}
-.ec-card-desc{font-size:.85rem;color:var(--g700);line-height:1.65;margin-bottom:.85rem}
-.ec-card-contact{font-size:.8rem;color:var(--g700);margin-bottom:.4rem;display:flex;align-items:center;gap:.4rem}
-.ec-card-contact a{color:var(--ec-accent,var(--blue));font-weight:600;text-decoration:none}
-.ec-card-contact a:hover{text-decoration:underline}
-.ec-contact-type{text-transform:capitalize;color:var(--g500);font-weight:600}
-.ec-card-source{font-size:.72rem;color:var(--g400);margin-bottom:.7rem;font-style:italic}
-.ec-card-meta{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
-.ec-tag{background:var(--ec-accent-pale,var(--bluepale));color:var(--ec-accent,var(--blue));font-size:.7rem;font-weight:700;padding:.25rem .65rem;border-radius:100px;letter-spacing:.1px}
-.ec-card-link{margin-left:auto;display:inline-flex;align-items:center;gap:.3rem;font-size:.78rem;font-weight:700;color:#fff;background:var(--ec-accent,var(--blue));text-decoration:none;padding:.4rem .8rem;border-radius:100px;transition:all .15s}
-.ec-card-link:hover{filter:brightness(.9);transform:translateX(1px)}
 
-/* ── Empty / error states ── */
-.ec-state-card{text-align:center;padding:2.75rem 1.75rem;border-radius:var(--rxl)}
-.ec-state-icon{font-size:2.1rem;margin-bottom:.6rem}
 
-/* ── Major / Interest selection cards ── */
-.ec-step-title{font-family:'Instrument Serif',serif;font-size:1.6rem;color:var(--g900);margin-bottom:.3rem}
-.ec-step-sub{font-size:.85rem;color:var(--g500);margin-bottom:1.4rem}
-.ec-major-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}
-@media(max-width:640px){.ec-major-grid{grid-template-columns:repeat(2,1fr)}}
-.ec-major-card{display:flex;align-items:center;gap:.65rem;padding:.85rem .9rem;border:1.5px solid var(--g200);border-radius:12px;cursor:pointer;transition:all .15s;background:#fff}
-.ec-major-card:hover{border-color:rgba(37,99,235,.4);background:var(--bluepale)}
-.ec-major-card.selected{border-color:var(--blue);border-width:2px;background:var(--bluepale);box-shadow:0 4px 14px rgba(37,99,235,.12)}
-.ec-major-ico{font-size:1.15rem;flex-shrink:0}
-.ec-major-label{font-size:.85rem;font-weight:600;color:var(--g900);line-height:1.3}
-.ec-major-radio{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--g300);flex-shrink:0;margin-left:auto;transition:all .15s}
-.ec-major-card.selected .ec-major-radio{border-color:var(--blue);border-width:5px}
 
-.ec-interest-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
-@media(max-width:640px){.ec-interest-grid{grid-template-columns:repeat(2,1fr)}}
-.ec-interest-card{position:relative;padding:1.1rem 1rem;border:1.5px solid var(--g200);border-radius:14px;cursor:pointer;transition:all .15s;background:#fff;text-align:left}
-.ec-interest-card:hover{border-color:rgba(37,99,235,.4);box-shadow:var(--shadow)}
-.ec-interest-card.selected{border-color:var(--blue);border-width:2px;background:var(--bluepale);box-shadow:0 4px 14px rgba(37,99,235,.14)}
-.ec-interest-check{position:absolute;top:.8rem;right:.8rem;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--g300);background:#fff;transition:all .15s;display:flex;align-items:center;justify-content:center;font-size:.6rem;color:#fff}
-.ec-interest-card.selected .ec-interest-check{border-color:var(--blue);background:var(--blue)}
-.ec-interest-card.selected .ec-interest-check::after{content:'✓'}
-.ec-interest-icon-wrap{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.05rem;margin-bottom:.6rem}
-.ec-interest-title{font-size:.88rem;font-weight:700;color:var(--g900);margin-bottom:.25rem}
-.ec-interest-desc{font-size:.74rem;color:var(--g500);line-height:1.5}
 .nav-right{display:flex;align-items:center;gap:.5rem;margin-left:auto}
 
 /* LANG */
@@ -594,31 +530,6 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb{background:var(--d-border)}
 
 /* PAGE-SPECIFIC (auto-generated) */
 html[data-theme="dark"] body{background:var(--d-bg);color:var(--d-text)}
-html[data-theme="dark"] .ec-form-card{background:var(--d-surface);border:1.5px solid var(--d-border)}
-html[data-theme="dark"] .plan-input.ec-input{border-color:var(--d-border)}
-html[data-theme="dark"] .ec-progress-text{color:var(--d-text)}
-html[data-theme="dark"] .ec-progress-sub{color:var(--d-text-mute)}
-html[data-theme="dark"] .ec-card{background:var(--d-surface);border:1.5px solid var(--d-border)}
-html[data-theme="dark"] .ec-card-avatar{background:var(--ec-accent-pale,rgba(59,130,246,.14))}
-html[data-theme="dark"] .ec-card-name{color:var(--d-text)}
-html[data-theme="dark"] .ec-card-org{color:var(--d-text-mute)}
-html[data-theme="dark"] .ec-card-desc{color:var(--d-text-dim)}
-html[data-theme="dark"] .ec-card-contact{color:var(--d-text-dim)}
-html[data-theme="dark"] .ec-contact-type{color:var(--d-text-mute)}
-html[data-theme="dark"] .ec-card-source{color:var(--d-text-mute)}
-html[data-theme="dark"] .ec-tag{background:var(--ec-accent-pale,rgba(59,130,246,.14))}
-html[data-theme="dark"] .ec-step-title{color:var(--d-text)}
-html[data-theme="dark"] .ec-step-sub{color:var(--d-text-mute)}
-html[data-theme="dark"] .ec-major-card{border:1.5px solid var(--d-border);background:var(--d-surface)}
-html[data-theme="dark"] .ec-major-card:hover{background:rgba(59,130,246,.14)}
-html[data-theme="dark"] .ec-major-card.selected{background:rgba(59,130,246,.14)}
-html[data-theme="dark"] .ec-major-label{color:var(--d-text)}
-html[data-theme="dark"] .ec-major-radio{border:1.5px solid var(--d-border)}
-html[data-theme="dark"] .ec-interest-card{border:1.5px solid var(--d-border);background:var(--d-surface)}
-html[data-theme="dark"] .ec-interest-card.selected{background:rgba(59,130,246,.14)}
-html[data-theme="dark"] .ec-interest-check{border:1.5px solid var(--d-border);background:var(--d-surface)}
-html[data-theme="dark"] .ec-interest-title{color:var(--d-text)}
-html[data-theme="dark"] .ec-interest-desc{color:var(--d-text-mute)}
 html[data-theme="dark"] .hero{background:var(--d-surface)}
 html[data-theme="dark"] .hero-eye{background:rgba(59,130,246,.14)}
 html[data-theme="dark"] .hero h1{color:var(--d-text)}
@@ -813,7 +724,10 @@ html[data-theme="dark"] #pageLoader{background:var(--d-surface)}
 @media(max-width:380px){nav #authBtns .btn-ghost{display:none!important}}
 @media(max-width:340px){nav .nav-logo em{display:none}nav .nav-logo{font-size:1.05rem}}
 </style>
+<link rel="preconnect" href="https://sat-backend-n13d.onrender.com" crossorigin>
+<link rel="stylesheet" href="/Extracurriculars/ec.css?v=1">
 <script src="/sidebar.js?v=20261218" defer></script>
+<script src="/Extracurriculars/ec.js?v=1" defer></script>
 </head>
 <body>
 <script>
@@ -990,87 +904,35 @@ html[data-theme="dark"] #pageLoader{background:var(--d-surface)}
 </div>
 
 <!-- EXTRACURRICULARS PAGE CONTENT -->
-  <div class="page-hd"><div class="page-hd-inner">
-    <div class="page-hd-eye">DISCOVER</div>
-    <h2>Extracurriculars</h2>
-    <p>Find real opportunities near you, matched to your major and interests.</p>
-  </div></div>
+<div class="xc-page" id="xcRoot">
+  <header class="xc-hero"><div class="xc-hero-in">
+    <div class="xc-eye">✦ <span data-xc="eye">Discover</span></div>
+    <h1><span data-xc="h1a">Find activities that</span> <em data-xc="h1b">actually move the needle</em></h1>
+    <p data-xc="sub">Real clubs, programs and organizations near you, matched to your major and interests.</p>
+    <div class="xc-pills"><span class="xc-pill">🏢 <span data-xc="p1">Real organizations</span></span><span class="xc-pill">🎯 <span data-xc="p2">Matched to your major</span></span><span class="xc-pill">🔖 <span data-xc="p3">Saved on this device</span></span></div>
+  </div></header>
+  <div class="xc-wrap">
+    <div class="xc-gate" id="xcCheck">⏳ <span id="xcCheckTxt">Checking your plan…</span></div>
+    <div id="xcMain" style="display:none">
+      <div class="xc-tabs" role="tablist"><button class="xc-tab on" data-tab="search" role="tab" data-xc="tab_search">Find</button><button class="xc-tab" data-tab="saved" role="tab"><span data-xc="tab_saved">Saved</span> <span class="xc-badge" id="xcBadge" data-n="0"></span></button></div>
 
-  <div class="cards-sec"><div class="cards-inner" style="max-width:640px">
+      <div id="xcForm"><div class="xc-card"><div class="xc-step-ind" id="xcSteps"></div><div id="xcStep"></div></div></div>
+      <div id="xcRecentWrap" class="xc-recent"><div id="xcRecent"></div></div>
 
-    <!-- SEARCH FORM -->
-    <div id="ec-form-wrap">
-      <div class="ec-form-card" id="ec-form-inner" style="max-width:760px">
+      <div id="xcLoad" style="display:none"><div class="xc-card"><div class="xc-load">
+        <div class="xc-radar"><i></i><i></i><i></i><b></b></div>
+        <div class="xc-lt" id="xcLt" aria-live="polite"></div><div class="xc-ls" id="xcLs"></div>
+        <div class="xc-steps" id="xcDots"><span></span><span></span><span></span><span></span></div>
+        <div class="xc-skel"><div class="xc-sk"></div><div class="xc-sk" style="opacity:.7"></div><div class="xc-sk" style="opacity:.45"></div></div>
+        <div class="xc-actions" style="justify-content:center"><button class="xc-btn ghost sm" data-act="cancel" data-xc="cancel">Cancel</button></div>
+      </div></div></div>
 
-        <!-- STEP 1: MAJOR -->
-        <div id="ec-step-major">
-          <div class="ec-step-title">What's your intended major?</div>
-          <div class="ec-step-sub">Pick the one that's closest — you can fine-tune later.</div>
-          <div class="ec-major-grid" id="ec-major-grid"></div>
-          <div id="ec-major-other-wrap" style="display:none;margin-top:.9rem">
-            <input type="text" id="ec-major-other" class="plan-input ec-input" placeholder="Type your major">
-          </div>
-          <div id="ec-step1-err" style="display:none;color:var(--red);font-size:.8rem;margin-top:.9rem"></div>
-          <button class="btn-blue ec-submit-btn" style="width:100%;padding:.75rem;font-size:.9rem;margin-top:1.5rem" onclick="ecGoToStep2()">Next →</button>
-        </div>
-
-        <!-- STEP 2: INTERESTS + LOCATION -->
-        <div id="ec-step-details" style="display:none">
-          <div class="ec-step-title">What are you interested in?</div>
-          <div class="ec-step-sub">Choose as many as fit you.</div>
-          <div class="ec-interest-grid" id="ec-interest-grid"></div>
-
-          <div style="display:flex;gap:.8rem;margin:1.6rem 0 1.4rem">
-            <div style="flex:1">
-              <div class="ec-field-lbl"><span class="ec-ico">📍</span> City</div>
-              <input type="text" id="ec-city" class="plan-input ec-input" placeholder="e.g. Tashkent" onkeydown="if(event.key==='Enter')document.getElementById('ec-country').focus()">
-            </div>
-            <div style="flex:1">
-              <div class="ec-field-lbl">Country</div>
-              <input type="text" id="ec-country" class="plan-input ec-input" placeholder="e.g. Uzbekistan" onkeydown="if(event.key==='Enter')startECSearch()">
-            </div>
-          </div>
-
-          <div id="ec-form-err" style="display:none;color:var(--red);font-size:.8rem;margin-bottom:.9rem"></div>
-          <div style="display:flex;gap:.7rem">
-            <button class="btn-ghost" onclick="ecBackToStep1()">← Back</button>
-            <button class="btn-blue ec-submit-btn" style="flex:1;padding:.75rem;font-size:.9rem" onclick="startECSearch()">Find Opportunities</button>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- PROGRESS STATE -->
-      <div id="ec-progress" style="display:none;text-align:center;padding:3rem 1.5rem">
-        <div class="ec-radar">
-          <div class="ec-radar-ring"></div>
-          <div class="ec-radar-ring"></div>
-          <div class="ec-radar-ring"></div>
-          <div class="ec-radar-pin"></div>
-        </div>
-        <div id="ec-progress-text" class="ec-progress-text">Searching local organizations...</div>
-        <div class="ec-progress-sub">This can take a moment</div>
-      </div>
-
-      <!-- ERROR STATE -->
-      <div id="ec-error" class="ec-state-card" style="display:none;background:#fef2f2;border:1.5px solid #fecaca;margin-top:1.5rem">
-        <div class="ec-state-icon">⚠️</div>
-        <div style="font-weight:700;color:var(--g900);margin-bottom:.4rem">Something went wrong</div>
-        <div id="ec-error-text" style="font-size:.85rem;color:var(--g500);margin-bottom:1rem">We couldn't complete that search. Please try again.</div>
-        <button class="btn-ghost" onclick="resetECForm()">Try again</button>
-      </div>
-
-      <!-- RESULTS -->
-      <div id="ec-results" style="display:none;margin-top:1.75rem">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem">
-          <div id="ec-results-count" style="font-size:.85rem;color:var(--g500);font-weight:600"></div>
-          <button class="btn-ghost" onclick="resetECForm()">New search</button>
-        </div>
-        <div id="ec-results-list" style="display:flex;flex-direction:column;gap:.9rem"></div>
-      </div>
+      <div id="xcRes" style="display:none"><div class="xc-head" id="xcResHead"></div><div id="xcResTools"></div><div id="xcResBody"></div></div>
+      <div id="xcSavedView" style="display:none"><div id="xcSavedBody"></div></div>
     </div>
-
-  </div></div>
+  </div>
+</div>
+<div class="xc-toast" id="xcToast" role="status"></div>
 
 <div class="auth-ov" id="upgradeOv">
   <div class="auth-box" style="max-width:380px;text-align:center;padding:2rem 1.5rem">
@@ -1101,321 +963,6 @@ function requirePro() {
   if (isPro()) return true;
   document.getElementById('upgradeOv').classList.add('open');
   return false;
-}
-
-// ── EXTRACURRICULARS ──
-const EC_BACKEND_URL = 'https://sat-backend-n13d.onrender.com/api/opportunities';
-let ecProgressTimer = null;
-let ecSelectedMajor = null;
-let ecSelectedInterests = new Set();
-
-const EC_MAJORS = [
-  { label: 'Computer Science', icon: '💻' },
-  { label: 'Pre-Med', icon: '⚕️' },
-  { label: 'Economics', icon: '📊' },
-  { label: 'Public Policy', icon: '🏛️' },
-  { label: 'Engineering', icon: '⚙️' },
-  { label: 'Biology', icon: '🧬' },
-  { label: 'Mathematics', icon: '➗' },
-  { label: 'Psychology', icon: '🧠' },
-  { label: 'Business', icon: '💼' },
-  { label: 'Law', icon: '⚖️' },
-  { label: 'Linguistics', icon: '🗣️' },
-  { label: 'Political Science', icon: '🌐' },
-  { label: 'Environmental Science', icon: '🌱' },
-  { label: 'Physics', icon: '⚛️' },
-  { label: 'Other', icon: '✏️' },
-];
-
-const EC_INTEREST_COLORS = {
-  blue: ['#2563eb', '#eff6ff'], green: ['#16a34a', '#f0fdf4'],
-  amber: ['#d97706', '#fffbeb'], purple: ['#7c3aed', '#f5f3ff'], pink: ['#db2777', '#fdf2f8'],
-};
-const EC_INTERESTS = [
-  { label: 'Coding & Robotics', icon: '💻', color: 'blue', desc: 'Building apps, robots, or software projects.' },
-  { label: 'Debate & Public Speaking', icon: '🎤', color: 'purple', desc: 'Arguing, persuading, and speaking on stage.' },
-  { label: 'Research', icon: '🔬', color: 'green', desc: 'Digging into a topic and writing it up.' },
-  { label: 'Community Service', icon: '🤝', color: 'amber', desc: 'Volunteering and giving back locally.' },
-  { label: 'Music & Performing Arts', icon: '🎵', color: 'pink', desc: 'Singing, playing an instrument, or acting.' },
-  { label: 'Visual Arts', icon: '🎨', color: 'purple', desc: 'Drawing, painting, photography, design.' },
-  { label: 'Entrepreneurship', icon: '🚀', color: 'amber', desc: 'Starting projects, pitching ideas, running a club.' },
-  { label: 'Sports & Athletics', icon: '🏅', color: 'green', desc: 'Team sports, individual training, competition.' },
-  { label: 'Environmental Action', icon: '🌍', color: 'green', desc: 'Sustainability projects and climate initiatives.' },
-  { label: 'Writing & Journalism', icon: '✍️', color: 'pink', desc: 'Reporting, blogging, or creative writing.' },
-  { label: 'Leadership', icon: '🧭', color: 'blue', desc: 'Running clubs, organizing events, mentoring others.' },
-  { label: 'Competitions', icon: '🏆', color: 'amber', desc: 'Olympiads, hackathons, case competitions.' },
-];
-
-function renderECMajorGrid(){
-  const grid = document.getElementById('ec-major-grid');
-  grid.innerHTML = EC_MAJORS.map(m => `
-    <div class="ec-major-card${ecSelectedMajor === m.label ? ' selected' : ''}" data-major="${m.label}" onclick="ecSelectMajor('${m.label.replace(/'/g, "\\'")}')">
-      <span class="ec-major-ico">${m.icon}</span>
-      <span class="ec-major-label">${m.label}</span>
-      <span class="ec-major-radio"></span>
-    </div>
-  `).join('');
-}
-function ecSelectMajor(label){
-  ecSelectedMajor = label;
-  document.querySelectorAll('.ec-major-card').forEach(c => c.classList.toggle('selected', c.dataset.major === label));
-  const otherWrap = document.getElementById('ec-major-other-wrap');
-  otherWrap.style.display = label === 'Other' ? 'block' : 'none';
-  if (label === 'Other') document.getElementById('ec-major-other').focus();
-}
-
-function renderECInterestGrid(){
-  const grid = document.getElementById('ec-interest-grid');
-  grid.innerHTML = EC_INTERESTS.map(it => {
-    const [accent, pale] = EC_INTEREST_COLORS[it.color] || EC_INTEREST_COLORS.blue;
-    return `
-    <div class="ec-interest-card${ecSelectedInterests.has(it.label) ? ' selected' : ''}" data-interest="${it.label}" style="--ec-accent:${accent};--ec-accent-pale:${pale}" onclick="ecToggleInterest('${it.label.replace(/'/g, "\\'")}')">
-      <div class="ec-interest-check"></div>
-      <div class="ec-interest-icon-wrap" style="background:${pale};color:${accent}">${it.icon}</div>
-      <div class="ec-interest-title">${it.label}</div>
-      <div class="ec-interest-desc">${it.desc}</div>
-    </div>`;
-  }).join('');
-}
-function ecToggleInterest(label){
-  if (ecSelectedInterests.has(label)) ecSelectedInterests.delete(label);
-  else ecSelectedInterests.add(label);
-  document.querySelectorAll('.ec-interest-card').forEach(c => c.classList.toggle('selected', ecSelectedInterests.has(c.dataset.interest)));
-}
-
-function initECPage(){
-  const formWrap = document.getElementById('ec-form-wrap');
-  if (isPro()) {
-    formWrap.style.display = '';
-    document.getElementById('upgradeOv').classList.remove('open');
-    renderECMajorGrid();
-    renderECInterestGrid();
-  } else {
-    formWrap.style.display = 'none';
-    const maybeLaterBtn = document.getElementById('upgrade-maybe-later-btn');
-    if (maybeLaterBtn) maybeLaterBtn.setAttribute('onclick', "document.getElementById('upgradeOv').classList.remove('open');window.location.href='/'");
-    document.getElementById('upgradeOv').classList.add('open');
-  }
-}
-// Re-check once the real plan has loaded from Firestore (it starts as "standard" by default)
-window.onChettaPlanReady = initECPage;
-
-function ecResolvedMajor(){
-  if (ecSelectedMajor === 'Other') return document.getElementById('ec-major-other').value.trim();
-  return ecSelectedMajor || '';
-}
-
-function ecGoToStep2(){
-  const errEl = document.getElementById('ec-step1-err');
-  const major = ecResolvedMajor();
-  if (!major) {
-    errEl.textContent = 'Please select (or type) your intended major.';
-    errEl.style.display = 'block';
-    return;
-  }
-  errEl.style.display = 'none';
-  document.getElementById('ec-step-major').style.display = 'none';
-  document.getElementById('ec-step-details').style.display = 'block';
-}
-
-function ecBackToStep1(){
-  document.getElementById('ec-step-details').style.display = 'none';
-  document.getElementById('ec-step-major').style.display = 'block';
-}
-
-function resetECForm(){
-  document.getElementById('ec-progress').style.display = 'none';
-  document.getElementById('ec-error').style.display = 'none';
-  document.getElementById('ec-results').style.display = 'none';
-  document.getElementById('ec-form-err').style.display = 'none';
-  document.getElementById('ec-form-inner').style.display = '';
-  document.getElementById('ec-step-major').style.display = 'block';
-  document.getElementById('ec-step-details').style.display = 'none';
-  if (ecProgressTimer) clearInterval(ecProgressTimer);
-}
-
-function startECSearch(){
-  if (!requirePro()) return;
-
-  const major = ecResolvedMajor();
-  const interests = [...ecSelectedInterests];
-  const city = document.getElementById('ec-city').value.trim();
-  const country = document.getElementById('ec-country').value.trim();
-  const errEl = document.getElementById('ec-form-err');
-
-  if (!major || !interests.length || !city || !country) {
-    errEl.textContent = 'Please choose at least one interest, and fill in city and country.';
-    errEl.style.display = 'block';
-    return;
-  }
-  errEl.style.display = 'none';
-
-  document.getElementById('ec-form-inner').style.display = 'none';
-  document.getElementById('ec-error').style.display = 'none';
-  document.getElementById('ec-results').style.display = 'none';
-  document.getElementById('ec-progress').style.display = 'block';
-
-  const messages = [
-    'Searching local organizations...',
-    'Matching opportunities to your interests...',
-    'Checking availability near ' + city + '...',
-    'Finalizing your results...'
-  ];
-  let mi = 0;
-  document.getElementById('ec-progress-text').textContent = messages[0];
-  ecProgressTimer = setInterval(() => {
-    mi = (mi + 1) % messages.length;
-    document.getElementById('ec-progress-text').textContent = messages[mi];
-  }, 2200);
-
-  fetch(EC_BACKEND_URL, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      major: major,
-      interests: interests,
-      city: city,
-      country: country
-    })
-  })
-  .then(r => {
-    if (!r.ok) throw new Error('Request failed with status ' + r.status);
-    return r.json();
-  })
-  .then(data => {
-    clearInterval(ecProgressTimer);
-    document.getElementById('ec-progress').style.display = 'none';
-    console.log('Extracurriculars raw response:', data);
-    renderECResults(extractECList(data), data);
-  })
-  .catch(err => {
-    clearInterval(ecProgressTimer);
-    document.getElementById('ec-progress').style.display = 'none';
-    document.getElementById('ec-error-text').textContent = 'We couldn\'t reach the search service. Please try again in a moment.';
-    document.getElementById('ec-error').style.display = 'block';
-    console.error('Extracurriculars search failed:', err);
-  });
-}
-
-// Handle whatever shape the backend actually returns, rather than assuming one.
-// Find a real website URL on a result, tolerating different field names and placeholder "empty" values
-function ecWebsiteUrl(r){
-  if (!r || typeof r !== 'object') return '';
-  const raw = r.website || r.url || r.link || r.site || '';
-  const val = String(raw).trim();
-  if (!val || /^(n\/a|na|none|null|-)$/i.test(val)) return '';
-  return /^https?:\/\//i.test(val) ? val : 'https://' + val;
-}
-function ecHasWebsite(r){
-  try { return !!ecWebsiteUrl(r); } catch (e) { return false; }
-}
-
-function extractECList(data){
-  if (Array.isArray(data)) return data;
-  if (!data || typeof data !== 'object') return null;
-  const candidateKeys = ['results', 'opportunities', 'data', 'items', 'matches', 'activities'];
-  for (const key of candidateKeys) {
-    if (Array.isArray(data[key])) return data[key];
-  }
-  for (const key of Object.keys(data)) {
-    if (data[key] && typeof data[key] === 'object') {
-      const nested = extractECList(data[key]);
-      if (nested) return nested;
-    }
-  }
-  return null;
-}
-
-const EC_ACCENT_PALETTE = [
-  { accent: '#2563eb', pale: '#eff6ff' },
-  { accent: '#16a34a', pale: '#f0fdf4' },
-  { accent: '#d97706', pale: '#fffbeb' },
-  { accent: '#7c3aed', pale: '#f5f3ff' },
-  { accent: '#db2777', pale: '#fdf2f8' },
-];
-function ecAccentFor(str){
-  let hash = 0;
-  for (let i = 0; i < str.length; i++) hash = (hash * 31 + str.charCodeAt(i)) | 0;
-  return EC_ACCENT_PALETTE[Math.abs(hash) % EC_ACCENT_PALETTE.length];
-}
-
-function renderECResults(results, rawData){
-  const listEl = document.getElementById('ec-results-list');
-  const countEl = document.getElementById('ec-results-count');
-  const resultsEl = document.getElementById('ec-results');
-
-  if (results === null) {
-    countEl.textContent = 'Unexpected response format';
-    listEl.innerHTML = `<div style="padding:1.5rem;background:var(--g50);border:1px solid var(--g200);border-radius:var(--r);font-size:.8rem;color:var(--g700)">
-      <div style="margin-bottom:.6rem;color:var(--g500)">The search completed, but the response didn't match any expected format. Raw response (also logged to the browser console):</div>
-      <pre style="white-space:pre-wrap;word-break:break-word;font-size:.75rem;margin:0">${JSON.stringify(rawData, null, 2).replace(/</g,'&lt;')}</pre>
-    </div>`;
-    resultsEl.style.display = 'block';
-    return;
-  }
-
-  if (!results.length) {
-    countEl.textContent = 'No opportunities found';
-    listEl.innerHTML = `<div class="ec-state-card" style="background:var(--g50);border:1.5px dashed var(--g200)">
-      <div class="ec-state-icon">🔍</div>
-      <div style="font-weight:700;color:var(--g900);margin-bottom:.3rem">No opportunities found</div>
-      <div style="font-size:.85rem;color:var(--g500)">Try broadening your interests or checking a nearby city.</div>
-    </div>`;
-    resultsEl.style.display = 'block';
-    return;
-  }
-
-  countEl.textContent = `${results.length} opportunit${results.length === 1 ? 'y' : 'ies'} found`;
-  listEl.innerHTML = results.map(r => {
-    try {
-      if (!r || typeof r !== 'object') return '';
-      const name = r.name || r.title || 'Untitled opportunity';
-      const org = r.organization || r.org || '';
-      const category = r.category || (Array.isArray(r.tags) && r.tags[0]) || name;
-      const { accent, pale } = ecAccentFor(String(category));
-      const initial = (org || name || '?').trim().charAt(0).toUpperCase();
-
-      const contactIcons = { email: '✉️', phone: '📞', tel: '📞', instagram: '📷', telegram: '💬', whatsapp: '💬', linkedin: '💼', facebook: '📘', twitter: '🐦', x: '🐦' };
-      let contactHtml = '';
-      // Support several possible shapes: { contact: {type, value} }, or flat contact_type/contact_value, or contactType/contactValue
-      const contactObj = (r.contact && typeof r.contact === 'object') ? r.contact
-        : (r.contact_value || r.contactValue) ? { type: r.contact_type || r.contactType, value: r.contact_value || r.contactValue }
-        : null;
-      if (contactObj && contactObj.value) {
-        const cType = String(contactObj.type || 'contact').toLowerCase();
-        const icon = contactIcons[cType] || '📇';
-        const isEmail = cType === 'email' || /@/.test(contactObj.value);
-        const isPhone = cType === 'phone' || cType === 'tel';
-        const href = isEmail ? `mailto:${contactObj.value}` : isPhone ? `tel:${contactObj.value}` : ecWebsiteUrl({ website: contactObj.value }) || null;
-        contactHtml = `<div class="ec-card-contact">${icon} <span class="ec-contact-type">${cType}:</span> ${href ? `<a href="${href}" target="_blank" rel="noopener">${contactObj.value}</a>` : contactObj.value}</div>`;
-      }
-      const sourceVal = r.source || r.data_source || r.dataSource || r.origin || '';
-      const sourceHtml = sourceVal ? `<div class="ec-card-source">Source: ${sourceVal}</div>` : '';
-
-      return `
-    <div class="ec-card" style="--ec-accent:${accent};--ec-accent-pale:${pale}">
-      <div class="ec-card-top">
-        <div class="ec-card-avatar">${initial}</div>
-        <div>
-          <div class="ec-card-name">${name}</div>
-          <div class="ec-card-org">${org}${r.distance ? ' · ' + r.distance : ''}</div>
-        </div>
-      </div>
-      ${r.description ? `<div class="ec-card-desc">${r.description}</div>` : ''}
-      ${contactHtml}
-      ${sourceHtml}
-      <div class="ec-card-meta">
-        ${(r.category ? [r.category] : (Array.isArray(r.tags) ? r.tags : [])).map(tag => `<span class="ec-tag">${tag}</span>`).join('')}
-        ${ecHasWebsite(r) ? `<a class="ec-card-link" href="${ecWebsiteUrl(r)}" target="_blank" rel="noopener">Visit site →</a>` : ''}
-      </div>
-    </div>
-  `;
-    } catch (e) {
-      console.error('Skipped a malformed result:', r, e);
-      return '';
-    }
-  }).join('');
-  resultsEl.style.display = 'block';
 }
 
 </script>
@@ -1640,8 +1187,7 @@ onAuthStateChanged(auth, (user) => {
 </script>
 
 <script>
-// Run an initial gate check immediately (covers logged-out visitors who will never get onChettaPlanReady)
-initECPage();
+
 </script>
 
 
