@@ -158,6 +158,126 @@ button.crumb:hover{background:#f4f4f4;color:#111}
   .sheet{padding:40px 22px 32px}
   .statusbar{font-size:15px;padding:12px 20px 10px;gap:12px}
 }
+
+/* ---------- essay grading (Pro) ---------- */
+.grade-btn{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;margin-right:6px;border-radius:12px;background:#0b0b0b;color:#fff;font-size:14px;font-weight:500;white-space:nowrap;transition:.15s}
+.grade-btn:hover{background:#262626}
+.grade-btn svg{width:16px;height:16px;fill:currentColor;flex:none}
+.grade-btn .sc{padding:2px 8px;border-radius:8px;background:rgba(255,255,255,.18);font-size:12px}
+.pro-tag{padding:2px 6px;border-radius:6px;background:var(--accent);color:#fff;font-size:10px;font-weight:600;letter-spacing:.04em}
+.gate{max-width:440px;text-align:center;padding:36px 30px 28px}
+.gate .lock{width:56px;height:56px;margin:0 auto 18px;border-radius:18px;background:var(--accent-bg);color:var(--accent);display:grid;place-items:center}
+.gate .lock svg{width:26px;height:26px;fill:currentColor}
+.gate h3{margin:0 0 10px;font-size:21px;font-weight:600}
+.gate p{margin:0;color:#6b6b6b;font-size:15px;line-height:1.6}
+.gate .btns{display:flex;flex-direction:column;gap:10px;margin-top:24px}
+.gate .btns a,.gate .btns button{display:block;width:100%;padding:15px;border-radius:16px;font-size:16px;font-weight:500;text-align:center;text-decoration:none}
+.gate .btns .go{background:#0b0b0b;color:#fff}
+.gate .btns .go:hover{background:#262626}
+.gate .btns .no{background:#f3f3f3;color:#555}
+
+.gload{position:fixed;inset:0;z-index:60;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;animation:fade .15s}
+.gload .logo{width:84px;height:84px;margin-bottom:26px;animation:bob 1.6s ease-in-out infinite}
+.gload h2{margin:0 0 26px;font-size:22px;font-weight:500;color:#555}
+.gload ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px;min-width:min(340px,86vw)}
+.gload li{display:flex;align-items:center;gap:14px;font-size:17px;color:#9a9a9a;transition:color .2s}
+.gload li.act{color:#111}
+.gload li.done{color:#777}
+.gload .ico{width:26px;height:26px;border-radius:50%;border:2px solid #e6e6e6;flex:none;display:grid;place-items:center}
+.gload li.act .ico{border-color:#e6e6e6;border-top-color:#111;animation:spin .8s linear infinite}
+.gload li.done .ico{border-color:#777;color:#777}
+.gload li.done .ico::after{content:"";width:6px;height:11px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.gload .note{margin-top:30px;color:#9a9a9a;font-size:14px;text-align:center;max-width:340px;line-height:1.5}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+.gv{display:flex;align-items:flex-start;gap:24px;max-width:1320px;margin:0 auto;padding:28px 24px 70px}
+.gv-essay{flex:1 1 0;min-width:0;background:#fff;border-radius:18px;padding:56px clamp(22px,5vw,64px) 48px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.gv-essay h1.prompt{font-size:24px;line-height:1.55;font-weight:500;margin:0 0 30px}
+.gv-text p{font-size:19px;line-height:1.85;margin:0 0 1.1em;color:#1a1a1a}
+mark.hl{border-radius:4px;padding:1px 0;color:inherit;cursor:pointer;transition:box-shadow .15s}
+mark.hl.weakness{background:#fcdcdc}
+mark.hl.strength{background:#d9f3de}
+mark.hl.suggestion{background:#fdeeb8}
+mark.hl.flash{box-shadow:0 0 0 3px rgba(30,174,242,.55)}
+.gv-side{width:440px;flex:none;position:sticky;top:72px;max-height:calc(100vh - 88px);overflow:auto;padding-right:2px}
+.gtabs{display:flex;gap:4px;position:sticky;top:0;z-index:2;background:var(--bg);padding:0 0 12px}
+.gtabs button{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;font-size:15px;font-weight:500;color:#777}
+.gtabs button.on{background:#fff;color:#111;box-shadow:0 1px 3px rgba(0,0,0,.07)}
+.gtabs .gpastbtn{margin-left:auto;font-size:14px;color:#8a8a8a}
+.gtabs .gpastbtn:hover{color:#111}
+.gcard{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px;margin-bottom:14px}
+.gcard h4{margin:0 0 4px;font-size:19px;font-weight:600}
+.gcard .sub{margin:0 0 14px;color:#8a8a8a;font-size:14px;line-height:1.5}
+.gscore{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.gscore .meta{flex:1;min-width:150px}
+.gscore .meta .t{font-size:22px;font-weight:600;line-height:1.2}
+.gscore .meta .s{color:#8a8a8a;font-size:15px;margin-top:4px}
+.tier{display:inline-block;margin-top:10px;padding:5px 12px;border-radius:10px;background:var(--accent-bg);color:#127bb0;font-size:13px;font-weight:600}
+.glen{width:100%;font-size:13px;color:#8a8a8a;line-height:1.5}
+.glen.bad{color:#c2410c}
+.ring{position:relative;flex:none}
+.ring svg{display:block}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-weight:600}
+details.gofficer{width:100%;margin-top:4px;background:#f4f4f4;border-radius:14px}
+details.gofficer summary{list-style:none;cursor:pointer;padding:15px 18px;font-size:15px;font-weight:500;display:flex;justify-content:space-between;align-items:center}
+details.gofficer summary::-webkit-details-marker{display:none}
+details.gofficer summary::after{content:"";width:8px;height:8px;border:solid #777;border-width:0 2px 2px 0;transform:rotate(45deg);transition:.15s;margin-top:-3px}
+details.gofficer[open] summary::after{transform:rotate(-135deg);margin-top:3px}
+details.gofficer p{margin:0;padding:0 18px 18px;font-size:15px;line-height:1.65;color:#333}
+.gprio{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
+.gprio li{display:flex;gap:12px;font-size:15px;line-height:1.55}
+.gprio .n{flex:none;width:24px;height:24px;border-radius:50%;background:#0b0b0b;color:#fff;font-size:13px;font-weight:600;display:grid;place-items:center;margin-top:1px}
+.gcm{padding:16px;border-radius:16px;background:#f6f6f6;margin-bottom:10px;cursor:pointer;transition:.12s}
+.gcm:hover{background:#f0f0f0}
+.gcm .hd{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px}
+.gcm .ty{font-size:15px;font-weight:600}
+.gcm .ty.weakness{color:#dc2626}.gcm .ty.strength{color:#15803d}.gcm .ty.suggestion{color:#d97706}
+.gcm .loc{font-size:13px;color:#8a8a8a;white-space:nowrap}
+.gcm .loc em{font-style:normal;color:var(--accent);font-weight:500}
+.gcm blockquote{margin:0 0 10px;padding-left:12px;border-left:3px solid #e2e2e2;color:#777;font-size:14px;line-height:1.5}
+.gcm p{margin:0 0 6px;font-size:15px;line-height:1.55}
+.gbar{height:14px;border-radius:8px;background:#f0f0f0;overflow:hidden;margin:10px 0 12px}
+.gbar i{display:block;height:100%;border-radius:8px}
+.gscale{display:flex;justify-content:space-between;color:#9a9a9a;font-size:12px;margin:-6px 0 12px}
+.gcrit .top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.gcrit .top b{font-size:17px;font-weight:600}
+.gcrit .top span{font-size:15px;color:#555;white-space:nowrap}
+.gcrit .w{font-size:12px;color:#9a9a9a}
+.gcrit p{margin:0 0 10px;font-size:15px;line-height:1.6;color:#333}
+.gcrit ul{list-style:none;margin:0 0 4px;padding:0;display:flex;flex-direction:column;gap:8px}
+.gcrit li{display:flex;gap:10px;font-size:14.5px;line-height:1.5}
+.gcrit li::before{flex:none;font-weight:700;width:16px}
+.gcrit li.ok::before{content:"\2713";color:#15803d}
+.gcrit li.no::before{content:"\2715";color:#dc2626}
+.grings{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 6px;text-align:center}
+.grings div.c{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;color:#555;line-height:1.25}
+.gangle{padding:16px 18px;border:1px solid var(--line);border-radius:16px;margin-bottom:10px}
+.gangle b{display:block;font-size:17px;font-weight:600;margin-bottom:6px}
+.gangle p{margin:0 0 6px;font-size:15px;line-height:1.55}
+.gangle p.why{color:#8a8a8a}
+.gpop{position:fixed;z-index:75;width:min(340px,92vw);background:#fff;border:1px solid #ececec;border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.16);padding:16px 18px;animation:pop .12s}
+.gpop .ty{font-size:14px;font-weight:600;margin-bottom:8px}
+.gpop .ty.weakness{color:#dc2626}.gpop .ty.strength{color:#15803d}.gpop .ty.suggestion{color:#d97706}
+.gpop p{margin:0 0 8px;font-size:15px;line-height:1.55}
+.pastrow{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 16px;border:1px solid var(--line);border-radius:16px;margin-bottom:10px;background:#fff;transition:.12s}
+.pastrow:hover{border-color:#d3d3d3;background:#fafafa}
+.pastrow .sc{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:600;font-size:16px}
+.pastrow .m{flex:1;min-width:0}
+.pastrow .m b{display:block;font-size:16px;font-weight:500}
+.pastrow .m span{font-size:13px;color:#8a8a8a}
+.pastrow .del{flex:none;color:#9a9a9a;font-size:13px;padding:6px 10px;border-radius:10px}
+.pastrow .del:hover{background:#f3f3f3;color:#dc2626}
+@media (max-width:980px){
+  .gv{flex-direction:column;padding:16px 12px 60px}
+  .gv-side{width:100%;position:static;max-height:none;padding:0;order:-1}
+  .gtabs{position:static}
+  .gv-essay{padding:36px 20px 28px;width:100%}
+  .gv-essay h1.prompt{font-size:20px}
+  .grade-btn .lbl{display:none}
+  .grade-btn{padding:0 10px}
+  .grings{grid-template-columns:repeat(3,1fr)}
+}
 </style>
 </head>
 <body>
@@ -218,6 +338,78 @@ const I18N = {
     type_ucas: "UCAS Personal Essay", type_mit: "MIT Short Answer Essays"
   }
 };
+
+
+/* ---------- i18n for essay grading (EN / UZ / RU) ---------- */
+const I18N_GRADE = {
+  en: {
+    gr_btn: "Grade my essay", gr_title: "Essay feedback", gr_tooShort: "Write at least 80 words before grading.",
+    gr_signin_t: "Sign in to grade your essay", gr_signin_d: "Essay grading is available to signed-in Pro members.", gr_signin_b: "Sign in",
+    gr_up_t: "Essay grading is a Pro feature", gr_up_d: "Upgrade to get a score out of 100, a breakdown across nine criteria, inline comments and alternative angles for every draft.", gr_up_b: "See Pro plans",
+    gr_cancel: "Not now", gr_close: "Close", gr_retry: "Try again",
+    gr_load_t: "Reviewing the whole draft", gr_s1: "Reading your draft", gr_s2: "Checking prompt fit and personal insight", gr_s3: "Reviewing evidence and reflection", gr_s4: "Preparing inline comments",
+    gr_load_note: "This can take up to a minute. Please keep this tab open.",
+    gr_error_t: "Grading didn't finish", gr_error: "Something went wrong while grading. Your draft is safe. Please try again.",
+    gr_limit_t: "Daily limit reached", gr_limit: "You've used today's essay gradings. Please come back tomorrow.",
+    gr_score: "Chetta score", gr_officer: "Admissions officer's read", gr_priorities: "Fix these first", gr_comments: "Comments", gr_click: "Click to view",
+    gr_para: "Paragraph {n}", gr_strength: "Strength", gr_weakness: "Weakness", gr_suggestion: "Suggestion",
+    gr_tab_scores: "Scores", gr_tab_breakdown: "Breakdown", gr_uniq: "Uniqueness", gr_alt: "Alternative angles", gr_alt_sub: "Other stories in your draft that could be worth developing.",
+    gr_crit_fb: "Criteria feedback", gr_breakdown_sub: "Each criterion is scored out of 10, then weighted into the score out of 100.", gr_weight: "Weight {n}%",
+    gr_past: "Past scores", gr_noPast: "No graded drafts yet.", gr_delete: "Delete", gr_regrade: "Grade again", gr_back: "Back to draft", gr_confirmDelete: "Delete this graded result?",
+    gr_tier_1: "Needs major work", gr_tier_2: "Developing", gr_tier_3: "Solid", gr_tier_4: "Strong", gr_tier_5: "Excellent", gr_tier_6: "Exceptional",
+    gr_u_words: "words", gr_u_chars: "characters",
+    gr_len_ok: "{count} of {limit} {unit}", gr_len_over: "{count} of {limit} {unit}: over the limit (−{p} points)", gr_len_short: "{count} of {limit} {unit}: too short to show your full story (score capped at 60)",
+    crit_promptResponse: "Response to the prompt", crit_reflection: "Reflection and insight", crit_voice: "Voice and authenticity", crit_detail: "Specific detail and storytelling",
+    crit_structure: "Structure and flow", crit_writing: "Writing and language", crit_curiosity: "Intellectual curiosity", crit_contribution: "Contribution and character",
+    crit_short_promptResponse: "Prompt", crit_short_reflection: "Reflection", crit_short_voice: "Voice", crit_short_detail: "Detail",
+    crit_short_structure: "Structure", crit_short_writing: "Writing", crit_short_curiosity: "Curiosity", crit_short_contribution: "Contribution"
+  },
+  uz: {
+    gr_btn: "Esseni baholash", gr_title: "Esse bo'yicha fikr", gr_tooShort: "Baholashdan oldin kamida 80 ta so'z yozing.",
+    gr_signin_t: "Esseni baholash uchun tizimga kiring", gr_signin_d: "Esse baholash tizimga kirgan Pro a'zolar uchun mavjud.", gr_signin_b: "Kirish",
+    gr_up_t: "Esse baholash — Pro imkoniyati", gr_up_d: "Har bir qoralama uchun 100 ballik baho, to'qqiz mezon bo'yicha tahlil, matn ichidagi izohlar va muqobil yo'nalishlarni olish uchun Pro'ga o'ting.", gr_up_b: "Pro rejalarini ko'rish",
+    gr_cancel: "Hozir emas", gr_close: "Yopish", gr_retry: "Qayta urinish",
+    gr_load_t: "Qoralama to'liq ko'rib chiqilmoqda", gr_s1: "Qoralamangiz o'qilmoqda", gr_s2: "Savolga mosligi va shaxsiy fikr tekshirilmoqda", gr_s3: "Dalillar va mulohaza ko'rib chiqilmoqda", gr_s4: "Matn ichidagi izohlar tayyorlanmoqda",
+    gr_load_note: "Bu bir daqiqagacha vaqt olishi mumkin. Iltimos, bu oynani yopmang.",
+    gr_error_t: "Baholash tugamadi", gr_error: "Baholash vaqtida xatolik yuz berdi. Qoralamangiz saqlangan. Iltimos, qayta urinib ko'ring.",
+    gr_limit_t: "Kunlik limitga yetildi", gr_limit: "Bugungi esse baholash limitingiz tugadi. Iltimos, ertaga qaytib keling.",
+    gr_score: "Chetta bahosi", gr_officer: "Qabul xodimining fikri", gr_priorities: "Avval buni tuzating", gr_comments: "Izohlar", gr_click: "Ko'rish uchun bosing",
+    gr_para: "{n}-abzats", gr_strength: "Kuchli tomon", gr_weakness: "Kamchilik", gr_suggestion: "Taklif",
+    gr_tab_scores: "Ballar", gr_tab_breakdown: "Tahlil", gr_uniq: "O'ziga xoslik", gr_alt: "Muqobil yo'nalishlar", gr_alt_sub: "Qoralamangizdagi rivojlantirishga arziydigan boshqa hikoyalar.",
+    gr_crit_fb: "Mezonlar bo'yicha fikr", gr_breakdown_sub: "Har bir mezon 10 ballik tizimda baholanadi, so'ng 100 ballik umumiy bahoga qo'shiladi.", gr_weight: "Ulushi {n}%",
+    gr_past: "Oldingi ballar", gr_noPast: "Hali baholangan qoralamalar yo'q.", gr_delete: "O'chirish", gr_regrade: "Qayta baholash", gr_back: "Qoralamaga qaytish", gr_confirmDelete: "Bu natija o'chirilsinmi?",
+    gr_tier_1: "Jiddiy ishlash kerak", gr_tier_2: "Rivojlanmoqda", gr_tier_3: "Yaxshi asos", gr_tier_4: "Kuchli", gr_tier_5: "A'lo", gr_tier_6: "Favqulodda",
+    gr_u_words: "so'z", gr_u_chars: "belgi",
+    gr_len_ok: "{limit} {unit}dan {count} tasi", gr_len_over: "{limit} {unit}dan {count} tasi: limitdan oshgan (−{p} ball)", gr_len_short: "{limit} {unit}dan {count} tasi: hikoyangizni to'liq ko'rsatish uchun juda qisqa (baho 60 bilan cheklangan)",
+    crit_promptResponse: "Savolga javob", crit_reflection: "Mulohaza va chuqur fikr", crit_voice: "Ovoz va samimiylik", crit_detail: "Aniq tafsilotlar va hikoya",
+    crit_structure: "Tuzilma va ravonlik", crit_writing: "Yozuv va til", crit_curiosity: "Intellektual qiziquvchanlik", crit_contribution: "Hissa va xarakter",
+    crit_short_promptResponse: "Savol", crit_short_reflection: "Mulohaza", crit_short_voice: "Ovoz", crit_short_detail: "Tafsilot",
+    crit_short_structure: "Tuzilma", crit_short_writing: "Yozuv", crit_short_curiosity: "Qiziquvchanlik", crit_short_contribution: "Hissa"
+  },
+  ru: {
+    gr_btn: "Оценить эссе", gr_title: "Отзыв об эссе", gr_tooShort: "Напишите хотя бы 80 слов перед оценкой.",
+    gr_signin_t: "Войдите, чтобы оценить эссе", gr_signin_d: "Оценка эссе доступна авторизованным участникам Pro.", gr_signin_b: "Войти",
+    gr_up_t: "Оценка эссе — функция Pro", gr_up_d: "Перейдите на Pro, чтобы получать оценку из 100, разбор по девяти критериям, комментарии в тексте и альтернативные идеи для каждого черновика.", gr_up_b: "Посмотреть тарифы Pro",
+    gr_cancel: "Не сейчас", gr_close: "Закрыть", gr_retry: "Повторить",
+    gr_load_t: "Читаем черновик целиком", gr_s1: "Читаем ваш черновик", gr_s2: "Проверяем соответствие вопросу и личное осмысление", gr_s3: "Оцениваем примеры и рефлексию", gr_s4: "Готовим комментарии к тексту",
+    gr_load_note: "Это может занять до минуты. Пожалуйста, не закрывайте вкладку.",
+    gr_error_t: "Оценка не завершилась", gr_error: "Во время оценки что-то пошло не так. Ваш черновик сохранён. Попробуйте ещё раз.",
+    gr_limit_t: "Дневной лимит исчерпан", gr_limit: "Вы использовали сегодняшние оценки эссе. Возвращайтесь завтра.",
+    gr_score: "Оценка Chetta", gr_officer: "Взгляд приёмной комиссии", gr_priorities: "Исправьте это в первую очередь", gr_comments: "Комментарии", gr_click: "Нажмите, чтобы посмотреть",
+    gr_para: "Абзац {n}", gr_strength: "Сильная сторона", gr_weakness: "Слабое место", gr_suggestion: "Совет",
+    gr_tab_scores: "Оценки", gr_tab_breakdown: "Разбор", gr_uniq: "Уникальность", gr_alt: "Альтернативные идеи", gr_alt_sub: "Другие истории из вашего черновика, которые стоит развить.",
+    gr_crit_fb: "Отзыв по критериям", gr_breakdown_sub: "Каждый критерий оценивается из 10, затем учитывается в итоговой оценке из 100.", gr_weight: "Вес {n}%",
+    gr_past: "Прошлые оценки", gr_noPast: "Оценённых черновиков пока нет.", gr_delete: "Удалить", gr_regrade: "Оценить заново", gr_back: "К черновику", gr_confirmDelete: "Удалить этот результат?",
+    gr_tier_1: "Нужна серьёзная работа", gr_tier_2: "В развитии", gr_tier_3: "Хорошая основа", gr_tier_4: "Сильное", gr_tier_5: "Отличное", gr_tier_6: "Исключительное",
+    gr_u_words: "слов", gr_u_chars: "символов",
+    gr_len_ok: "{count} из {limit} ({unit})", gr_len_over: "{count} из {limit} ({unit}): превышен лимит (−{p} баллов)", gr_len_short: "{count} из {limit} ({unit}): слишком коротко, чтобы раскрыть историю (оценка ограничена 60)",
+    crit_promptResponse: "Ответ на вопрос", crit_reflection: "Рефлексия и глубина", crit_voice: "Голос и искренность", crit_detail: "Конкретные детали и повествование",
+    crit_structure: "Структура и связность", crit_writing: "Письмо и язык", crit_curiosity: "Интеллектуальное любопытство", crit_contribution: "Вклад и характер",
+    crit_short_promptResponse: "Вопрос", crit_short_reflection: "Рефлексия", crit_short_voice: "Голос", crit_short_detail: "Детали",
+    crit_short_structure: "Структура", crit_short_writing: "Письмо", crit_short_curiosity: "Любопытство", crit_short_contribution: "Вклад"
+  }
+};
+for (const l of ["en", "uz", "ru"]) Object.assign(I18N[l], I18N_GRADE[l]);
 
 let lang = (() => {
   try { const s = localStorage.getItem("cl"); if (I18N[s]) return s; } catch (e) {}
@@ -613,6 +805,7 @@ function renderEditor(e) {
       ${ICON.chev}
       <button class="crumb" id="eDraft" title="${esc(t("switchDraft"))}"><span>${t("draft")} ${e.active + 1}</span></button>
       <div class="sp"></div>
+      <button class="grade-btn" id="tGrade" title="${esc(t("gr_btn"))}">${GRADE_ICON}<span class="lbl">${esc(t("gr_btn"))}</span><span class="pro-tag">PRO</span>${(e.grades && e.grades[0]) ? `<span class="sc">${e.grades[0].result.score}</span>` : ""}</button>
       <button class="ib" id="tUndo" aria-label="${esc(t("undo"))}" title="${esc(t("undo"))}">${ICON.undo}</button>
       <button class="ib" id="tRedo" aria-label="${esc(t("redo"))}" title="${esc(t("redo"))}">${ICON.redo}</button>
       <span class="tool-sep"></span>
@@ -731,7 +924,10 @@ function renderEditor(e) {
   };
 
   /* more menu */
+  $("#tGrade").onclick = () => startGrade(e);
   $("#tMore").onclick = ev => openMenu(ev.currentTarget, [
+    { label: t("gr_btn"), onClick: () => startGrade(e) },
+    { label: t("gr_past"), onClick: () => openPast(e) },
     { label: t("newDraft"), onClick: addDraft },
     { label: t("copyText"), onClick: () => {
         const txt = ed.innerText;
@@ -757,6 +953,318 @@ function renderEditor(e) {
   });
 }
 
+
+/* =========================================================
+   Essay grading (Pro / Lifetime)
+   The key for the AI lives on the server only. This page just sends
+   the essay and the user's Firebase token; the server re-checks the plan.
+   ========================================================= */
+const ESSAY_API = "https://sat-backend-n13d.onrender.com/api/essay-grade";
+const MIN_GRADE_WORDS = 80;
+const MAX_SAVED_GRADES = 8;
+const CRIT_ORDER = ["promptResponse", "reflection", "voice", "detail", "structure", "writing", "curiosity", "contribution"];
+const GRADE_ICON = '<svg viewBox="0 0 24 24"><path d="M12 2l2.2 6.3L21 10.5l-6.8 2.2L12 19.5l-2.2-6.8L3 10.5l6.8-2.2L12 2zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg>';
+const LOCK_ICON = '<svg viewBox="0 0 24 24"><path d="M17 9V7a5 5 0 0 0-10 0v2H5v12h14V9h-2zM9 7a3 3 0 0 1 6 0v2H9V7zm4 10.7V19h-2v-1.3a2 2 0 1 1 2 0z"/></svg>';
+
+function isProPlan() { return window.chettaPlan === "pro" || window.chettaPlan === "lifetime"; }
+async function waitForAuth() {
+  if (!window.chettaAuthReady) return;
+  try { await Promise.race([window.chettaAuthReady, new Promise(r => setTimeout(r, 8000))]); } catch (err) {}
+}
+function htmlToText(h) {
+  const d = document.createElement("div");
+  d.innerHTML = (h || "").replace(/<br\s*\/?>/gi, "\n").replace(/<\/(div|p)>/gi, "\n");
+  return (d.textContent || "").replace(/\n{3,}/g, "\n\n").trim();
+}
+function gradeColor(p) { return p < .4 ? "#e5484d" : p < .55 ? "#f59e0b" : p < .7 ? "#84b11c" : "#16a34a"; }
+function ringHtml(value, max, size, stroke, label, fs) {
+  const r = (size - stroke) / 2, c = 2 * Math.PI * r, f = Math.max(0, Math.min(1, value / max));
+  return `<div class="ring" style="width:${size}px;height:${size}px"><svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
+    <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="#eee" stroke-width="${stroke}"/>
+    <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${gradeColor(f)}" stroke-width="${stroke}" stroke-linecap="round" stroke-dasharray="${(c * f).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 ${size / 2} ${size / 2})"/>
+  </svg><b style="font-size:${fs}px">${esc(label)}</b></div>`;
+}
+function fmtDay(ts) {
+  try { return new Date(ts).toLocaleDateString(lang === "uz" ? "uz-UZ" : lang === "ru" ? "ru-RU" : "en-US", { month: "short", day: "numeric" }); } catch (err) { return ""; }
+}
+function lenNote(len) {
+  const unit = t(len.unit === "chars" ? "gr_u_chars" : "gr_u_words");
+  const key = len.status === "over" ? "gr_len_over" : len.status === "short" ? "gr_len_short" : "gr_len_ok";
+  return { text: t(key, { count: len.count, limit: len.limit, unit, p: len.penalty }), bad: len.status !== "ok" };
+}
+
+/* ---------- modals ---------- */
+let gateEl = null;
+function closeGate() { if (gateEl) { gateEl.remove(); gateEl = null; } }
+function openGate(opts) {
+  closeGate();
+  const el = document.createElement("div");
+  el.className = "overlay"; el.style.zIndex = "70";
+  el.innerHTML = `<div class="modal gate" role="dialog" aria-modal="true">
+      <div class="lock">${LOCK_ICON}</div>
+      <h3>${esc(opts.title)}</h3><p>${esc(opts.desc)}</p>
+      <div class="btns">
+        ${opts.href ? `<a class="go" href="${esc(opts.href)}">${esc(opts.cta)}</a>` : (opts.onCta ? `<button class="go" id="gateGo">${esc(opts.cta)}</button>` : "")}
+        <button class="no" id="gateNo">${esc(opts.dismiss || t("gr_cancel"))}</button>
+      </div></div>`;
+  el.addEventListener("mousedown", ev => { if (ev.target === el) closeGate(); });
+  document.body.appendChild(el);
+  gateEl = el;
+  $("#gateNo", el).onclick = closeGate;
+  const go = $("#gateGo", el);
+  if (go) go.onclick = () => { closeGate(); opts.onCta(); };
+}
+function gateSignin() {
+  openGate({ title: t("gr_signin_t"), desc: t("gr_signin_d"), cta: t("gr_signin_b"),
+    href: "/SignIn/?redirect=" + encodeURIComponent(location.pathname + location.hash) });
+}
+function gateUpgrade() {
+  openGate({ title: t("gr_up_t"), desc: t("gr_up_d"), cta: t("gr_up_b"), href: "/Pricing/" });
+}
+
+/* ---------- loading screen ---------- */
+let loadEl = null, loadTimers = [];
+function showLoading() {
+  hideLoading();
+  const el = document.createElement("div");
+  el.className = "gload";
+  const steps = ["gr_s1", "gr_s2", "gr_s3", "gr_s4"];
+  el.innerHTML = `<img class="logo" src="/favicon.png" alt="" onerror="this.style.display='none'">
+    <h2>${esc(t("gr_load_t"))}</h2>
+    <ul>${steps.map((k, i) => `<li data-i="${i}" class="${i === 0 ? "act" : ""}"><span class="ico"></span><span>${esc(t(k))}</span></li>`).join("")}</ul>
+    <div class="note">${esc(t("gr_load_note"))}</div>`;
+  document.body.appendChild(el);
+  loadEl = el;
+  const advance = i => { const lis = el.querySelectorAll("li"); lis.forEach((li, j) => { li.className = j < i ? "done" : j === i ? "act" : ""; }); };
+  [3500, 11000, 22000].forEach((ms, k) => loadTimers.push(setTimeout(() => advance(k + 1), ms)));
+}
+function hideLoading() {
+  loadTimers.forEach(clearTimeout); loadTimers = [];
+  if (loadEl) { loadEl.remove(); loadEl = null; }
+}
+
+/* ---------- run a grading ---------- */
+let grading = false;
+async function startGrade(e) {
+  if (grading) return;
+  const draft = e.drafts[e.active];
+  const ed = $("#editor");
+  const text = ed ? (ed.innerText || "") : htmlToText(draft.html);
+  if (countWords(text) < MIN_GRADE_WORDS) { toast(t("gr_tooShort")); return; }
+
+  await waitForAuth();
+  if (!window.chettaUser) { gateSignin(); return; }
+  if (!isProPlan()) { gateUpgrade(); return; }
+
+  if (ed) { draft.html = ed.innerHTML; persist(); }
+  const P = TYPES[e.type].prompts[e.prompt];
+  grading = true;
+  showLoading();
+  try {
+    const token = await window.chettaGetToken();
+    const resp = await fetch(ESSAY_API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
+      body: JSON.stringify({ essay: text, prompt: P.text, essayType: e.type, language: lang })
+    });
+    const data = await resp.json().catch(() => ({}));
+    hideLoading();
+    if (resp.status === 401) { gateSignin(); return; }
+    if (resp.status === 403) { window.chettaPlan = "standard"; gateUpgrade(); return; }
+    if (resp.status === 429) {
+      openGate({ title: t("gr_limit_t"), desc: t("gr_limit"), dismiss: t("gr_close") });
+      return;
+    }
+    if (!resp.ok || !data.success || !data.result) throw new Error(data.error || "failed");
+    const g = { id: uid(), ts: Date.now(), draft: e.active + 1, lang, result: data.result };
+    e.grades = [g].concat(e.grades || []).slice(0, MAX_SAVED_GRADES);
+    persist();
+    renderGrade(e, g);
+  } catch (err) {
+    hideLoading();
+    openGate({ title: t("gr_error_t"), desc: t("gr_error"), cta: t("gr_retry"), onCta: () => startGrade(e), dismiss: t("gr_close") });
+  } finally {
+    grading = false;
+  }
+}
+
+/* ---------- past scores ---------- */
+function openPast(e) {
+  closeGate();
+  const el = document.createElement("div");
+  el.className = "overlay"; el.style.zIndex = "70";
+  const list = e.grades || [];
+  el.innerHTML = `<div class="modal" style="max-width:520px" role="dialog" aria-modal="true">
+    <div class="modal-head"><h3>${esc(t("gr_past"))}</h3><button class="ib" id="pastX" aria-label="${esc(t("gr_close"))}">${ICON.x}</button></div>
+    ${list.length ? list.map(g => `<div class="pastrow" data-id="${g.id}" role="button" tabindex="0">
+        <span class="sc" style="background:${gradeColor(g.result.score / 100)}">${g.result.score}</span>
+        <span class="m"><b>${esc(t("gr_tier_" + g.result.tier))}</b><span>${esc(t("draft"))} ${g.draft} · ${esc(fmtDay(g.ts))}</span></span>
+        <button class="del" data-del="${g.id}">${esc(t("gr_delete"))}</button></div>`).join("")
+      : `<div class="empty" style="padding:30px 16px">${esc(t("gr_noPast"))}</div>`}
+  </div>`;
+  el.addEventListener("mousedown", ev => { if (ev.target === el) closeGate(); });
+  document.body.appendChild(el);
+  gateEl = el;
+  $("#pastX", el).onclick = closeGate;
+  el.querySelectorAll(".pastrow").forEach(row => row.onclick = ev => {
+    if (ev.target.closest("[data-del]")) return;
+    const g = list.find(x => x.id === row.dataset.id);
+    if (g) { closeGate(); renderGrade(e, g); }
+  });
+  el.querySelectorAll("[data-del]").forEach(b => b.onclick = ev => {
+    ev.stopPropagation();
+    if (!confirm(t("gr_confirmDelete"))) return;
+    e.grades = (e.grades || []).filter(x => x.id !== b.dataset.del);
+    persist(); openPast(e);
+    const gb = $("#tGrade .sc"); if (gb && !e.grades.length) gb.remove();
+  });
+}
+
+/* ---------- results view ---------- */
+let popEl = null, popOutside = null;
+function closePop() {
+  if (popEl) { popEl.remove(); popEl = null; }
+  if (popOutside) { document.removeEventListener("mousedown", popOutside, true); popOutside = null; }
+}
+function openPop(anchor, c) {
+  closePop();
+  const p = document.createElement("div");
+  p.className = "gpop";
+  p.innerHTML = `<div class="ty ${c.type}">${esc(t("gr_" + c.type))}${c.criterion ? " · " + esc(t("crit_" + c.criterion)) : ""}</div>
+    <p>${esc(c.comment)}</p>${c.fix ? `<p style="color:#555">${esc(c.fix)}</p>` : ""}`;
+  document.body.appendChild(p);
+  const r = anchor.getBoundingClientRect(), w = p.offsetWidth, h = p.offsetHeight;
+  let left = Math.max(12, Math.min(r.left, window.innerWidth - w - 12));
+  let top = r.bottom + 8;
+  if (top + h > window.innerHeight - 12) top = Math.max(12, r.top - h - 8);
+  p.style.left = left + "px"; p.style.top = top + "px";
+  popEl = p;
+  popOutside = ev => { if (!p.contains(ev.target) && !ev.target.closest("mark.hl")) closePop(); };
+  setTimeout(() => document.addEventListener("mousedown", popOutside, true), 0);
+}
+
+function annotatedHtml(res) {
+  const text = res.essayText || "";
+  const cs = (res.comments || []).slice().sort((a, b) => a.start - b.start);
+  let off = 0, html = "", n = 0;
+  for (const line of text.split("\n")) {
+    const ls = off, le = off + line.length;
+    off = le + 1;
+    if (!line.trim()) continue;
+    n++;
+    let cur = ls, seg = "";
+    for (const c of cs) {
+      const s = Math.max(c.start, ls), e2 = Math.min(c.end, le);
+      if (e2 <= s || s < cur) continue;
+      seg += esc(text.slice(cur, s)) + `<mark class="hl ${c.type}" data-c="${c.id}">${esc(text.slice(s, e2))}</mark>`;
+      cur = e2;
+    }
+    seg += esc(text.slice(cur, le));
+    html += `<p data-p="${n}">${seg}</p>`;
+  }
+  return html;
+}
+
+function scoresTabHtml(res) {
+  const ln = lenNote(res.length);
+  const prio = (res.topPriorities || []);
+  const cms = (res.comments || []);
+  const u = res.uniqueness;
+  const alts = res.alternativeAngles || [];
+  return `
+    <div class="gcard"><div class="gscore">
+      ${ringHtml(res.score, 100, 96, 9, String(res.score), 30)}
+      <div class="meta"><div class="t">${esc(t("gr_score"))}</div><div class="s">${res.score}/100</div><span class="tier">${esc(t("gr_tier_" + res.tier))}</span></div>
+      <div class="glen ${ln.bad ? "bad" : ""}">${esc(ln.text)}</div>
+      ${res.officerRead ? `<details class="gofficer"><summary>${esc(t("gr_officer"))}</summary><p>${esc(res.officerRead)}</p></details>` : ""}
+    </div></div>
+    ${prio.length ? `<div class="gcard"><h4>${esc(t("gr_priorities"))}</h4><p class="sub"></p><ol class="gprio">${prio.map((p, i) => `<li><span class="n">${i + 1}</span><span>${esc(p)}</span></li>`).join("")}</ol></div>` : ""}
+    ${cms.length ? `<div class="gcard"><h4>${esc(t("gr_comments"))}</h4><p class="sub"></p>${cms.map(c => `
+      <div class="gcm" data-c="${c.id}">
+        <div class="hd"><span class="ty ${c.type}">${c.id} · ${esc(t("gr_" + c.type))}</span><span class="loc">${esc(t("gr_para", { n: c.paragraph }))} · <em>${esc(t("gr_click"))}</em></span></div>
+        <blockquote>${esc(c.quote)}</blockquote>
+        <p>${esc(c.comment)}</p>${c.fix ? `<p style="color:#555">${esc(c.fix)}</p>` : ""}
+      </div>`).join("")}</div>` : ""}
+    <div class="gcard"><h4>${esc(t("gr_uniq"))}</h4><p class="sub">${u.score}/100</p>
+      <div class="gbar"><i style="width:${u.score}%;background:#1eaef2"></i></div>
+      <p style="margin:0;font-size:15px;line-height:1.6;color:#333">${esc(u.summary)}</p></div>
+    ${alts.length ? `<div class="gcard"><h4>${esc(t("gr_alt"))}</h4><p class="sub">${esc(t("gr_alt_sub"))}</p>${alts.map(a => `
+      <div class="gangle"><b>${esc(a.title)}</b><p>${esc(a.description)}</p>${a.why ? `<p class="why">${esc(a.why)}</p>` : ""}</div>`).join("")}</div>` : ""}`;
+}
+
+function breakdownTabHtml(res) {
+  const rows = CRIT_ORDER.map(k => ({ k, c: res.criteria[k] })).filter(x => x.c);
+  return `
+    <div class="gcard"><div class="grings">${rows.map(({ k, c }) =>
+      `<div class="c">${ringHtml(c.score, 10, 62, 6, c.score.toFixed(1), 16)}<span>${esc(t("crit_short_" + k))}</span></div>`).join("")}
+      <div class="c">${ringHtml(res.uniqueness.score, 100, 62, 6, String(res.uniqueness.score), 16)}<span>${esc(t("gr_uniq"))}</span></div></div></div>
+    <div class="gcard"><h4>${esc(t("gr_crit_fb"))}</h4><p class="sub">${esc(t("gr_breakdown_sub"))}</p></div>
+    ${rows.map(({ k, c }) => `<div class="gcard gcrit">
+      <div class="top"><b>${esc(t("crit_" + k))}</b><span>${c.score.toFixed(1)}/10</span></div>
+      <div class="w">${esc(t("gr_weight", { n: c.weight }))}</div>
+      <div class="gbar"><i style="width:${c.score * 10}%;background:${gradeColor(c.score / 10)}"></i></div>
+      <p>${esc(c.summary)}</p>
+      <ul>${c.strengths.map(s => `<li class="ok">${esc(s)}</li>`).join("")}${c.weaknesses.map(s => `<li class="no">${esc(s)}</li>`).join("")}</ul>
+    </div>`).join("")}`;
+}
+
+function renderGrade(e, g) {
+  closePop();
+  const res = g.result;
+  const T = TYPES[e.type], P = T.prompts[e.prompt];
+  document.title = "Chetta — " + t("gr_title");
+  window.scrollTo(0, 0);
+  app.innerHTML = `
+    <header class="ed-top">
+      <button class="ib" id="gBack" aria-label="${esc(t("gr_back"))}" title="${esc(t("gr_back"))}">${ICON.back}</button>
+      <span class="crumb static c-type">${badge(e.type, 28)}<span class="ell">${esc(t("gr_title"))}</span></span>
+      ${ICON.chev}
+      <span class="crumb static"><span>${esc(t("draft"))} ${g.draft}</span></span>
+      <div class="sp"></div>
+      <button class="grade-btn" id="gAgain">${GRADE_ICON}<span class="lbl">${esc(t("gr_regrade"))}</span></button>
+    </header>
+    <div class="gv">
+      <section class="gv-essay">
+        <h1 class="prompt">${esc(P.text)}</h1>
+        <div class="gv-text" id="gText">${annotatedHtml(res)}</div>
+      </section>
+      <aside class="gv-side">
+        <div class="gtabs"><button class="on" data-tab="scores">${esc(t("gr_tab_scores"))}</button><button data-tab="breakdown">${esc(t("gr_tab_breakdown"))}</button><button class="gpastbtn" id="gPast">${esc(t("gr_past"))}</button></div>
+        <div id="gTab"></div>
+      </aside>
+    </div>`;
+
+  const tab = $("#gTab"), side = $(".gv-side");
+  const byId = id => (res.comments || []).find(c => String(c.id) === String(id));
+
+  function focusComment(id, open) {
+    const marks = app.querySelectorAll(`mark.hl[data-c="${id}"]`);
+    if (!marks.length) return;
+    marks.forEach(m => { m.classList.add("flash"); setTimeout(() => m.classList.remove("flash"), 1600); });
+    marks[0].scrollIntoView({ behavior: "smooth", block: "center" });
+    const c = byId(id);
+    if (open && c) setTimeout(() => openPop(marks[0], c), 350);
+  }
+  function showTab(name) {
+    side.querySelectorAll(".gtabs button[data-tab]").forEach(b => b.classList.toggle("on", b.dataset.tab === name));
+    tab.innerHTML = name === "scores" ? scoresTabHtml(res) : breakdownTabHtml(res);
+    if (name === "scores") tab.querySelectorAll(".gcm").forEach(el => el.onclick = () => focusComment(el.dataset.c, true));
+    side.scrollTop = 0;
+  }
+  side.querySelectorAll(".gtabs button[data-tab]").forEach(b => b.onclick = () => showTab(b.dataset.tab));
+  showTab("scores");
+
+  $("#gText").addEventListener("click", ev => {
+    const m = ev.target.closest("mark.hl");
+    if (!m) return;
+    const c = byId(m.dataset.c);
+    if (c) openPop(m, c);
+  });
+  $("#gBack").onclick = () => { closePop(); renderEditor(e); };
+  $("#gPast").onclick = () => openPast(e);
+  $("#gAgain").onclick = () => { closePop(); startGrade(e); };
+}
+
 /* =========================================================
    Router
    ========================================================= */
@@ -773,6 +1281,47 @@ function route() {
 window.addEventListener("hashchange", route);
 document.documentElement.lang = lang;
 route();
+</script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDPkGPVQOS46RcH8sQk2VbMCzFXyQCQZCY",
+  authDomain: "chetta-81630.firebaseapp.com",
+  projectId: "chetta-81630",
+  storageBucket: "chetta-81630.firebasestorage.app",
+  messagingSenderId: "504724785390",
+  appId: "1:504724785390:web:3e0abeaec0cd16a2ea8bff",
+  measurementId: "G-VGWQW8QNMD"
+};
+const fbApp = initializeApp(firebaseConfig);
+const auth = getAuth(fbApp);
+const db = getFirestore(fbApp);
+
+window.chettaUser = null;
+window.chettaPlan = "standard";
+let resolveReady;
+window.chettaAuthReady = new Promise(r => { resolveReady = r; });
+
+onAuthStateChanged(auth, async u => {
+  window.chettaUser = u || null;
+  window.chettaPlan = "standard";
+  if (u) {
+    try {
+      const snap = await getDoc(doc(db, "users", u.uid));
+      window.chettaPlan = snap.exists() && snap.data().plan ? snap.data().plan : "standard";
+    } catch (err) { window.chettaPlan = "standard"; }
+  }
+  resolveReady();
+  document.dispatchEvent(new Event("chettaPlanResolved"));
+});
+
+window.chettaGetToken = async () => {
+  if (!auth.currentUser) throw new Error("not signed in");
+  return auth.currentUser.getIdToken();
+};
 </script>
 </body>
 </html>

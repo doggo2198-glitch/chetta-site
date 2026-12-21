@@ -7,6 +7,8 @@ import { analyzeOpportunities } from "./services/openai.js";
 import { analyzeProfile } from "./services/profileAnalyzer.js";
 import { analyzeUniversities } from "./services/universityAnalyzer.js";
 import { generateRoadmap } from "./services/roadmapAnalyzer.js";
+import { gradeEssay } from "./services/essayGrader.js";
+import { createHash } from "node:crypto";
 
 const app = express();
 
@@ -35,7 +37,8 @@ app.get("/test", (req, res) => {
         status: "working",
         groq: !!process.env.GROQ_API_KEY,
         tavily: !!process.env.TAVILY_API_KEY,
-        openai: !!process.env.OPENAI_API_KEY
+        openai: !!process.env.OPENAI_API_KEY,
+        gemini: !!process.env.GEMINI_API_KEY
     });
 });
 
@@ -666,6 +669,187 @@ app.post("/api/roadmap", async (req, res) => {
                 error.message ||
                 "Roadmap generation failed"
 
+        });
+    }
+});
+
+
+// ============================================================
+// ESSAY GRADER  (Pro / Lifetime only)
+// Requires the GEMINI_API_KEY environment variable.
+// The caller must send their Firebase ID token as a Bearer token;
+// the plan is read from Firestore users/{uid} using that same token,
+// so a user can never grade without a real Pro plan.
+// ============================================================
+
+const FIREBASE_PROJECT_ID =
+    process.env.FIREBASE_PROJECT_ID || "chetta-81630";
+
+// Public web API key (the same one shipped in the site's front-end).
+const FIREBASE_WEB_API_KEY =
+    process.env.FIREBASE_WEB_API_KEY ||
+    "AIzaSyDPkGPVQOS46RcH8sQk2VbMCzFXyQCQZCY";
+
+const ESSAY_DAILY_LIMIT =
+    Number(process.env.ESSAY_DAILY_LIMIT) || 10;
+
+const PRO_PLANS = new Set(["pro", "lifetime"]);
+
+const authCache = new Map();   // sha256(token) -> { uid, plan, exp }
+const usage = new Map();       // uid -> { day, count }
+
+function httpError(status, message) {
+    const e = new Error(message);
+    e.status = status;
+    return e;
+}
+
+async function verifyUser(req) {
+
+    const header = req.headers.authorization || "";
+    const token = header.startsWith("Bearer ")
+        ? header.slice(7).trim()
+        : "";
+
+    if (!token) {
+        throw httpError(401, "Sign in required");
+    }
+
+    const key =
+        createHash("sha256").update(token).digest("hex");
+
+    const cached = authCache.get(key);
+
+    if (cached && cached.exp > Date.now()) {
+        return cached;
+    }
+
+    // 1) verify the ID token and get the real uid
+    const lookup = await fetch(
+        `https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${FIREBASE_WEB_API_KEY}`,
+        {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ idToken: token }),
+            signal: AbortSignal.timeout(15000)
+        }
+    );
+
+    if (!lookup.ok) {
+        throw httpError(401, "Invalid or expired session");
+    }
+
+    const lookupData = await lookup.json();
+    const uid = lookupData?.users?.[0]?.localId;
+
+    if (!uid) {
+        throw httpError(401, "Invalid or expired session");
+    }
+
+    // 2) read the plan with the user's own token (Firestore rules apply)
+    const docRes = await fetch(
+        `https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents/users/${uid}`,
+        {
+            headers: { Authorization: `Bearer ${token}` },
+            signal: AbortSignal.timeout(15000)
+        }
+    );
+
+    let plan = "standard";
+
+    if (docRes.ok) {
+        const d = await docRes.json();
+        plan = d?.fields?.plan?.stringValue || "standard";
+    } else if (docRes.status !== 404) {
+        throw httpError(503, "Could not verify your plan. Try again.");
+    }
+
+    const entry = { uid, plan, exp: Date.now() + 60_000 };
+
+    authCache.set(key, entry);
+
+    if (authCache.size > 500) {
+        const now = Date.now();
+        for (const [k, v] of authCache) {
+            if (v.exp < now) authCache.delete(k);
+        }
+    }
+
+    return entry;
+}
+
+function takeDailyQuota(uid) {
+
+    const day = new Date().toISOString().slice(0, 10);
+    const u = usage.get(uid);
+
+    if (!u || u.day !== day) {
+        usage.set(uid, { day, count: 1 });
+        return true;
+    }
+
+    if (u.count >= ESSAY_DAILY_LIMIT) {
+        return false;
+    }
+
+    u.count += 1;
+    return true;
+}
+
+app.post("/api/essay-grade", async (req, res) => {
+
+    try {
+
+        const user = await verifyUser(req);
+
+        if (!PRO_PLANS.has(user.plan)) {
+            return res.status(403).json({
+                success: false,
+                code: "PRO_REQUIRED",
+                error: "Essay grading is available on Pro."
+            });
+        }
+
+        const {
+            essay = "",
+            prompt = "",
+            essayType = "commonapp",
+            language = "en"
+        } = req.body || {};
+
+        if (!takeDailyQuota(user.uid)) {
+            return res.status(429).json({
+                success: false,
+                code: "DAILY_LIMIT",
+                error: "Daily essay grading limit reached."
+            });
+        }
+
+        let result;
+
+        try {
+            result = await gradeEssay({
+                essay,
+                promptText: prompt,
+                essayType,
+                language
+            });
+        } catch (gradeError) {
+            // a failed grading must not use up the daily quota
+            const u = usage.get(user.uid);
+            if (u && u.count > 0) u.count -= 1;
+            throw gradeError;
+        }
+
+        res.json({ success: true, result });
+
+    } catch (error) {
+
+        console.error("Essay grading error:", error);
+
+        res.status(error.status || 500).json({
+            success: false,
+            error: error.message || "Essay grading failed"
         });
     }
 });
