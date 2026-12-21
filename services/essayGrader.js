@@ -12,7 +12,8 @@ const MODEL_CHAIN = () =>
         (m, i, a) => m && a.indexOf(m) === i
     );
 
-const MAX_ATTEMPTS = 3;
+const MAX_ATTEMPTS = 2;
+const MODEL_TIMEOUT_MS = 90000;
 
 export const MIN_WORDS = 80;
 export const MAX_CHARS = 12000;
@@ -378,7 +379,7 @@ export async function gradeEssay({ essay: rawEssay, promptText, essayType, langu
                     temperature: 0.4,
                     maxOutputTokens: 8192
                 }
-            });
+            }, { timeout: MODEL_TIMEOUT_MS });
             modelUsed = models[modelIdx];
             const resp = await model.generateContent(user);
             return resp.response.text();

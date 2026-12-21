@@ -1061,28 +1061,42 @@ async function startGrade(e) {
   grading = true;
   showLoading();
   try {
-    const token = await window.chettaGetToken();
-    const resp = await fetch(ESSAY_API, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
-      body: JSON.stringify({ essay: text, prompt: P.text, essayType: e.type, language: lang })
-    });
+    const send = async force => {
+      const token = await window.chettaGetToken(force);
+      const ctl = new AbortController();
+      const timer = setTimeout(() => ctl.abort(), 170000);
+      try {
+        return await fetch(ESSAY_API, {
+          method: "POST",
+          signal: ctl.signal,
+          headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
+          body: JSON.stringify({ essay: text, prompt: P.text, essayType: e.type, language: lang })
+        });
+      } finally { clearTimeout(timer); }
+    };
+    let resp = await send(false);
+    // an old token is the usual cause of a 401: get a fresh one and try once more
+    if (resp.status === 401) resp = await send(true);
     const data = await resp.json().catch(() => ({}));
     hideLoading();
-    if (resp.status === 401) { gateSignin(); return; }
+    if (resp.status === 401) {
+      // the user IS signed in here, so do not send them round the sign-in loop
+      throw new Error(data.error || "session could not be verified");
+    }
     if (resp.status === 403) { window.chettaPlan = "standard"; gateUpgrade(); return; }
     if (resp.status === 429) {
       openGate({ title: t("gr_limit_t"), desc: t("gr_limit"), dismiss: t("gr_close") });
       return;
     }
-    if (!resp.ok || !data.success || !data.result) throw new Error(data.error || "failed");
+    if (!resp.ok || !data.success || !data.result) throw new Error(data.error || ("HTTP " + resp.status));
     const g = { id: uid(), ts: Date.now(), draft: e.active + 1, lang, result: data.result };
     e.grades = [g].concat(e.grades || []).slice(0, MAX_SAVED_GRADES);
     persist();
     renderGrade(e, g);
   } catch (err) {
     hideLoading();
-    openGate({ title: t("gr_error_t"), desc: t("gr_error"), cta: t("gr_retry"), onCta: () => startGrade(e), dismiss: t("gr_close") });
+    const why = err && err.name === "AbortError" ? "timeout" : (err && err.message) || "";
+    openGate({ title: t("gr_error_t"), desc: t("gr_error") + (why ? " (" + why + ")" : ""), cta: t("gr_retry"), onCta: () => startGrade(e), dismiss: t("gr_close") });
   } finally {
     grading = false;
   }
@@ -1318,9 +1332,9 @@ onAuthStateChanged(auth, async u => {
   document.dispatchEvent(new Event("chettaPlanResolved"));
 });
 
-window.chettaGetToken = async () => {
+window.chettaGetToken = async (force) => {
   if (!auth.currentUser) throw new Error("not signed in");
-  return auth.currentUser.getIdToken();
+  return auth.currentUser.getIdToken(!!force);
 };
 </script>
 </body>

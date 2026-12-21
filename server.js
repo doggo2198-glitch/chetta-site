@@ -8,7 +8,7 @@ import { analyzeProfile } from "./services/profileAnalyzer.js";
 import { analyzeUniversities } from "./services/universityAnalyzer.js";
 import { generateRoadmap } from "./services/roadmapAnalyzer.js";
 import { gradeEssay } from "./services/essayGrader.js";
-import { createHash } from "node:crypto";
+import { createHash, createPublicKey, createVerify } from "node:crypto";
 
 const app = express();
 
@@ -685,11 +685,6 @@ app.post("/api/roadmap", async (req, res) => {
 const FIREBASE_PROJECT_ID =
     process.env.FIREBASE_PROJECT_ID || "chetta-81630";
 
-// Public web API key (the same one shipped in the site's front-end).
-const FIREBASE_WEB_API_KEY =
-    process.env.FIREBASE_WEB_API_KEY ||
-    "AIzaSyDPkGPVQOS46RcH8sQk2VbMCzFXyQCQZCY";
-
 const ESSAY_DAILY_LIMIT =
     Number(process.env.ESSAY_DAILY_LIMIT) || 10;
 
@@ -702,6 +697,87 @@ function httpError(status, message) {
     const e = new Error(message);
     e.status = status;
     return e;
+}
+
+// Verifies a Firebase ID token without calling any Google API that needs an
+// API key (web API keys are often restricted to browser referrers).
+let googleCerts = { certs: null, exp: 0 };
+
+async function getGoogleCerts(force = false) {
+
+    if (!force && googleCerts.certs && googleCerts.exp > Date.now()) {
+        return googleCerts.certs;
+    }
+
+    const r = await fetch(
+        "https://www.googleapis.com/robot/v1/metadata/x509/securetoken@system.gserviceaccount.com",
+        { signal: AbortSignal.timeout(15000) }
+    );
+
+    if (!r.ok) {
+        throw httpError(503, "Could not verify your session. Try again.");
+    }
+
+    const m = /max-age=(\d+)/.exec(r.headers.get("cache-control") || "");
+
+    googleCerts = {
+        certs: await r.json(),
+        exp: Date.now() + (m ? Number(m[1]) : 3600) * 1000
+    };
+
+    return googleCerts.certs;
+}
+
+async function verifyFirebaseIdToken(token) {
+
+    const bad = () => httpError(401, "Invalid or expired session");
+
+    const parts = token.split(".");
+
+    if (parts.length !== 3) throw bad();
+
+    let header, payload;
+
+    try {
+        header = JSON.parse(Buffer.from(parts[0], "base64url").toString());
+        payload = JSON.parse(Buffer.from(parts[1], "base64url").toString());
+    } catch {
+        throw bad();
+    }
+
+    if (header.alg !== "RS256" || !header.kid) throw bad();
+
+    let certs = await getGoogleCerts();
+
+    if (!certs[header.kid]) {
+        certs = await getGoogleCerts(true); // keys may have rotated
+    }
+
+    const pem = certs[header.kid];
+
+    if (!pem) throw bad();
+
+    let valid = false;
+
+    try {
+        valid = createVerify("RSA-SHA256")
+            .update(parts[0] + "." + parts[1])
+            .verify(createPublicKey(pem), Buffer.from(parts[2], "base64url"));
+    } catch {
+        valid = false;
+    }
+
+    if (
+        !valid ||
+        payload.aud !== FIREBASE_PROJECT_ID ||
+        payload.iss !== `https://securetoken.google.com/${FIREBASE_PROJECT_ID}` ||
+        !payload.sub ||
+        !(payload.exp * 1000 > Date.now())
+    ) {
+        throw bad();
+    }
+
+    return payload.sub;
 }
 
 async function verifyUser(req) {
@@ -724,27 +800,8 @@ async function verifyUser(req) {
         return cached;
     }
 
-    // 1) verify the ID token and get the real uid
-    const lookup = await fetch(
-        `https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${FIREBASE_WEB_API_KEY}`,
-        {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ idToken: token }),
-            signal: AbortSignal.timeout(15000)
-        }
-    );
-
-    if (!lookup.ok) {
-        throw httpError(401, "Invalid or expired session");
-    }
-
-    const lookupData = await lookup.json();
-    const uid = lookupData?.users?.[0]?.localId;
-
-    if (!uid) {
-        throw httpError(401, "Invalid or expired session");
-    }
+    // 1) verify the ID token locally (signature, issuer, audience, expiry)
+    const uid = await verifyFirebaseIdToken(token);
 
     // 2) read the plan with the user's own token (Firestore rules apply)
     const docRes = await fetch(
