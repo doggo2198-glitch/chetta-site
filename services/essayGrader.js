@@ -1,5 +1,3 @@
-import { GoogleGenerativeAI } from "@google/generative-ai";
-
 // ============================================================
 // ESSAY GRADER  (Gemini)
 // The API key is read ONLY from the GEMINI_API_KEY environment
@@ -8,7 +6,7 @@ import { GoogleGenerativeAI } from "@google/generative-ai";
 
 // Tried in order; the first that works wins. Override the first with GEMINI_MODEL.
 const MODEL_CHAIN = () =>
-    [process.env.GEMINI_MODEL, "gemini-2.5-flash", "gemini-flash-latest"].filter(
+    [process.env.GEMINI_MODEL, "gemini-flash-latest", "gemini-2.5-flash"].filter(
         (m, i, a) => m && a.indexOf(m) === i
     );
 
@@ -320,15 +318,80 @@ function buildResult(raw, { essay, essayType }) {
 // MAIN
 // ============================================================
 
-function isModelMissing(err) {
-    const m = String((err && err.message) || "");
-    return /404|not found|is not supported|no longer available/i.test(m);
+// ------------------------------------------------------------
+// Gemini REST call (works with both AIza... and AQ... keys)
+// ------------------------------------------------------------
+
+class GeminiError extends Error {
+    constructor(status, message) {
+        super(message);
+        this.name = "GeminiError";
+        this.geminiStatus = status;
+    }
 }
 
-function isBusy(err) {
-    const m = String((err && err.message) || "");
-    return /429|503|overloaded|quota|rate|unavailable|fetch failed/i.test(m);
+function redact(text) {
+    let t = String(text || "");
+    const k = process.env.GEMINI_API_KEY;
+    if (k) t = t.split(k).join("***");
+    return t.replace(/\s+/g, " ").trim().slice(0, 260);
 }
+
+async function callGemini(model, system, user) {
+    let resp;
+    try {
+        resp = await fetch(
+            `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "x-goog-api-key": process.env.GEMINI_API_KEY
+                },
+                body: JSON.stringify({
+                    systemInstruction: { parts: [{ text: system }] },
+                    contents: [{ role: "user", parts: [{ text: user }] }],
+                    generationConfig: {
+                        responseMimeType: "application/json",
+                        temperature: 0.4,
+                        maxOutputTokens: 16384
+                    }
+                }),
+                signal: AbortSignal.timeout(MODEL_TIMEOUT_MS)
+            }
+        );
+    } catch (err) {
+        const timedOut = err && (err.name === "TimeoutError" || err.name === "AbortError");
+        throw new GeminiError(timedOut ? 504 : 0, timedOut ? "request timed out" : "network error: " + redact(err.message));
+    }
+
+    const raw = await resp.text();
+    let data = null;
+    try { data = JSON.parse(raw); } catch { /* not json */ }
+
+    if (!resp.ok) {
+        const msg = (data && data.error && data.error.message) || raw;
+        throw new GeminiError(resp.status, redact(msg));
+    }
+
+    const cand = data && data.candidates && data.candidates[0];
+    const text = cand && cand.content && Array.isArray(cand.content.parts)
+        ? cand.content.parts.map((p) => p.text || "").join("")
+        : "";
+
+    if (!text) {
+        const why = (data && data.promptFeedback && data.promptFeedback.blockReason) ||
+            (cand && cand.finishReason) || "empty response";
+        throw new GeminiError(422, "no text returned (" + why + ")");
+    }
+    return text;
+}
+
+// 429/5xx/timeouts/network are temporary; 400/401/403 mean the request or key is wrong.
+const isTemporary = (err) => {
+    const s = err && err.geminiStatus;
+    return s === 0 || s === 429 || s === 504 || (s >= 500 && s < 600);
+};
 
 export async function gradeEssay({ essay: rawEssay, promptText, essayType, language, generate }) {
     const essay = normalizeEssay(rawEssay);
@@ -366,33 +429,20 @@ export async function gradeEssay({ essay: rawEssay, promptText, essayType, langu
             e.status = 500;
             throw e;
         }
-        const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
         const models = MODEL_CHAIN();
         let modelIdx = 0;
 
         run = async () => {
-            const model = genAI.getGenerativeModel({
-                model: models[modelIdx],
-                systemInstruction: system,
-                generationConfig: {
-                    responseMimeType: "application/json",
-                    temperature: 0.4,
-                    maxOutputTokens: 8192
-                }
-            }, { timeout: MODEL_TIMEOUT_MS });
-            modelUsed = models[modelIdx];
-            const resp = await model.generateContent(user);
-            return resp.response.text();
-        };
-
-        // wrap so a missing model moves down the chain
-        const inner = run;
-        run = async () => {
             for (;;) {
+                modelUsed = models[modelIdx];
                 try {
-                    return await inner();
+                    return await callGemini(modelUsed, system, user);
                 } catch (err) {
-                    if (isModelMissing(err) && modelIdx < models.length - 1) {
+                    // unknown model, or this model's quota is used up: try the next one
+                    const next = err.geminiStatus === 404 || err.geminiStatus === 429 ||
+                        (err.geminiStatus === 400 && /not supported|not found|no longer/i.test(err.message));
+                    if (next && modelIdx < models.length - 1) {
+                        console.error(`Model ${modelUsed} failed (${err.geminiStatus}), trying next:`, err.message);
                         modelIdx++;
                         continue;
                     }
@@ -412,16 +462,21 @@ export async function gradeEssay({ essay: rawEssay, promptText, essayType, langu
             return result;
         } catch (err) {
             lastErr = err;
-            console.error(`Essay grading attempt ${attempt} failed:`, err.message);
-            if (attempt < MAX_ATTEMPTS) await sleep(isBusy(err) ? 2500 * attempt : 400);
+            console.error(`Essay grading attempt ${attempt} failed (${modelUsed}):`, err.message);
+            const permanent = err instanceof GeminiError && !isTemporary(err) && err.geminiStatus !== 422;
+            if (permanent) break; // retrying a rejected key or bad request is pointless
+            if (attempt < MAX_ATTEMPTS) await sleep(isTemporary(err) ? 3000 : 400);
         }
     }
 
+    const detail = lastErr instanceof GeminiError
+        ? ` [${lastErr.geminiStatus || "net"}: ${lastErr.message}]`
+        : " [" + redact(lastErr && lastErr.message) + "]";
     const e = new Error(
-        isBusy(lastErr)
-            ? "The AI service is busy right now. Please try again in a minute."
-            : "Could not grade this essay. Please try again."
+        lastErr instanceof GeminiError && isTemporary(lastErr)
+            ? "The AI service is busy right now. Please try again in a minute." + detail
+            : "The AI service could not grade this essay." + detail
     );
-    e.status = isBusy(lastErr) ? 503 : 502;
+    e.status = lastErr instanceof GeminiError && isTemporary(lastErr) ? 503 : 502;
     throw e;
 }
