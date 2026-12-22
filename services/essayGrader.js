@@ -6,11 +6,12 @@
 
 // Tried in order; the first that works wins. Override the first with GEMINI_MODEL.
 const MODEL_CHAIN = () =>
-    [process.env.GEMINI_MODEL, "gemini-flash-latest", "gemini-2.5-flash"].filter(
+    [process.env.GEMINI_MODEL, "gemini-flash-latest", "gemini-2.5-flash", "gemini-2.5-flash-lite"].filter(
         (m, i, a) => m && a.indexOf(m) === i
     );
 
-const MAX_ATTEMPTS = 2;
+const MAX_ATTEMPTS = 3;
+const TOTAL_BUDGET_MS = 110000; // stop retrying after this, so the page never waits forever
 const MODEL_TIMEOUT_MS = 90000;
 
 export const MIN_WORDS = 80;
@@ -430,29 +431,29 @@ export async function gradeEssay({ essay: rawEssay, promptText, essayType, langu
             throw e;
         }
         const models = MODEL_CHAIN();
-        let modelIdx = 0;
 
+        // Every call walks the whole model list: a model that is overloaded (503),
+        // out of quota (429), unknown (404) or broken (5xx) just moves us to the next one.
         run = async () => {
-            for (;;) {
-                modelUsed = models[modelIdx];
+            let last;
+            for (const m of models) {
+                modelUsed = m;
                 try {
-                    return await callGemini(modelUsed, system, user);
+                    return await callGemini(m, system, user);
                 } catch (err) {
-                    // unknown model, or this model's quota is used up: try the next one
-                    const next = err.geminiStatus === 404 || err.geminiStatus === 429 ||
+                    last = err;
+                    const skip = isTemporary(err) || err.geminiStatus === 404 ||
                         (err.geminiStatus === 400 && /not supported|not found|no longer/i.test(err.message));
-                    if (next && modelIdx < models.length - 1) {
-                        console.error(`Model ${modelUsed} failed (${err.geminiStatus}), trying next:`, err.message);
-                        modelIdx++;
-                        continue;
-                    }
-                    throw err;
+                    if (!skip) throw err; // bad key / bad request: no other model will help
+                    console.error(`Model ${m} failed (${err.geminiStatus}): ${err.message}`);
                 }
             }
+            throw last;
         };
     }
 
     let lastErr;
+    const startedAt = Date.now();
     for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
         try {
             const text = await run({ system, user });
@@ -465,7 +466,8 @@ export async function gradeEssay({ essay: rawEssay, promptText, essayType, langu
             console.error(`Essay grading attempt ${attempt} failed (${modelUsed}):`, err.message);
             const permanent = err instanceof GeminiError && !isTemporary(err) && err.geminiStatus !== 422;
             if (permanent) break; // retrying a rejected key or bad request is pointless
-            if (attempt < MAX_ATTEMPTS) await sleep(isTemporary(err) ? 3000 : 400);
+            if (Date.now() - startedAt > TOTAL_BUDGET_MS) break;
+            if (attempt < MAX_ATTEMPTS) await sleep(isTemporary(err) ? 2500 * attempt : 400);
         }
     }
 
