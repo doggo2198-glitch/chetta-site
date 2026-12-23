@@ -6,7 +6,14 @@
 
 // Tried in order; the first that works wins. Override the first with GEMINI_MODEL.
 const MODEL_CHAIN = () =>
-    [process.env.GEMINI_MODEL, "gemini-flash-latest", "gemini-2.5-flash", "gemini-2.5-flash-lite"].filter(
+    [
+        process.env.GEMINI_MODEL,
+        "gemini-3.8-flash",
+        "gemini-flash-latest",
+        "gemini-3.6-flash",
+        "gemini-3.5-flash-lite",
+        "gemini-3.1-flash-lite"
+    ].filter(
         (m, i, a) => m && a.indexOf(m) === i
     );
 
@@ -354,7 +361,6 @@ async function callGemini(model, system, user) {
                     contents: [{ role: "user", parts: [{ text: user }] }],
                     generationConfig: {
                         responseMimeType: "application/json",
-                        temperature: 0.4,
                         maxOutputTokens: 16384
                     }
                 }),
@@ -435,20 +441,22 @@ export async function gradeEssay({ essay: rawEssay, promptText, essayType, langu
         // Every call walks the whole model list: a model that is overloaded (503),
         // out of quota (429), unknown (404) or broken (5xx) just moves us to the next one.
         run = async () => {
-            let last;
+            let last, lastTemporary;
             for (const m of models) {
                 modelUsed = m;
                 try {
                     return await callGemini(m, system, user);
                 } catch (err) {
                     last = err;
+                    if (isTemporary(err)) lastTemporary = err;
                     const skip = isTemporary(err) || err.geminiStatus === 404 ||
                         (err.geminiStatus === 400 && /not supported|not found|no longer/i.test(err.message));
                     if (!skip) throw err; // bad key / bad request: no other model will help
                     console.error(`Model ${m} failed (${err.geminiStatus}): ${err.message}`);
                 }
             }
-            throw last;
+            // if any model was merely overloaded, report "busy", not the last model's 404
+            throw lastTemporary || last;
         };
     }
 
