@@ -278,6 +278,20 @@ details.gofficer p{margin:0;padding:0 18px 18px;font-size:15px;line-height:1.65;
   .grade-btn{padding:0 10px}
   .grings{grid-template-columns:repeat(3,1fr)}
 }
+
+.delta{display:inline-block;margin:10px 0 0 8px;padding:5px 11px;border-radius:10px;font-size:13px;font-weight:600}
+.delta.up{background:#dcfce7;color:#15803d}.delta.down{background:#fee2e2;color:#b91c1c}.delta.same{background:#f1f1f1;color:#666}
+.hrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 12px;border-radius:14px;background:#f6f6f6;margin-bottom:8px;transition:.12s}
+.hrow:hover{background:#efefef}
+.hrow.cur{outline:2px solid var(--accent);background:#fff}
+.hrow .sc{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:600;font-size:14px}
+.hrow .m{flex:1;min-width:0;font-size:14.5px;line-height:1.35}
+.hrow .m span{display:block;font-size:12.5px;color:#8a8a8a}
+.hrow .tag{flex:none;font-size:12px;font-weight:600;color:var(--accent)}
+.hrow .d{flex:none;font-size:12.5px;font-weight:600}
+.hrow .d.up{color:#15803d}.hrow .d.down{color:#b91c1c}.hrow .d.same{color:#888}
+.hnote{margin:14px 2px 0;font-size:13.5px;color:#8a8a8a;line-height:1.5}
+.hnote a{color:var(--accent);font-weight:500;text-decoration:none}
 </style>
 </head>
 <body>
@@ -410,6 +424,12 @@ const I18N_GRADE = {
   }
 };
 for (const l of ["en", "uz", "ru"]) Object.assign(I18N[l], I18N_GRADE[l]);
+const I18N_HIST = {
+  en: { gr_hist: "Score history", gr_hist_sub: "Every grading of this essay is saved so you can track your progress.", gr_hist_first: "This is your first grading. Revise your draft and grade again to see your progress.", gr_hist_now: "Viewing", gr_hist_dash: "All your essay scores are also saved in your Dashboard.", gr_hist_dash_link: "Open Dashboard", gr_delta_up: "+{n} since last grading", gr_delta_down: "−{n} since last grading", gr_delta_same: "Same as last grading" },
+  uz: { gr_hist: "Ballar tarixi", gr_hist_sub: "Bu esse har safar baholanganda natija saqlanadi, shunda o'sishingizni kuzatib borasiz.", gr_hist_first: "Bu birinchi baholash. Qoralamani tuzatib, qayta baholang — o'sishingizni ko'rasiz.", gr_hist_now: "Ko'rilmoqda", gr_hist_dash: "Barcha esse ballaringiz Dashboard'da ham saqlanadi.", gr_hist_dash_link: "Dashboard'ni ochish", gr_delta_up: "oxirgi baholashdan +{n}", gr_delta_down: "oxirgi baholashdan −{n}", gr_delta_same: "Oxirgi baholash bilan bir xil" },
+  ru: { gr_hist: "История оценок", gr_hist_sub: "Каждая оценка этого эссе сохраняется, чтобы вы видели свой прогресс.", gr_hist_first: "Это первая оценка. Доработайте черновик и оцените снова, чтобы увидеть прогресс.", gr_hist_now: "Просмотр", gr_hist_dash: "Все оценки ваших эссе также сохраняются в вашем Dashboard.", gr_hist_dash_link: "Открыть Dashboard", gr_delta_up: "+{n} с прошлой оценки", gr_delta_down: "−{n} с прошлой оценки", gr_delta_same: "Как и в прошлый раз" }
+};
+for (const l of ["en", "uz", "ru"]) Object.assign(I18N[l], I18N_HIST[l]);
 
 let lang = (() => {
   try { const s = localStorage.getItem("cl"); if (I18N[s]) return s; } catch (e) {}
@@ -1179,8 +1199,37 @@ function annotatedHtml(res) {
   return html;
 }
 
-function scoresTabHtml(res) {
+function deltaInfo(e, g) {
+  const hist = (e.grades || []).slice().sort((a, b) => a.ts - b.ts);
+  const i = hist.findIndex(x => x.id === g.id);
+  const prev = i > 0 ? hist[i - 1] : null;
+  if (!prev) return null;
+  const d = g.result.score - prev.result.score;
+  return { d, cls: d > 0 ? "up" : d < 0 ? "down" : "same", key: d > 0 ? "gr_delta_up" : d < 0 ? "gr_delta_down" : "gr_delta_same" };
+}
+function historyHtml(e, g) {
+  const hist = (e.grades || []).slice().sort((a, b) => a.ts - b.ts);
+  let body;
+  if (hist.length < 2) {
+    body = `<p class="sub" style="margin:0">${esc(t("gr_hist_first"))}</p>`;
+  } else {
+    body = hist.slice().reverse().map(x => {
+      const di = deltaInfo(e, x);
+      return `<button class="hrow ${x.id === g.id ? "cur" : ""}" data-g="${x.id}">
+        <span class="sc" style="background:${gradeColor(x.result.score / 100)}">${x.result.score}</span>
+        <span class="m">${esc(t("gr_tier_" + x.result.tier))}<span>${esc(t("draft"))} ${x.draft} · ${esc(fmtDay(x.ts))}</span></span>
+        ${x.id === g.id ? `<span class="tag">${esc(t("gr_hist_now"))}</span>` : ""}
+        ${di ? `<span class="d ${di.cls}">${di.d > 0 ? "+" : di.d < 0 ? "−" : "="}${Math.abs(di.d)}</span>` : ""}
+      </button>`;
+    }).join("");
+  }
+  return `<div class="gcard"><h4>${esc(t("gr_hist"))}</h4><p class="sub">${esc(t("gr_hist_sub"))}</p>${body}
+    <p class="hnote">${esc(t("gr_hist_dash"))} <a href="/Dashboard/#essays">${esc(t("gr_hist_dash_link"))}</a></p></div>`;
+}
+
+function scoresTabHtml(res, e, g) {
   const ln = lenNote(res.length);
+  const di = deltaInfo(e, g);
   const prio = (res.topPriorities || []);
   const cms = (res.comments || []);
   const u = res.uniqueness;
@@ -1188,7 +1237,7 @@ function scoresTabHtml(res) {
   return `
     <div class="gcard"><div class="gscore">
       ${ringHtml(res.score, 100, 96, 9, String(res.score), 30)}
-      <div class="meta"><div class="t">${esc(t("gr_score"))}</div><div class="s">${res.score}/100</div><span class="tier">${esc(t("gr_tier_" + res.tier))}</span></div>
+      <div class="meta"><div class="t">${esc(t("gr_score"))}</div><div class="s">${res.score}/100</div><span class="tier">${esc(t("gr_tier_" + res.tier))}</span>${di ? `<span class="delta ${di.cls}">${esc(t(di.key, { n: Math.abs(di.d) }))}</span>` : ""}</div>
       <div class="glen ${ln.bad ? "bad" : ""}">${esc(ln.text)}</div>
       ${res.officerRead ? `<details class="gofficer"><summary>${esc(t("gr_officer"))}</summary><p>${esc(res.officerRead)}</p></details>` : ""}
     </div></div>
@@ -1203,7 +1252,8 @@ function scoresTabHtml(res) {
       <div class="gbar"><i style="width:${u.score}%;background:#1eaef2"></i></div>
       <p style="margin:0;font-size:15px;line-height:1.6;color:#333">${esc(u.summary)}</p></div>
     ${alts.length ? `<div class="gcard"><h4>${esc(t("gr_alt"))}</h4><p class="sub">${esc(t("gr_alt_sub"))}</p>${alts.map(a => `
-      <div class="gangle"><b>${esc(a.title)}</b><p>${esc(a.description)}</p>${a.why ? `<p class="why">${esc(a.why)}</p>` : ""}</div>`).join("")}</div>` : ""}`;
+      <div class="gangle"><b>${esc(a.title)}</b><p>${esc(a.description)}</p>${a.why ? `<p class="why">${esc(a.why)}</p>` : ""}</div>`).join("")}</div>` : ""}
+    ${historyHtml(e, g)}`;
 }
 
 function breakdownTabHtml(res) {
@@ -1261,8 +1311,14 @@ function renderGrade(e, g) {
   }
   function showTab(name) {
     side.querySelectorAll(".gtabs button[data-tab]").forEach(b => b.classList.toggle("on", b.dataset.tab === name));
-    tab.innerHTML = name === "scores" ? scoresTabHtml(res) : breakdownTabHtml(res);
-    if (name === "scores") tab.querySelectorAll(".gcm").forEach(el => el.onclick = () => focusComment(el.dataset.c, true));
+    tab.innerHTML = name === "scores" ? scoresTabHtml(res, e, g) : breakdownTabHtml(res);
+    if (name === "scores") {
+      tab.querySelectorAll(".gcm").forEach(el => el.onclick = () => focusComment(el.dataset.c, true));
+      tab.querySelectorAll(".hrow").forEach(el => el.onclick = () => {
+        const x = (e.grades || []).find(z => z.id === el.dataset.g);
+        if (x && x.id !== g.id) renderGrade(e, x);
+      });
+    }
     side.scrollTop = 0;
   }
   side.querySelectorAll(".gtabs button[data-tab]").forEach(b => b.onclick = () => showTab(b.dataset.tab));
@@ -1274,7 +1330,7 @@ function renderGrade(e, g) {
     const c = byId(m.dataset.c);
     if (c) openPop(m, c);
   });
-  $("#gBack").onclick = () => { closePop(); renderEditor(e); };
+  $("#gBack").onclick = () => { closePop(); if (/\/grade\//.test(location.hash)) history.replaceState(null, "", "#/essay/" + e.id); renderEditor(e); };
   $("#gPast").onclick = () => openPast(e);
   $("#gAgain").onclick = () => { closePop(); startGrade(e); };
 }
@@ -1285,10 +1341,14 @@ function renderGrade(e, g) {
 function route() {
   closeMenu(); closePicker(); stopMic();
   if (selHandler) { document.removeEventListener("selectionchange", selHandler); selHandler = null; }
-  const m = location.hash.match(/^#\/essay\/(.+)$/);
+  const m = location.hash.match(/^#\/essay\/([^/]+)(?:\/grade\/([^/]+))?$/);
   if (m) {
     const e = store.essays.find(x => x.id === m[1]);
-    if (e) { window.scrollTo(0, 0); return renderEditor(e); }
+    if (e) {
+      window.scrollTo(0, 0);
+      const g = m[2] && (e.grades || []).find(x => x.id === m[2]);
+      return g ? renderGrade(e, g) : renderEditor(e);
+    }
   }
   renderDashboard();
 }
