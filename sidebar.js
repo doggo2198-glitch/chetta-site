@@ -14,15 +14,15 @@
 
   /* ---------- i18n ---------- */
   var T = {
-    en: { home: 'Home', resources: 'Resources', tools: 'Tools', pricing: 'Pricing', feedback: 'Feedback', back: 'Back',
+    en: { home: 'Home', community: 'Community', resources: 'Resources', tools: 'Tools', pricing: 'Pricing', feedback: 'Feedback', back: 'Back',
       universities: 'Universities', scholarships: 'Scholarships', interviews: 'Interviews', activities: 'Activities',
       truecost: 'True Cost', studentprofiles: 'Student Profiles', ai: 'Profile Analyzer', practice: 'SAT Prep',
       extracurriculars: 'Extracurriculars', essays: 'Essays', documents: 'Documents' },
-    uz: { home: 'Bosh sahifa', resources: 'Resurslar', tools: 'Vositalar', pricing: 'Narxlar', feedback: 'Fikr-mulohaza', back: 'Orqaga',
+    uz: { home: 'Bosh sahifa', community: 'Hamjamiyat', resources: 'Resurslar', tools: 'Vositalar', pricing: 'Narxlar', feedback: 'Fikr-mulohaza', back: 'Orqaga',
       universities: 'Universitetlar', scholarships: 'Stipendiyalar', interviews: 'Intervyular', activities: 'Faoliyatlar',
       truecost: 'Haqiqiy xarajat', studentprofiles: 'Talaba profillari', ai: 'Profil Tahlilchisi', practice: 'SAT Tayyorgarlik',
       extracurriculars: "Qo'shimcha faoliyat", essays: 'Esselar', documents: 'Hujjatlar' },
-    ru: { home: 'Главная', resources: 'Ресурсы', tools: 'Инструменты', pricing: 'Тарифы', feedback: 'Обратная связь', back: 'Назад',
+    ru: { home: 'Главная', community: 'Сообщество', resources: 'Ресурсы', tools: 'Инструменты', pricing: 'Тарифы', feedback: 'Обратная связь', back: 'Назад',
       universities: 'Университеты', scholarships: 'Стипендии', interviews: 'Интервью', activities: 'Активности',
       truecost: 'Реальная стоимость', studentprofiles: 'Профили студентов', ai: 'Анализатор профиля', practice: 'Подготовка к SAT',
       extracurriculars: 'Внеучебная деятельность', essays: 'Эссе', documents: 'Документы' }
@@ -44,7 +44,7 @@
 
   var NAV = [
     { href: '/', key: 'home' },
-    { href: '/ProfileAnalyzer/', key: 'ai' },
+    { href: '/Community/', key: 'community' },
     { group: 'resources', items: [
       ['/Universities/', 'universities'], ['/Scholarships/', 'scholarships', '/scholarshipprofile'], ['/Interviews/', 'interviews'],
       ['/Activities/', 'activities'], ['/TrueCost/', 'truecost'], ['/StudentProfiles/', 'studentprofiles'], ['/Documents/', 'documents'] ] },

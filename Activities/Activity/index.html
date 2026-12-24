@@ -886,7 +886,7 @@ html[data-theme="dark"] .act-pot-box{background:var(--d-surface2)}
 @media(max-width:380px){nav #authBtns .btn-ghost{display:none!important}}
 @media(max-width:340px){nav .nav-logo em{display:none}nav .nav-logo{font-size:1.05rem}}
 </style>
-<script src="/sidebar.js?v=20261218" defer></script>
+<script src="/sidebar.js?v=20261224" defer></script>
 <script src="/langseg.js" defer></script>
 </head>
 <body>
@@ -932,7 +932,7 @@ html[data-theme="dark"] .act-pot-box{background:var(--d-surface2)}
   <button class="nav-hamburger" id="navHamburger" onclick="toggleMobileNav(event)" aria-label="Menu"><span></span><span></span><span></span></button>
   <div class="nav-links" id="navLinks">
     <button class="nl-btn" onclick="window.location.href='/'" id="nav-home" data-i18n="nav_home">Home</button>
-    <button class="nl-btn" id="nav-analyzer" onclick="window.location.href='/ProfileAnalyzer/'" data-i18n="nav_chance">Profile Analyzer</button>
+    <button class="nl-btn" id="nav-community" onclick="window.location.href='/Community/'" data-i18n="nav_community">Community</button>
     <div class="nav-dd" id="navResourcesDD">
       <button class="nl-btn nav-dd-trigger" type="button" onclick="toggleNavDD('navResourcesDD')">
         <span data-i18n="nav_resources">Resources</span>
@@ -1140,7 +1140,7 @@ let currentLang = localStorage.getItem('cl') || 'en';
 const langMeta = {en:{f:'🇬🇧',l:'ENG'}, uz:{f:'🇺🇿',l:'UZ'}, ru:{f:'🇷🇺',l:'RU'}};
 const LANGS = {
 en:{
-  nav_chance:'Profile Analyzer',nav_home:'Home', nav_resources:'Resources', nav_universities:'Universities', nav_scholarships:'Scholarships',
+  nav_chance:'Profile Analyzer',nav_community:'Community', nav_home:'Home', nav_resources:'Resources', nav_universities:'Universities', nav_scholarships:'Scholarships',
   nav_interviews:'Interviews', nav_activities:'Activities',nav_truecost:'True Cost',nav_studentprofiles:'Student Profiles',nav_documents:'Documents', nav_tools:'Tools', nav_ai:'Profile Analyzer',nav_essays:'Essays',
   nav_practice:'SAT Prep', nav_extracurriculars:'Extracurriculars', nav_pricing:'Pricing', nav_feedback:'Feedback',
   nav_signin:'Sign in', nav_getstarted:'Get started',
@@ -1166,7 +1166,7 @@ en:{
   act_leadership_lbl:'Leadership potential', act_impact_lbl:'Impact potential', act_progress_lbl:'How to progress to a stronger level'
 },
 uz:{
-  nav_chance:'Profil Tahlilchisi',nav_home:'Bosh sahifa', nav_resources:'Resurslar', nav_universities:'Universitetlar', nav_scholarships:'Stipendiyalar',
+  nav_chance:'Profil Tahlilchisi',nav_community:'Hamjamiyat', nav_home:'Bosh sahifa', nav_resources:'Resurslar', nav_universities:'Universitetlar', nav_scholarships:'Stipendiyalar',
   nav_interviews:'Suhbatlar', nav_activities:'Faoliyatlar',nav_truecost:'Haqiqiy xarajat',nav_studentprofiles:'Talaba profillari',nav_documents:'Hujjatlar', nav_tools:'Vositalar', nav_ai:'Profil Tahlilchisi',nav_essays:'Esselar',
   nav_practice:'SAT Tayyorgarlik', nav_extracurriculars:'Qo\'shimcha faoliyatlar', nav_pricing:'Narxlar', nav_feedback:'Fikr-mulohaza',
   nav_signin:'Kirish', nav_getstarted:'Boshlash',
@@ -1192,7 +1192,7 @@ uz:{
   act_leadership_lbl:'Yetakchilik salohiyati', act_impact_lbl:'Ta\'sir salohiyati', act_progress_lbl:'Kuchliroq darajaga qanday o\'tish mumkin'
 },
 ru:{
-  nav_chance:'Анализатор профиля',nav_home:'Главная', nav_resources:'Ресурсы', nav_universities:'Университеты', nav_scholarships:'Стипендии',
+  nav_chance:'Анализатор профиля',nav_community:'Сообщество', nav_home:'Главная', nav_resources:'Ресурсы', nav_universities:'Университеты', nav_scholarships:'Стипендии',
   nav_interviews:'Интервью', nav_activities:'Активности',nav_truecost:'Реальная стоимость',nav_studentprofiles:'Профили студентов',nav_documents:'Документы', nav_tools:'Инструменты', nav_ai:'Анализатор профиля',nav_essays:'Эссе',
   nav_practice:'Подготовка к SAT', nav_extracurriculars:'Внеучебная деятельность', nav_pricing:'Тарифы', nav_feedback:'Отзыв',
   nav_signin:'Войти', nav_getstarted:'Начать',
