@@ -48,8 +48,35 @@
   }
 
   /* ---------- snow ---------- */
+  // Phones: a few flakes moved by CSS alone. Redrawing a full-screen canvas every frame made pages lag.
+  function lightSnow() {
+    var flake = function (color) {
+      var arm = '<path d="M0 0V-29M0-13l-8-8M0-13l8-8M0-22l-5-5M0-22l5-5"/>', arms = '';
+      for (var i = 0; i < 6; i++) arms += '<g transform="rotate(' + i * 60 + ')">' + arm + '</g>';
+      return 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-32 -32 64 64" fill="none" stroke="' + color + '" stroke-width="4" stroke-linecap="round">' + arms + '</svg>') + '")';
+    };
+    var st = document.createElement('style');
+    st.textContent =
+      '.cf-snow{position:fixed;top:0;left:0;width:0;height:0;pointer-events:none;z-index:2147483000}' +
+      '.cf-snow i{position:fixed;top:-20px;background:' + flake('rgba(120,165,225,.75)') + ' center/contain no-repeat;animation:cfFall linear infinite;will-change:transform}' +
+      'html[data-theme="dark"] .cf-snow i{background-image:' + flake('rgba(255,255,255,.85)') + '}' +
+      '@keyframes cfFall{from{transform:translate3d(0,0,0) rotate(0deg)}to{transform:translate3d(30px,calc(100vh + 40px),0) rotate(240deg)}}';
+    document.head.appendChild(st);
+    var box = document.createElement('div');
+    box.className = 'cf-snow';
+    box.setAttribute('aria-hidden', 'true');
+    for (var i = 0; i < 14; i++) {
+      var f = document.createElement('i');
+      var size = 9 + Math.random() * 8, time = 11 + Math.random() * 12;
+      f.style.cssText = 'left:' + ((i + Math.random()) * 100 / 14) + '%;width:' + size + 'px;height:' + size + 'px;animation-duration:' + time + 's;animation-delay:-' + (Math.random() * time) + 's';
+      box.appendChild(f);
+    }
+    document.body.appendChild(box);
+  }
+
   function snow() {
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.matchMedia && window.matchMedia('(pointer: coarse), (max-width: 768px)').matches) { lightSnow(); return; }
     var c = document.createElement('canvas');
     c.setAttribute('aria-hidden', 'true');
     c.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:2147483000';
