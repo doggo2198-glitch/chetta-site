@@ -6,8 +6,8 @@
   if (!ON || window.__chettaSnow) return;
   window.__chettaSnow = true;
 
-  var OWL = '/owl-santa.png?v=2';
-  var SCENE = '/owl-holiday.png?v=1'; // owl with the New Year tree and presents, for the header
+  var OWL = '/owl-santa.png?v=3';
+  var SCENE = '/owl-holiday.png?v=2'; // owl with the New Year tree and presents, for the header
 
   /* ---------- Santa hat ---------- */
   function dress() {
@@ -31,8 +31,8 @@
   function logoStyle() {
     var st = document.createElement('style');
     st.textContent =
-      'nav img.holiday-logo,a.brand img.holiday-logo{width:auto!important;height:46px!important;max-width:none;flex:none;object-fit:contain;margin-right:4px;vertical-align:middle}' +
-      '@media(max-width:560px){nav img.holiday-logo,a.brand img.holiday-logo{height:32px!important;margin-right:0}}';
+      'nav img.holiday-logo,a.brand img.holiday-logo{width:auto!important;height:52px!important;max-width:none;flex:none;object-fit:contain;margin-right:4px;vertical-align:middle}' +
+      '@media(max-width:560px){nav img.holiday-logo,a.brand img.holiday-logo{height:34px!important;margin-right:0}}';
     document.head.appendChild(st);
   }
 
