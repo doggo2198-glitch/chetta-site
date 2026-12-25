@@ -558,11 +558,23 @@ window.doForgot = async function () {
 
 /* SIGN OUT */
 window.signOut = async function () {
-  await signOut(auth);
+  try {
+    await signOut(auth);
+    try { localStorage.removeItem('cu'); } catch (e) {}
+    window.location.assign('/');
+  } catch (e) {
+    alert(e.message);
+  }
 };
 
 /* USER STATE */
 onAuthStateChanged(auth, (user) => {
+  if (!user) {
+    const out = document.getElementById("authBtns");
+    const menu = document.getElementById("navUser");
+    if (out) out.style.display = "flex";
+    if (menu) { menu.style.display = "none"; menu.classList.remove("open"); }
+  }
   window.chettaUser = user;
   window.chettaPlan = "standard";
   if (user) loadChettaPlan(user.uid); else updatePlanBadge();
