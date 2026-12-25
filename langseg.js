@@ -1,5 +1,5 @@
 /* Chetta — segmented EN | UZ | RU language toggle.
- * Replaces the language dropdown on every page except Home. The original dropdown stays in the DOM (hidden)
+ * Replaces the language dropdown on every page. The original dropdown stays in the DOM (hidden)
  * so each page's own language code keeps working; the toggle just clicks the matching option.
  */
 (function () {

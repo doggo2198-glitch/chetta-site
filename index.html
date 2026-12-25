@@ -773,6 +773,9 @@ html[data-theme="dark"] .trust-item{border-color:var(--d-border)}
 
   gtag('config', 'G-NDJJSYD9N7');
 </script>
+<style>/* mid-size screens: keep the header on one line beside the EN|UZ|RU toggle */
+@media(min-width:901px) and (max-width:1280px){body>nav{padding:0 1rem!important;gap:.6rem!important}nav .nav-links{gap:0!important}nav .nav-links .nl-btn{padding-left:.4rem!important;padding-right:.4rem!important;font-size:.8rem!important;white-space:nowrap}nav .lang-seg-btn{padding-left:.5rem!important;padding-right:.5rem!important}nav .nav-right .btn-ghost,nav .nav-right .btn-blue{white-space:nowrap;padding-left:.6rem!important;padding-right:.6rem!important}}
+@media(min-width:901px) and (max-width:1020px){body>nav{padding:0 .5rem!important;gap:.3rem!important}nav .nav-links .nl-btn{padding-left:.2rem!important;padding-right:.2rem!important;font-size:.73rem!important}nav img.holiday-logo{height:30px!important}nav .nav-logo{font-size:1.1rem!important;gap:.2rem!important}nav .nav-right{gap:.25rem!important}nav .lang-seg{padding:2px!important}nav .lang-seg-btn{padding-left:.3rem!important;padding-right:.3rem!important;font-size:.72rem!important}nav .nav-right .btn-ghost,nav .nav-right .btn-blue{font-size:.73rem!important;padding-left:.4rem!important;padding-right:.4rem!important}}</style>
 </head>
   <body>
 <script>window.showDesmosBtn=function(){};</script>
@@ -3909,6 +3912,7 @@ onAuthStateChanged(auth, (user) => {
   });
 })();
 </script>
+<script src="/langseg.js" defer></script>
 <script src="/snow.js?v=6" defer></script>
 </body>
 </html>
