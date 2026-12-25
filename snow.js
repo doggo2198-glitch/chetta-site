@@ -32,7 +32,9 @@
     var st = document.createElement('style');
     st.textContent =
       'nav img.holiday-logo,a.brand img.holiday-logo{width:auto!important;height:52px!important;max-width:none;flex:none;object-fit:contain;margin-right:4px;vertical-align:middle}' +
-      '@media(max-width:560px){nav img.holiday-logo,a.brand img.holiday-logo{height:34px!important;margin-right:0}}';
+      '@media(max-width:560px){nav img.holiday-logo,a.brand img.holiday-logo{height:34px!important;margin-right:0}}' +
+      // narrow phones: keep the whole header, including "Get started", on screen
+      '@media(max-width:440px){nav img.holiday-logo,a.brand img.holiday-logo{height:26px!important}body>nav{padding-left:.5rem!important;padding-right:.5rem!important;gap:.3rem!important}body>nav .nav-logo{gap:.25rem!important;font-size:1.2rem!important}body>nav .nav-right{gap:.3rem!important}body>nav .btn-ghost,body>nav .btn-blue{padding-left:.55rem!important;padding-right:.55rem!important;white-space:nowrap}}';
     document.head.appendChild(st);
   }
 

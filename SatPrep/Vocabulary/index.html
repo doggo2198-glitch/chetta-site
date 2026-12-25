@@ -482,6 +482,7 @@ footer{background:var(--g900);border-top:1px solid rgba(255,255,255,.06);padding
 </style>
 <script src="/sidebar.js?v=20261224" defer></script>
 <script src="/langseg.js" defer></script>
+<style>.ni{width:18px;height:18px;fill:currentColor;flex:none;display:block}.u-dd-item .ni{width:16px;height:16px;opacity:.65}</style>
 </head>
 <body>
   <!-- NAV BAR -->
@@ -518,10 +519,10 @@ footer{background:var(--g900);border-top:1px solid rgba(255,255,255,.06);padding
       <span class="user-pro-badge" id="navPlanBadge" style="display:none">PRO</span>
       <div class="u-dd" id="uDd">
         <div class="u-dd-head"><div class="u-dd-name" id="ddName"></div><div class="u-dd-email" id="ddEmail"></div></div>
-        <div class="u-dd-item" onclick="window.location.href='/Universities/'">🏛 <span data-i18n="nav_universities">Universities</span></div>
-        <div class="u-dd-item" onclick="window.location.href='/Dashboard/'">📊 <span data-i18n="dd_dashboard">Dashboard</span></div>
-        <div class="u-dd-item" onclick="window.location.href='/Scholarships/'">🎓 <span data-i18n="nav_scholarships">Scholarships</span></div>
-        <div class="u-dd-item" onclick="window.location.href='/ProfileAnalyzer/'">✦ <span data-i18n="nav_ai">Profile Analyzer</span></div>
+        <div class="u-dd-item" onclick="window.location.href='/Universities/'"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 8v2h20V8L12 3zM4 11v7h3v-7H4zm6 0v7h4v-7h-4zm7 0v7h3v-7h-3zM2 20v2h20v-2H2z"/></svg><span data-i18n="nav_universities">Universities</span></div>
+        <div class="u-dd-item" onclick="window.location.href='/Dashboard/'"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10h4v10H4zm6 0V4h4v16h-4zm6 0v-7h4v7h-4z"/></svg><span data-i18n="dd_dashboard">Dashboard</span></div>
+        <div class="u-dd-item" onclick="window.location.href='/Scholarships/'"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zM5 13.2v4L12 21l7-3.8v-4L12 17l-7-3.8z"/></svg><span data-i18n="nav_scholarships">Scholarships</span></div>
+        <div class="u-dd-item" onclick="window.location.href='/ProfileAnalyzer/'"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 6.3L21 10.5l-6.8 2.2L12 19.5l-2.2-6.8L3 10.5l6.8-2.2L12 2zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg><span data-i18n="nav_ai">Profile Analyzer</span></div>
         <div class="u-dd-item danger" onclick="signOut()">↩ <span data-i18n="dd_signout">Sign out</span></div>
       </div>
     </div>
@@ -3947,5 +3948,5 @@ onAuthStateChanged(auth, (user) => {
     <button class="btn-ghost" style="width:100%" onclick="document.getElementById('upgradeOv').classList.remove('open');showPage('practice')">Maybe later</button>
   </div>
 </div>
-<script src="/snow.js?v=5" defer></script>
+<script src="/snow.js?v=6" defer></script>
 </body>
