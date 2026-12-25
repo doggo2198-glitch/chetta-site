@@ -6,22 +6,34 @@
   if (!ON || window.__chettaSnow) return;
   window.__chettaSnow = true;
 
-  var OWL = '/owl-santa.png?v=1';
+  var OWL = '/owl-santa.png?v=2';
+  var SCENE = '/owl-holiday.png?v=1'; // owl with the New Year tree and presents, for the header
 
   /* ---------- Santa hat ---------- */
   function dress() {
-    document.querySelectorAll('.nav-logo img, img[src="/favicon.png"]').forEach(function (img) {
-      if (img.getAttribute('src') !== OWL) img.setAttribute('src', OWL);
-    });
-    // pages whose logo is text only get the owl added in front of it
+    // the header logo gets the whole scene
     document.querySelectorAll('nav .nav-logo, a.brand').forEach(function (el) {
-      if (el.querySelector('img')) return;
-      var img = document.createElement('img');
-      img.src = OWL;
-      img.alt = '';
-      img.style.cssText = 'width:36px;height:36px;margin-right:6px;vertical-align:middle;flex:none';
-      el.insertBefore(img, el.firstChild);
+      var img = el.querySelector('img');
+      if (!img) { // pages whose logo is text only
+        img = document.createElement('img');
+        img.alt = '';
+        el.insertBefore(img, el.firstChild);
+      }
+      if (img.getAttribute('src') !== SCENE) {
+        img.setAttribute('src', SCENE);
+        img.className = 'holiday-logo';
+      }
     });
+    // everywhere else the logo appears (e.g. loading screens) it is just the owl and hat
+    document.querySelectorAll('img[src="/favicon.png"]').forEach(function (img) { img.setAttribute('src', OWL); });
+  }
+
+  function logoStyle() {
+    var st = document.createElement('style');
+    st.textContent =
+      'nav img.holiday-logo,a.brand img.holiday-logo{width:auto!important;height:46px!important;max-width:none;flex:none;object-fit:contain;margin-right:4px;vertical-align:middle}' +
+      '@media(max-width:560px){nav img.holiday-logo,a.brand img.holiday-logo{height:32px!important;margin-right:0}}';
+    document.head.appendChild(st);
   }
 
   function favicon() {
@@ -107,6 +119,7 @@
   }
 
   function start() {
+    logoStyle();
     dress();
     favicon();
     snow();
