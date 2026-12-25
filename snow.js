@@ -45,14 +45,38 @@
     var ctx = c.getContext('2d'), w, h, flakes = [], last = 0;
 
     function flake(y) {
-      return { x: Math.random() * w, y: y, r: 1 + Math.random() * 2.4, s: 18 + Math.random() * 32, p: Math.random() * 6.28 };
+      return { x: Math.random() * w, y: y, r: 4 + Math.random() * 5, s: 18 + Math.random() * 32, p: Math.random() * 6.28,
+        a: Math.random() * 6.28, v: (Math.random() - 0.5) * 0.9 };
+    }
+    // a six-armed snowflake, drawn once per colour and then reused for every flake
+    var sprites = {};
+    function sprite(color) {
+      if (sprites[color]) return sprites[color];
+      var s = document.createElement('canvas');
+      s.width = s.height = 64;
+      var g = s.getContext('2d');
+      g.translate(32, 32);
+      g.strokeStyle = color;
+      g.lineWidth = 4;
+      g.lineCap = 'round';
+      for (var i = 0; i < 6; i++) {
+        g.beginPath();
+        g.moveTo(0, 0); g.lineTo(0, -29);
+        g.moveTo(0, -13); g.lineTo(-8, -21);
+        g.moveTo(0, -13); g.lineTo(8, -21);
+        g.moveTo(0, -22); g.lineTo(-5, -27);
+        g.moveTo(0, -22); g.lineTo(5, -27);
+        g.stroke();
+        g.rotate(Math.PI / 3);
+      }
+      return (sprites[color] = s);
     }
     function size() {
       var d = window.devicePixelRatio || 1;
       w = window.innerWidth; h = window.innerHeight;
       c.width = w * d; c.height = h * d;
       ctx.setTransform(d, 0, 0, d, 0, 0);
-      var n = Math.min(90, Math.round(w / 16));
+      var n = Math.min(60, Math.round(w / 22));
       while (flakes.length < n) flakes.push(flake(Math.random() * h));
       flakes.length = n;
     }
@@ -60,19 +84,21 @@
       var dt = Math.min(0.05, (t - last) / 1000 || 0);
       last = t;
       ctx.clearRect(0, 0, w, h);
-      // white flakes would be invisible on the light theme, so use a pale blue there
-      ctx.fillStyle = document.documentElement.getAttribute('data-theme') === 'dark' ? 'rgba(255,255,255,.75)' : 'rgba(140,175,225,.6)';
-      ctx.beginPath();
+      // white flakes would be invisible on the light theme, so use a soft blue there
+      var img = sprite(document.documentElement.getAttribute('data-theme') === 'dark' ? 'rgba(255,255,255,.85)' : 'rgba(120,165,225,.75)');
+      var d = window.devicePixelRatio || 1;
       for (var i = 0; i < flakes.length; i++) {
         var f = flakes[i];
         f.y += f.s * dt;
         f.p += dt;
+        f.a += f.v * dt;
         f.x += Math.sin(f.p) * 12 * dt;
-        if (f.y > h + 5) { flakes[i] = f = flake(-5); }
-        ctx.moveTo(f.x + f.r, f.y);
-        ctx.arc(f.x, f.y, f.r, 0, 6.2832);
+        if (f.y > h + f.r) { flakes[i] = f = flake(-f.r); }
+        ctx.setTransform(d, 0, 0, d, f.x * d, f.y * d);
+        ctx.rotate(f.a);
+        ctx.drawImage(img, -f.r, -f.r, f.r * 2, f.r * 2);
       }
-      ctx.fill();
+      ctx.setTransform(d, 0, 0, d, 0, 0);
       requestAnimationFrame(frame);
     }
     size();
