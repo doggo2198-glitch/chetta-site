@@ -677,6 +677,7 @@ function el(tag, cls, text) {
 
 function avatar(m) {
   const av = el("div", "cm-av");
+  if (m.team) { av.textContent = "C."; return av; }
   const initials = String(m.name || "?").split(" ").filter(Boolean).map(w => Array.from(w)[0]).join("").slice(0, 2).toUpperCase();
   const showInitials = () => {
     av.textContent = initials;
@@ -714,7 +715,9 @@ function render() {
       };
       meta.appendChild(del);
     }
-    body.append(el("div", "cm-name", m.name), bubble, meta);
+    const name = el("div", "cm-name", m.team ? t("cm_team") : m.name);
+    if (m.team) name.appendChild(el("span", "cm-check", "✓"));
+    body.append(name, bubble, meta);
     row.append(avatar(m), body);
     return row;
   }));

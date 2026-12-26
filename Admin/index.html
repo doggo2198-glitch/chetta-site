@@ -61,6 +61,24 @@ body{font-family:'DM Sans',sans-serif;background:var(--g50);color:var(--g900);mi
 .note{background:var(--bluepale);border:1px solid rgba(37,99,235,.2);border-radius:var(--rl);padding:1.1rem 1.25rem;margin-top:1.75rem;font-size:.82rem;color:var(--g700);line-height:1.65}
 .note code{background:rgba(37,99,235,.1);padding:.1rem .35rem;border-radius:5px;font-size:.78rem}
 .loading{text-align:center;padding:3rem;color:var(--g400);font-size:.9rem}
+.chat{background:#fff;border:1.5px solid var(--g200);border-radius:var(--rl);overflow:hidden;margin-bottom:1.75rem}
+.chat-hd{padding:.85rem 1.25rem;border-bottom:1px solid var(--g200);font-weight:700;font-size:.92rem}
+.chat-hd small{display:block;font-weight:400;font-size:.78rem;color:var(--g500)}
+.chat-feed{height:420px;overflow-y:auto;background:var(--g50);padding:1rem}
+.msg{display:flex;gap:.6rem;margin-bottom:.9rem}
+.msg-av{width:34px;height:34px;border-radius:50%;flex:none;overflow:hidden;display:flex;align-items:center;justify-content:center;background:var(--g500);color:#fff;font-size:.75rem;font-weight:700}
+.msg.team .msg-av{background:var(--blue)}
+.msg-av img{width:100%;height:100%;object-fit:cover}
+.msg-body{min-width:0}
+.msg-name{font-size:.8rem;font-weight:700;color:var(--g600);margin-bottom:.2rem}
+.msg.team .msg-name{color:var(--blue)}
+.msg-text{background:#fff;border:1px solid var(--g200);border-radius:4px 14px 14px 14px;padding:.6rem .9rem;font-size:.88rem;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg-meta{font-size:.72rem;color:var(--g400);margin-top:.2rem;display:flex;gap:.6rem;justify-content:flex-end}
+.msg-del{background:none;border:none;color:var(--red);font:inherit;cursor:pointer}
+.chat-err{color:var(--red);font-size:.8rem;padding:.5rem 1.25rem 0}
+.chat-form{display:flex;gap:.6rem;padding:.75rem;border-top:1px solid var(--g200);align-items:flex-end}
+.chat-form textarea{flex:1;min-width:0;height:60px;resize:vertical;border:1.5px solid var(--g200);border-radius:10px;padding:.6rem .8rem;font:inherit;font-size:.9rem;outline:none}
+.chat-form textarea:focus{border-color:var(--blue)}
 </style>
 </head>
 <body>
@@ -84,6 +102,16 @@ body{font-family:'DM Sans',sans-serif;background:var(--g50);color:var(--g900);mi
       <button class="dash-btn" onclick="loadUsers()">Refresh</button>
       <button class="dash-btn" onclick="doSignOut()">Sign out</button>
     </div>
+  </div>
+
+  <div class="chat">
+    <div class="chat-hd">Chetta Community chat<small>You post as “Chetta Team” with the verified badge. You can delete any message.</small></div>
+    <div class="chat-feed" id="chat-feed"></div>
+    <div class="chat-err" id="chat-err" hidden></div>
+    <form class="chat-form" id="chat-form">
+      <textarea id="chat-input" maxlength="1000" placeholder="Write as Chetta Team… (Shift+Enter for a new line)" aria-label="Message as Chetta Team"></textarea>
+      <button class="dash-btn" type="submit">Send</button>
+    </form>
   </div>
 
   <div class="stat-row">
@@ -118,7 +146,7 @@ import {
   getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
 import {
-  getFirestore, collection, getDocs
+  getFirestore, collection, getDocs, doc, addDoc, deleteDoc, query, orderBy, limit, onSnapshot, serverTimestamp
 } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
 
 // ── Same Firebase project as the rest of Chetta ──
@@ -161,7 +189,9 @@ onAuthStateChanged(auth, (user) => {
     gate.style.display = 'none';
     dash.classList.add('open');
     loadUsers();
+    watchChat();
   } else {
+    stopChat();
     dash.classList.remove('open');
     gate.style.display = 'flex';
     if (user && user.email !== ADMIN_EMAIL) {
@@ -170,6 +200,92 @@ onAuthStateChanged(auth, (user) => {
     }
   }
 });
+
+// ── Community chat ──
+const $ = (id) => document.getElementById(id);
+let unsubscribe = null;
+
+function el(tag, cls, text) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+
+function chatError(text) {
+  $('chat-err').textContent = text;
+  $('chat-err').hidden = !text;
+}
+
+function renderMessage(id, m) {
+  const row = el('div', m.team ? 'msg team' : 'msg');
+  const av = el('div', 'msg-av');
+  const name = m.team ? 'Chetta Team ✓' : m.name;
+  const initials = m.team ? 'C.' : String(m.name || '?').slice(0, 1).toUpperCase();
+  if (!m.team && /^https:\/\//.test(m.photo || '')) {
+    const img = el('img');
+    img.alt = ''; img.referrerPolicy = 'no-referrer'; img.onerror = () => { av.textContent = initials; }; img.src = m.photo;
+    av.appendChild(img);
+  } else av.textContent = initials;
+  const body = el('div', 'msg-body'), meta = el('div', 'msg-meta');
+  if (m.createdAt) meta.appendChild(el('span', '', m.createdAt.toDate().toLocaleString()));
+  const del = el('button', 'msg-del', 'Delete');
+  del.type = 'button';
+  del.onclick = async () => {
+    if (!confirm('Delete this message?')) return;
+    try { await deleteDoc(doc(db, 'communityMessages', id)); chatError(''); }
+    catch (e) { console.error(e); chatError("Couldn't delete: " + e.message); }
+  };
+  meta.appendChild(del);
+  body.append(el('div', 'msg-name', name), el('div', 'msg-text', m.text), meta);
+  row.append(av, body);
+  return row;
+}
+
+function watchChat() {
+  stopChat();
+  unsubscribe = onSnapshot(
+    query(collection(db, 'communityMessages'), orderBy('createdAt', 'desc'), limit(100)),
+    (snap) => {
+      const feed = $('chat-feed');
+      const atBottom = feed.scrollHeight - feed.scrollTop - feed.clientHeight < 80;
+      const rows = snap.docs.map(d => renderMessage(d.id, d.data({ serverTimestamps: 'estimate' }))).reverse();
+      feed.replaceChildren(...(rows.length ? rows : [el('div', 'empty', 'No messages yet.')]));
+      if (atBottom) feed.scrollTop = feed.scrollHeight;
+    },
+    (e) => { console.error(e); chatError("Couldn't load the chat: " + e.message); }
+  );
+}
+
+function stopChat() {
+  if (unsubscribe) { unsubscribe(); unsubscribe = null; }
+  $('chat-feed').replaceChildren();
+  chatError('');
+}
+
+async function sendTeamMessage() {
+  const user = auth.currentUser, input = $('chat-input'), text = input.value.trim();
+  if (!user || user.email !== ADMIN_EMAIL || !text) return;
+  input.value = '';
+  try {
+    const pending = addDoc(collection(db, 'communityMessages'), { uid: user.uid, name: 'Chetta Team', photo: '', text, createdAt: serverTimestamp(), team: true });
+    $('chat-feed').scrollTop = $('chat-feed').scrollHeight;
+    await pending;
+    chatError('');
+  } catch (e) {
+    console.error(e);
+    if (!input.value) input.value = text;
+    chatError("Message not sent: " + e.message);
+  }
+}
+
+$('chat-form').addEventListener('submit', (e) => { e.preventDefault(); sendTeamMessage(); });
+$('chat-input').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); sendTeamMessage(); }
+});
+
+// Values in user documents are written by users, so escape them before using innerHTML.
+function esc(s) { return String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'); }
 
 window.loadUsers = async function() {
   const body = document.getElementById('tbl-body');
@@ -242,8 +358,8 @@ window.loadUsers = async function() {
 
       row.innerHTML = `
         <div class="tbl-user">
-          <div class="tbl-email">${r.email ? r.email : 'No email on file'}</div>
-          <div class="tbl-uid">${r.uid}</div>
+          <div class="tbl-email">${r.email ? esc(r.email) : 'No email on file'}</div>
+          <div class="tbl-uid">${esc(r.uid)}</div>
         </div>
         <div class="tbl-due">${dueText}</div>
         <div>${badgeHtml}</div>
