@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chetta — Community chat</title>
+<meta name="robots" content="noindex, nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--navy:#0f1729;--blue:#2563eb;--blue2:#3b82f6;--bluepale:#eff6ff;--g50:#f9fafb;--g100:#f3f4f6;--g200:#e5e7eb;--g300:#d1d5db;--g400:#9ca3af;--g500:#6b7280;--g600:#4b5563;--g700:#374151;--g900:#111827;--green:#16a34a;--gpale:#f0fdf4;--amber:#d97706;--apale:#fffbeb;--red:#dc2626;--rpale:#fef2f2;--shadowlg:0 12px 40px rgba(0,0,0,.1),0 4px 12px rgba(0,0,0,.05)}
+body{font-family:'DM Sans',sans-serif;background:var(--g50);color:var(--g900);min-height:100vh;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font-family:inherit}
+.gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:1.5rem}
+.gate-card{background:#fff;border:1px solid var(--g200);border-radius:22px;padding:2.5rem 2rem;max-width:360px;width:100%;text-align:center;box-shadow:var(--shadowlg)}
+.gate-logo{font-family:'Instrument Serif',serif;font-size:1.6rem;margin-bottom:.4rem}
+.gate-logo em{color:var(--blue);font-style:normal}
+.gate-sub{font-size:.85rem;color:var(--g500);margin-bottom:1.75rem}
+.gate-btn{width:100%;background:var(--g900);color:#fff;border:none;padding:.75rem 1rem;border-radius:10px;font-size:.9rem;font-weight:600;cursor:pointer}
+.gate-err{color:var(--red);font-size:.82rem;margin-top:1rem;display:none}
+.gate-err.show{display:block}
+.app{display:none;max-width:860px;margin:0 auto;padding:1.75rem 1.5rem 4rem}
+.app.open{display:block}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1.25rem}
+.hd h1{font-family:'Instrument Serif',serif;font-size:1.9rem;letter-spacing:-.5px}
+.hd h1 em{color:var(--blue);font-style:normal}
+.btn{display:inline-flex;align-items:center;gap:.4rem;background:#fff;border:1.5px solid var(--g200);color:var(--g700);padding:.5rem .9rem;border-radius:9px;font-size:.82rem;font-weight:600;cursor:pointer;text-decoration:none}
+.btn:hover{border-color:var(--g300);background:var(--g50)}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.primary:hover{background:#1d4ed8}
+.btn.danger{color:var(--red);border-color:#fecaca}
+.btn.danger:hover{background:var(--rpale)}
+.btn:disabled{opacity:.5;cursor:default}
+.empty{padding:2.5rem 1.5rem;text-align:center;color:var(--g400);font-size:.9rem}
+.chat{background:#fff;border:1.5px solid var(--g200);border-radius:16px;overflow:hidden;margin-bottom:1.75rem}
+.chat-hd{padding:.85rem 1.25rem;border-bottom:1px solid var(--g200);font-weight:700;font-size:.92rem}
+.chat-hd small{display:block;font-weight:400;font-size:.78rem;color:var(--g500)}
+.chat-feed{height:calc(100vh - 290px);height:calc(100dvh - 290px);min-height:300px;overflow-y:auto;background:var(--g50);padding:1rem}
+.msg{display:flex;gap:.6rem;margin-bottom:.9rem}
+.msg-av{width:34px;height:34px;border-radius:50%;flex:none;overflow:hidden;display:flex;align-items:center;justify-content:center;background:var(--g500);color:#fff;font-size:.75rem;font-weight:700}
+.msg.team .msg-av{background:var(--blue)}
+.msg-av img{width:100%;height:100%;object-fit:cover}
+.msg-body{min-width:0}
+.msg-name{font-size:.8rem;font-weight:700;color:var(--g600);margin-bottom:.2rem}
+.msg.team .msg-name{color:var(--blue)}
+.msg-text{background:#fff;border:1px solid var(--g200);border-radius:4px 14px 14px 14px;padding:.6rem .9rem;font-size:.88rem;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg-meta{font-size:.72rem;color:var(--g400);margin-top:.2rem;display:flex;gap:.6rem;justify-content:flex-end}
+.msg-del{background:none;border:none;color:var(--red);font:inherit;cursor:pointer}
+.chat-err{color:var(--red);font-size:.8rem;padding:.5rem 1.25rem 0}
+.chat-form{display:flex;gap:.6rem;padding:.75rem;border-top:1px solid var(--g200);align-items:flex-end}
+.chat-form textarea{flex:1;min-width:0;height:60px;resize:vertical;border:1.5px solid var(--g200);border-radius:10px;padding:.6rem .8rem;font:inherit;font-size:.9rem;outline:none}
+.chat-form textarea:focus{border-color:var(--blue)}
+</style>
+</head>
+<body>
+
+<div class="gate" id="gate">
+  <div class="gate-card">
+    <div class="gate-logo">Chetta<em>.</em> Admin</div>
+    <div class="gate-sub">Community chat. Sign in with the admin Google account.</div>
+    <button class="gate-btn" onclick="doAdminSignIn()">Sign in with Google</button>
+    <div class="gate-err" id="gate-err">This account does not have access.</div>
+  </div>
+</div>
+
+<div class="app" id="app">
+  <div class="hd">
+    <h1>Community<em>.</em> chat</h1>
+    <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+      <a class="btn" href="/Community/" target="_blank" rel="noopener">View public page</a>
+      <a class="btn" href="/Admin/">Admin home</a>
+      <button class="btn" onclick="doSignOut()">Sign out</button>
+    </div>
+  </div>
+  <div class="chat">
+    <div class="chat-hd">Chetta Community chat<small>You post as “Chetta Team” with the verified badge. You can delete any message.</small></div>
+    <div class="chat-feed" id="chat-feed"></div>
+    <div class="chat-err" id="chat-err" hidden></div>
+    <form class="chat-form" id="chat-form">
+      <textarea id="chat-input" maxlength="1000" placeholder="Write as Chetta Team… (Shift+Enter for a new line)" aria-label="Message as Chetta Team"></textarea>
+      <button class="btn primary" type="submit">Send</button>
+    </form>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+import { getFirestore, collection, doc, addDoc, deleteDoc, query, orderBy, limit, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDPkGPVQOS46RcH8sQk2VbMCzFXyQCQZCY", authDomain: "chetta-81630.firebaseapp.com", projectId: "chetta-81630",
+  storageBucket: "chetta-81630.firebasestorage.app", messagingSenderId: "504724785390", appId: "1:504724785390:web:3e0abeaec0cd16a2ea8bff"
+};
+const ADMIN_EMAIL = "oybekxakimjanov9@gmail.com";
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const provider = new GoogleAuthProvider();
+
+window.doAdminSignIn = async function () {
+  document.getElementById('gate-err').classList.remove('show');
+  try { await signInWithPopup(auth, provider); } catch (e) { console.error(e); }
+};
+window.doSignOut = function () { signOut(auth); };
+
+// ── Community chat ──
+const $ = (id) => document.getElementById(id);
+let unsubscribe = null;
+
+function el(tag, cls, text) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+
+function chatError(text) {
+  $('chat-err').textContent = text;
+  $('chat-err').hidden = !text;
+}
+
+function renderMessage(id, m) {
+  const row = el('div', m.team ? 'msg team' : 'msg');
+  const av = el('div', 'msg-av');
+  const name = m.team ? 'Chetta Team ✓' : m.name;
+  const initials = m.team ? 'C.' : String(m.name || '?').slice(0, 1).toUpperCase();
+  if (!m.team && /^https:\/\//.test(m.photo || '')) {
+    const img = el('img');
+    img.alt = ''; img.referrerPolicy = 'no-referrer'; img.onerror = () => { av.textContent = initials; }; img.src = m.photo;
+    av.appendChild(img);
+  } else av.textContent = initials;
+  const body = el('div', 'msg-body'), meta = el('div', 'msg-meta');
+  if (m.createdAt) meta.appendChild(el('span', '', m.createdAt.toDate().toLocaleString()));
+  const del = el('button', 'msg-del', 'Delete');
+  del.type = 'button';
+  del.onclick = async () => {
+    if (!confirm('Delete this message?')) return;
+    try { await deleteDoc(doc(db, 'communityMessages', id)); chatError(''); }
+    catch (e) { console.error(e); chatError("Couldn't delete: " + e.message); }
+  };
+  meta.appendChild(del);
+  body.append(el('div', 'msg-name', name), el('div', 'msg-text', m.text), meta);
+  row.append(av, body);
+  return row;
+}
+
+function watchChat() {
+  stopChat();
+  unsubscribe = onSnapshot(
+    query(collection(db, 'communityMessages'), orderBy('createdAt', 'desc'), limit(100)),
+    (snap) => {
+      const feed = $('chat-feed');
+      const atBottom = feed.scrollHeight - feed.scrollTop - feed.clientHeight < 80;
+      const rows = snap.docs.map(d => renderMessage(d.id, d.data({ serverTimestamps: 'estimate' }))).reverse();
+      feed.replaceChildren(...(rows.length ? rows : [el('div', 'empty', 'No messages yet.')]));
+      if (atBottom) feed.scrollTop = feed.scrollHeight;
+    },
+    (e) => { console.error(e); chatError("Couldn't load the chat: " + e.message); }
+  );
+}
+
+function stopChat() {
+  if (unsubscribe) { unsubscribe(); unsubscribe = null; }
+  $('chat-feed').replaceChildren();
+  chatError('');
+}
+
+async function sendTeamMessage() {
+  const user = auth.currentUser, input = $('chat-input'), text = input.value.trim();
+  if (!user || user.email !== ADMIN_EMAIL || !text) return;
+  input.value = '';
+  try {
+    const pending = addDoc(collection(db, 'communityMessages'), { uid: user.uid, name: 'Chetta Team', photo: '', text, createdAt: serverTimestamp(), team: true });
+    $('chat-feed').scrollTop = $('chat-feed').scrollHeight;
+    await pending;
+    chatError('');
+  } catch (e) {
+    console.error(e);
+    if (!input.value) input.value = text;
+    chatError("Message not sent: " + e.message);
+  }
+}
+
+$('chat-form').addEventListener('submit', (e) => { e.preventDefault(); sendTeamMessage(); });
+$('chat-input').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); sendTeamMessage(); }
+});
+
+onAuthStateChanged(auth, (user) => {
+  const ok = !!user && user.email === ADMIN_EMAIL;
+  $('gate').style.display = ok ? 'none' : 'flex';
+  $('app').classList.toggle('open', ok);
+  if (ok) watchChat(); else stopChat();
+  if (user && !ok) { $('gate-err').classList.add('show'); signOut(auth); }
+});
+</script>
+<script src="/snow.js?v=6" defer></script>
+</body>
+</html>
