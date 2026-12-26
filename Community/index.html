@@ -243,13 +243,56 @@ html[data-theme="dark"] .form-in,html[data-theme="dark"] .form-ta{background:var
 }
 @media(max-width:380px){nav #authBtns .btn-ghost{display:none!important}}
 @media(max-width:340px){nav .nav-logo em{display:none}nav .nav-logo{font-size:1.05rem}}
-.tg-btn{display:flex;align-items:center;gap:1rem;padding:1.35rem 1.5rem;border-radius:var(--rxl);background:var(--blue);color:#fff;text-decoration:none;box-shadow:var(--shadowlg);transition:transform .15s,background .15s}
-.tg-btn:hover{background:#1d4ed8;transform:translateY(-2px)}
-.tg-btn svg{width:34px;height:34px;fill:currentColor;flex:none}
-.tg-txt{display:flex;flex-direction:column;gap:.2rem;flex:1}
-.tg-txt strong{font-size:1.1rem}
-.tg-txt small{font-size:.88rem;opacity:.85}
-.tg-arr{font-size:1.3rem}
+/* ===== COMMUNITY CHAT ===== */
+.cm{max-width:1200px;margin:0 auto;padding:1.25rem 1.25rem 1.5rem}
+.cm-top{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;margin-bottom:.9rem;flex-wrap:wrap}
+.cm-eye{font-size:.75rem;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--blue)}
+.cm-top h1{font-size:1.9rem;letter-spacing:-.6px;line-height:1.15}
+.cm-tg{border:1px solid var(--g200);border-radius:100px;padding:.55rem 1.1rem;font-size:.85rem;font-weight:600;color:var(--g600);text-decoration:none;background:#fff}
+.cm-tg:hover{background:var(--g50)}
+.cm-shell{display:grid;grid-template-columns:300px 1fr;border:1px solid var(--g200);border-radius:var(--rxl);overflow:hidden;background:#fff;height:calc(100vh - 190px);height:calc(100dvh - 190px);min-height:460px}
+.cm-side{border-right:1px solid var(--g200);padding:.9rem .7rem}
+.cm-side-title{font-size:.85rem;font-weight:700;padding:.2rem .6rem .8rem;border-bottom:1px solid var(--g200);margin-bottom:.7rem}
+.cm-room{display:flex;align-items:center;gap:.8rem;padding:.75rem;border-radius:14px;background:var(--bluepale)}
+.cm-hash{width:44px;height:44px;border-radius:12px;background:#dbeafe;color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:1.25rem;font-weight:600;flex:none}
+.cm-room strong,.cm-head strong{display:block;font-size:.92rem}
+.cm-room small,.cm-head small{display:block;font-size:.8rem;color:var(--g500)}
+.cm-main{display:flex;flex-direction:column;min-width:0;min-height:0}
+.cm-head{display:flex;align-items:center;gap:.8rem;padding:.75rem 1.1rem;border-bottom:1px solid var(--g200)}
+.cm-feed{flex:1;overflow-y:auto;background:var(--g50);padding:1.1rem}
+.cm-msg{display:flex;align-items:flex-start;gap:.6rem;margin-bottom:1rem}
+.cm-av{width:34px;height:34px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;color:#fff;background:var(--blue);overflow:hidden}
+.cm-av img{width:100%;height:100%;object-fit:cover}
+.cm-body{min-width:0;max-width:min(640px,100%)}
+.cm-name{display:flex;align-items:center;gap:.35rem;font-size:.8rem;font-weight:700;color:var(--g600);margin-bottom:.25rem}
+.cm-check{width:15px;height:15px;border-radius:50%;background:var(--blue);color:#fff;font-size:.6rem;display:inline-flex;align-items:center;justify-content:center}
+.cm-bubble{background:#fff;border:1px solid var(--g200);border-radius:4px 16px 16px 16px;padding:.75rem 1rem;font-size:.92rem;line-height:1.6;overflow-wrap:anywhere}
+.cm-bubble ul{padding-left:1.1rem;margin:.35rem 0}
+.cm-text{white-space:pre-wrap}
+.cm-meta{display:flex;justify-content:flex-end;gap:.6rem;font-size:.72rem;color:var(--g400);margin-top:.2rem}
+.cm-del{background:none;border:none;color:var(--g400);font:inherit;cursor:pointer}
+.cm-del:hover{color:var(--red)}
+.cm-status{text-align:center;font-size:.83rem;color:var(--g500);padding:.5rem}
+.cm-foot{padding:.75rem;border-top:1px solid var(--g200)}
+.cm-form{display:flex;align-items:flex-end;gap:.6rem}
+.cm-form textarea{flex:1;min-width:0;resize:none;height:44px;border:1.5px solid var(--g200);border-radius:14px;padding:.6rem .9rem;font:inherit;font-size:.92rem;outline:none;background:var(--g50);color:inherit}
+.cm-form textarea:focus{border-color:var(--blue)}
+.cm-send{width:44px;height:44px;border-radius:50%;border:none;background:var(--blue);color:#fff;cursor:pointer;flex:none;display:flex;align-items:center;justify-content:center}
+.cm-send:disabled{opacity:.5;cursor:default}
+.cm-send svg{width:20px;height:20px;fill:currentColor}
+.cm-join{width:100%}
+[hidden]{display:none!important}
+html[data-theme="dark"] :is(.cm-shell,.cm-tg,.cm-bubble){background:var(--d-surface);border-color:var(--d-border);color:var(--d-text)}
+html[data-theme="dark"] :is(.cm-side,.cm-side-title,.cm-head,.cm-foot){border-color:var(--d-border)}
+html[data-theme="dark"] .cm-feed{background:var(--d-bg)}
+html[data-theme="dark"] :is(.cm-room,.cm-form textarea){background:var(--d-surface2);border-color:var(--d-border);color:var(--d-text)}
+html[data-theme="dark"] .cm-name{color:var(--d-text-dim)}
+@media(max-width:768px){
+  .cm{padding:.8rem .6rem}
+  .cm-top h1{font-size:1.5rem}
+  .cm-shell{grid-template-columns:1fr;height:calc(100dvh - 180px)}
+  .cm-side{display:none}
+}
 </style>
 <script src="/sidebar.js?v=20261224" defer></script>
 <script src="/langseg.js" defer></script>
@@ -418,25 +461,56 @@ html[data-theme="dark"] .form-in,html[data-theme="dark"] .form-ta{background:var
   </div>
 </div>
 
-<!-- ===== PAGE HEADER ===== -->
-<div class="page-hd">
-  <div class="page-hd-inner">
-    <div class="page-hd-eye" data-i18n="cm_eye">✦ Community</div>
-    <h2 data-i18n="cm_title">Join the <em>Chetta community</em>.</h2>
-    <p data-i18n="cm_sub">Get into university together with students who share your goal.</p>
+<!-- ===== COMMUNITY CHAT ===== -->
+<main class="cm">
+  <div class="cm-top">
+    <div>
+      <div class="cm-eye" data-i18n="cm_eye">Chetta Community</div>
+      <h1 data-i18n="cm_title">Study together.</h1>
+    </div>
+    <a class="cm-tg" href="https://t.me/chettalim" target="_blank" rel="noopener noreferrer" data-i18n="cm_tg">Telegram channel →</a>
   </div>
-</div>
-
-<div class="wrap">
-  <a class="tg-btn" href="https://t.me/chettalim" target="_blank" rel="noopener noreferrer">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.1l-4.8-1.5c-1-.3-1.1-1 .2-1.5L20.5 2.8c.9-.3 1.7.2 1.4 1.5z"/></svg>
-    <span class="tg-txt">
-      <strong data-i18n="cm_btn">This is our community</strong>
-      <small data-i18n="cm_btn_sub">Tips, info, everything about admissions</small>
-    </span>
-    <span class="tg-arr" aria-hidden="true">→</span>
-  </a>
-</div>
+  <div class="cm-shell">
+    <aside class="cm-side">
+      <div class="cm-side-title" data-i18n="cm_chats">Chats</div>
+      <div class="cm-room">
+        <div class="cm-hash">#</div>
+        <div><strong data-i18n="cm_room">Chetta Community</strong><small data-i18n="cm_room_sub">Official group chat</small></div>
+      </div>
+    </aside>
+    <section class="cm-main">
+      <header class="cm-head">
+        <div class="cm-hash">#</div>
+        <div><strong data-i18n="cm_room">Chetta Community</strong><small data-i18n="cm_desc">Admissions, SAT, scholarships and study support.</small></div>
+      </header>
+      <div class="cm-feed" id="cmFeed">
+        <div class="cm-msg">
+          <div class="cm-av">C.</div>
+          <div class="cm-body">
+            <div class="cm-name"><span data-i18n="cm_team">Chetta Team</span><span class="cm-check">✓</span></div>
+            <div class="cm-bubble" data-i18n="cm_welcome"></div>
+          </div>
+        </div>
+        <div class="cm-msg">
+          <div class="cm-av">C.</div>
+          <div class="cm-body">
+            <div class="cm-name"><span data-i18n="cm_team">Chetta Team</span><span class="cm-check">✓</span></div>
+            <div class="cm-bubble" data-i18n="cm_rules"></div>
+          </div>
+        </div>
+        <div id="cmList" aria-live="polite"></div>
+        <div class="cm-status" id="cmStatus" hidden></div>
+      </div>
+      <div class="cm-foot">
+        <button class="btn-blue cm-join" id="cmJoin" onclick="openAuth('register')" data-i18n="cm_join">Sign in or create an account to join the chat</button>
+        <form class="cm-form" id="cmForm" hidden>
+          <textarea id="cmInput" maxlength="1000" rows="1" placeholder="Write a message..." aria-label="Write a message"></textarea>
+          <button class="cm-send" id="cmSend" type="submit" aria-label="Send" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21 23 12 2 3v7l15 2-15 2z"/></svg></button>
+        </form>
+      </div>
+    </section>
+  </div>
+</main>
 
 <!-- ===== FIREBASE AUTH (real wiring — shared with the rest of chetta.xyz) ===== -->
 <script type="module">
@@ -449,11 +523,12 @@ import {
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
   sendPasswordResetEmail,
+  updateProfile,
   signOut,
   onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
 
-import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
+import { getFirestore, doc, getDoc, setDoc, deleteDoc, addDoc, collection, query, orderBy, limit, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyDPkGPVQOS46RcH8sQk2VbMCzFXyQCQZCY",
@@ -501,7 +576,9 @@ window.updatePlanBadge = function () {
 /* GOOGLE LOGIN */
 window.doGoogle = async function () {
   try {
-    await signInWithPopup(auth, provider);
+    const cred = await signInWithPopup(auth, provider);
+    const parts = (cred.user.displayName || "").split(" ");
+    await ensureUserDoc(cred.user, parts[0] || "", parts.slice(1).join(" "));
     if (typeof closeAuth === "function") closeAuth();
   } catch (e) {
     alert(e.message);
@@ -526,7 +603,14 @@ window.doRegister = async function () {
   try {
     const email = document.getElementById("rEmail").value;
     const password = document.getElementById("rPass").value;
-    await createUserWithEmailAndPassword(auth, email, password);
+    const firstName = document.getElementById("rFirst").value.trim();
+    const lastName = document.getElementById("rLast").value.trim();
+    const cred = await createUserWithEmailAndPassword(auth, email, password);
+    const fullName = (firstName + " " + lastName).trim();
+    if (fullName) {
+      try { await updateProfile(cred.user, { displayName: fullName }); } catch (e2) { console.error("updateProfile failed:", e2); }
+    }
+    await ensureUserDoc(cred.user, firstName, lastName);
     if (typeof closeAuth === "function") closeAuth();
   } catch (e) {
     const err = document.getElementById("regErr");
@@ -556,8 +640,139 @@ window.signOut = async function () {
   }
 };
 
+/* ===== COMMUNITY CHAT ===== */
+const ADMIN_EMAIL = "oybekxakimjanov9@gmail.com";
+const COLORS = ["#2563eb","#7c3aed","#db2777","#d97706","#16a34a","#0891b2"];
+const $ = (id) => document.getElementById(id);
+const t = (k) => (window.cmT && window.cmT[k]) || k;
+let unsubscribe = null, messages = [], statusKey = "", sending = false;
+
+async function ensureUserDoc(user, firstName, lastName) {
+  try {
+    const ref = doc(db, "users", user.uid);
+    if ((await getDoc(ref)).exists()) return;
+    await setDoc(ref, { firstName, lastName, email: user.email, plan: "standard", createdAt: new Date().toISOString() });
+  } catch (e) { console.error("Could not create user doc:", e); }
+}
+
+/* Never falls back to the email address: names are visible to other members. */
+async function chatName(user) {
+  let name = user.displayName || "";
+  if (!name) {
+    try {
+      const d = (await getDoc(doc(db, "users", user.uid))).data() || {};
+      name = ((d.firstName || "") + " " + (d.lastName || "")).trim();
+    } catch (e) {}
+  }
+  if (!name || /chetta/i.test(name)) name = t("cm_student");
+  return name.slice(0, 60);
+}
+
+function el(tag, cls, text) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+
+function avatar(m) {
+  const av = el("div", "cm-av");
+  const initials = String(m.name || "?").split(" ").filter(Boolean).map(w => Array.from(w)[0]).join("").slice(0, 2).toUpperCase();
+  const showInitials = () => {
+    av.textContent = initials;
+    av.style.background = COLORS[Array.from(String(m.uid)).reduce((a, c) => a + c.charCodeAt(0), 0) % COLORS.length];
+  };
+  if (/^https:\/\//.test(m.photo || "")) {
+    const img = el("img");
+    img.alt = ""; img.referrerPolicy = "no-referrer"; img.onerror = showInitials; img.src = m.photo;
+    av.appendChild(img);
+  } else showInitials();
+  return av;
+}
+
+function setStatus(key) {
+  statusKey = key;
+  $("cmStatus").hidden = !key;
+  $("cmStatus").textContent = key ? t(key) : "";
+}
+
+function render() {
+  const user = auth.currentUser;
+  const feed = $("cmFeed");
+  const atBottom = feed.scrollHeight - feed.scrollTop - feed.clientHeight < 80;
+  $("cmList").replaceChildren(...messages.map(m => {
+    const row = el("div", "cm-msg"), body = el("div", "cm-body"), meta = el("div", "cm-meta");
+    const bubble = el("div", "cm-bubble");
+    bubble.appendChild(el("div", "cm-text", m.text));
+    if (m.createdAt) meta.appendChild(el("span", "", m.createdAt.toDate().toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })));
+    if (user && (user.uid === m.uid || user.email === ADMIN_EMAIL)) {
+      const del = el("button", "cm-del", t("cm_del"));
+      del.type = "button";
+      del.onclick = async () => {
+        if (!confirm(t("cm_del_q"))) return;
+        try { await deleteDoc(doc(db, "communityMessages", m.id)); } catch (e) { console.error(e); alert(t("cm_del_err")); }
+      };
+      meta.appendChild(del);
+    }
+    body.append(el("div", "cm-name", m.name), bubble, meta);
+    row.append(avatar(m), body);
+    return row;
+  }));
+  if (atBottom) feed.scrollTop = feed.scrollHeight;
+}
+
+function watchChat(user) {
+  if (unsubscribe) { unsubscribe(); unsubscribe = null; }
+  messages = [];
+  $("cmJoin").hidden = !!user;
+  $("cmForm").hidden = !user;
+  render();
+  if (!user) { setStatus(""); return; }
+  setStatus("cm_loading");
+  let first = true;
+  unsubscribe = onSnapshot(
+    query(collection(db, "communityMessages"), orderBy("createdAt", "desc"), limit(100)),
+    (snap) => {
+      messages = snap.docs.map(d => ({ id: d.id, ...d.data({ serverTimestamps: "estimate" }) })).reverse();
+      setStatus("");
+      render();
+      /* keep the welcome message in view on first load when the chat is short */
+      if (first && messages.length > 3) $("cmFeed").scrollTop = $("cmFeed").scrollHeight;
+      first = false;
+    },
+    (e) => { console.error("Chat load failed:", e); setStatus("cm_load_err"); }
+  );
+}
+
+async function sendMessage() {
+  const user = auth.currentUser, input = $("cmInput"), text = input.value.trim();
+  if (!user || !text || sending) return;
+  sending = true; $("cmSend").disabled = true;
+  try {
+    const name = await chatName(user);
+    const pending = addDoc(collection(db, "communityMessages"), { uid: user.uid, name, photo: user.photoURL || "", text, createdAt: serverTimestamp() });
+    input.value = "";
+    $("cmFeed").scrollTop = $("cmFeed").scrollHeight;
+    await pending;
+    setStatus("");
+  } catch (e) {
+    console.error("Send failed:", e);
+    if (!input.value) input.value = text;
+    setStatus("cm_send_err");
+  }
+  sending = false; $("cmSend").disabled = !input.value.trim();
+}
+
+$("cmForm").addEventListener("submit", (e) => { e.preventDefault(); sendMessage(); });
+$("cmInput").addEventListener("input", () => { $("cmSend").disabled = sending || !$("cmInput").value.trim(); });
+$("cmInput").addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); sendMessage(); }
+});
+document.addEventListener("cm-lang", () => { setStatus(statusKey); render(); });
+
 /* USER STATE */
 onAuthStateChanged(auth, (user) => {
+  watchChat(user);
   if (!user) {
     const out = document.getElementById("authBtns");
     const menu = document.getElementById("navUser");
@@ -647,9 +862,9 @@ document.addEventListener('click',e=>{if(!e.target.closest('.nav-dd'))closeAllNa
 <script>
 (function(){
   var D={
-  en:{nav_home:'Home',nav_community:'Community',nav_resources:'Resources',nav_tools:'Tools',nav_pricing:'Pricing',nav_feedback:'Feedback',nav_universities:'Universities',nav_scholarships:'Scholarships',nav_interviews:'Interviews',nav_activities:'Activities',nav_truecost:'True Cost',nav_studentprofiles:'Student Profiles',nav_documents:'Documents',nav_ai:'Profile Analyzer',nav_essays:'Essays',nav_practice:'SAT Prep',nav_extracurriculars:'Extracurriculars',nav_signin:'Sign in',nav_getstarted:'Get started',cm_eye:'✦ Community',cm_title:'Join the <em>Chetta community</em>.',cm_sub:'Get into university together with students who share your goal.',cm_btn:'This is our community',cm_btn_sub:'Tips, info, everything about admissions'},
-  uz:{nav_home:'Bosh sahifa',nav_community:'Hamjamiyat',nav_resources:'Resurslar',nav_tools:'Vositalar',nav_pricing:'Narxlar',nav_feedback:'Fikr-mulohaza',nav_universities:'Universitetlar',nav_scholarships:'Stipendiyalar',nav_interviews:'Intervyular',nav_activities:'Faoliyatlar',nav_truecost:'Haqiqiy xarajat',nav_studentprofiles:'Talaba profillari',nav_documents:'Hujjatlar',nav_ai:'Profil Tahlilchisi',nav_essays:'Esselar',nav_practice:'SAT Tayyorgarlik',nav_extracurriculars:"Qo'shimcha faoliyat",nav_signin:'Kirish',nav_getstarted:'Boshlash',cm_eye:'✦ Hamjamiyat',cm_title:'<em>Chetta hamjamiyatiga</em> qo\'shiling.',cm_sub:'Maqsadi bir xil talabalar bilan birga universitetga kiring.',cm_btn:'Bu bizning hamjamiyatimiz',cm_btn_sub:'Maslahatlar, yangiliklar, qabul haqida hamma narsa'},
-  ru:{nav_home:'Главная',nav_community:'Сообщество',nav_resources:'Ресурсы',nav_tools:'Инструменты',nav_pricing:'Тарифы',nav_feedback:'Обратная связь',nav_universities:'Университеты',nav_scholarships:'Стипендии',nav_interviews:'Интервью',nav_activities:'Активности',nav_truecost:'Реальная стоимость',nav_studentprofiles:'Профили студентов',nav_documents:'Документы',nav_ai:'Анализатор профиля',nav_essays:'Эссе',nav_practice:'Подготовка к SAT',nav_extracurriculars:'Внеучебная деятельность',nav_signin:'Войти',nav_getstarted:'Начать',cm_eye:'✦ Сообщество',cm_title:'Присоединяйтесь к <em>сообществу Chetta</em>.',cm_sub:'Поступайте в университет вместе с теми, у кого та же цель.',cm_btn:'Это наше сообщество',cm_btn_sub:'Советы, новости, всё о поступлении'}
+  en:{nav_home:'Home',nav_community:'Community',nav_resources:'Resources',nav_tools:'Tools',nav_pricing:'Pricing',nav_feedback:'Feedback',nav_universities:'Universities',nav_scholarships:'Scholarships',nav_interviews:'Interviews',nav_activities:'Activities',nav_truecost:'True Cost',nav_studentprofiles:'Student Profiles',nav_documents:'Documents',nav_ai:'Profile Analyzer',nav_essays:'Essays',nav_practice:'SAT Prep',nav_extracurriculars:'Extracurriculars',nav_signin:'Sign in',nav_getstarted:'Get started',"cm_eye": "Chetta Community", "cm_title": "Study together.", "cm_tg": "Telegram channel →", "cm_chats": "Chats", "cm_room": "Chetta Community", "cm_room_sub": "Official group chat", "cm_desc": "Admissions, SAT, scholarships and study support.", "cm_team": "Chetta Team", "cm_welcome": "👋 <b>Welcome to Chetta Community!</b><br>This is the place to ask questions, share tips and prepare for university together.<br><br>🔒 <b>Privacy and policy</b><ul><li>Signed-in members can see your messages, name and profile picture.</li><li>Your email is not shown in the chat.</li><li>Messages are stored on Google Firebase.</li><li>You can delete your own messages. Chetta admins can remove messages that break the rules.</li></ul>By posting, you agree to these terms and the rules below.", "cm_rules": "📌 <b>Community rules</b><ul><li>Be kind and respectful. Everyone is learning.</li><li>No bullying, hate speech or adult content.</li><li>No spam or advertising.</li><li>Never share passwords, phone numbers, addresses or documents.</li><li>No cheating: do not share leaked or live exam questions.</li></ul>Say hello and tell us your dream university! 🎓", "cm_join": "Sign in or create an account to join the chat", "cm_ph": "Write a message...", "cm_loading": "Loading messages...", "cm_load_err": "Could not load messages. Please try again later.", "cm_send_err": "Your message was not sent. Please try again.", "cm_del": "Delete", "cm_del_q": "Delete this message?", "cm_del_err": "Could not delete the message.", "cm_student": "Student"},
+  uz:{nav_home:'Bosh sahifa',nav_community:'Hamjamiyat',nav_resources:'Resurslar',nav_tools:'Vositalar',nav_pricing:'Narxlar',nav_feedback:'Fikr-mulohaza',nav_universities:'Universitetlar',nav_scholarships:'Stipendiyalar',nav_interviews:'Intervyular',nav_activities:'Faoliyatlar',nav_truecost:'Haqiqiy xarajat',nav_studentprofiles:'Talaba profillari',nav_documents:'Hujjatlar',nav_ai:'Profil Tahlilchisi',nav_essays:'Esselar',nav_practice:'SAT Tayyorgarlik',nav_extracurriculars:"Qo'shimcha faoliyat",nav_signin:'Kirish',nav_getstarted:'Boshlash',"cm_eye": "Chetta hamjamiyati", "cm_title": "Birga o'qiymiz.", "cm_tg": "Telegram kanal →", "cm_chats": "Chatlar", "cm_room": "Chetta hamjamiyati", "cm_room_sub": "Rasmiy guruh chati", "cm_desc": "Qabul, SAT, stipendiyalar va o'qishda yordam.", "cm_team": "Chetta jamoasi", "cm_welcome": "👋 <b>Chetta hamjamiyatiga xush kelibsiz!</b><br>Bu yerda savol berish, maslahat ulashish va universitetga birga tayyorlanish mumkin.<br><br>🔒 <b>Maxfiylik va siyosat</b><ul><li>Tizimga kirgan a'zolar xabarlaringiz, ismingiz va profil rasmingizni ko'ra oladi.</li><li>Elektron pochtangiz chatda ko'rsatilmaydi.</li><li>Xabarlar Google Firebase'da saqlanadi.</li><li>O'z xabarlaringizni o'chira olasiz. Chetta administratorlari qoidalarni buzgan xabarlarni o'chirishi mumkin.</li></ul>Xabar yozish orqali siz ushbu shartlar va quyidagi qoidalarga rozilik bildirasiz.", "cm_rules": "📌 <b>Hamjamiyat qoidalari</b><ul><li>Mehribon va hurmatli bo'ling. Hamma o'rganyapti.</li><li>Haqorat, nafrat va kattalar uchun kontent taqiqlanadi.</li><li>Spam va reklama taqiqlanadi.</li><li>Parol, telefon raqami, manzil yoki hujjatlarni ulashmang.</li><li>Aldash yo'q: tarqalib ketgan yoki amaldagi imtihon savollarini ulashmang.</li></ul>Salom yozing va orzuingizdagi universitetni ayting! 🎓", "cm_join": "Chatga qo'shilish uchun kiring yoki hisob yarating", "cm_ph": "Xabar yozing...", "cm_loading": "Xabarlar yuklanmoqda...", "cm_load_err": "Xabarlarni yuklab bo'lmadi. Keyinroq urinib ko'ring.", "cm_send_err": "Xabar yuborilmadi. Qayta urinib ko'ring.", "cm_del": "O'chirish", "cm_del_q": "Bu xabar o'chirilsinmi?", "cm_del_err": "Xabarni o'chirib bo'lmadi.", "cm_student": "Talaba"},
+  ru:{nav_home:'Главная',nav_community:'Сообщество',nav_resources:'Ресурсы',nav_tools:'Инструменты',nav_pricing:'Тарифы',nav_feedback:'Обратная связь',nav_universities:'Университеты',nav_scholarships:'Стипендии',nav_interviews:'Интервью',nav_activities:'Активности',nav_truecost:'Реальная стоимость',nav_studentprofiles:'Профили студентов',nav_documents:'Документы',nav_ai:'Анализатор профиля',nav_essays:'Эссе',nav_practice:'Подготовка к SAT',nav_extracurriculars:'Внеучебная деятельность',nav_signin:'Войти',nav_getstarted:'Начать',"cm_eye": "Сообщество Chetta", "cm_title": "Учимся вместе.", "cm_tg": "Telegram-канал →", "cm_chats": "Чаты", "cm_room": "Сообщество Chetta", "cm_room_sub": "Официальный групповой чат", "cm_desc": "Поступление, SAT, стипендии и помощь в учёбе.", "cm_team": "Команда Chetta", "cm_welcome": "👋 <b>Добро пожаловать в сообщество Chetta!</b><br>Здесь можно задавать вопросы, делиться советами и вместе готовиться к поступлению.<br><br>🔒 <b>Конфиденциальность и правила использования</b><ul><li>Авторизованные участники видят ваши сообщения, имя и фото профиля.</li><li>Ваш email в чате не показывается.</li><li>Сообщения хранятся в Google Firebase.</li><li>Вы можете удалять свои сообщения. Администраторы Chetta могут удалять сообщения, нарушающие правила.</li></ul>Отправляя сообщения, вы соглашаетесь с этими условиями и правилами ниже.", "cm_rules": "📌 <b>Правила сообщества</b><ul><li>Будьте добры и уважайте друг друга. Все мы учимся.</li><li>Без травли, языка вражды и взрослого контента.</li><li>Без спама и рекламы.</li><li>Не публикуйте пароли, номера телефонов, адреса и документы.</li><li>Без читерства: не делитесь утёкшими или действующими экзаменационными вопросами.</li></ul>Поздоровайтесь и расскажите об университете мечты! 🎓", "cm_join": "Войдите или создайте аккаунт, чтобы присоединиться к чату", "cm_ph": "Напишите сообщение...", "cm_loading": "Загрузка сообщений...", "cm_load_err": "Не удалось загрузить сообщения. Попробуйте позже.", "cm_send_err": "Сообщение не отправлено. Попробуйте ещё раз.", "cm_del": "Удалить", "cm_del_q": "Удалить это сообщение?", "cm_del_err": "Не удалось удалить сообщение.", "cm_student": "Ученик"}
   };
   function apply(l){
     var t=D[l]||D.en;
@@ -657,11 +872,13 @@ document.addEventListener('click',e=>{if(!e.target.closest('.nav-dd'))closeAllNa
     document.querySelectorAll('[data-i18n]').forEach(function(el){var k=el.getAttribute('data-i18n');if(t[k]!==undefined)el.innerHTML=t[k];});
     var a=document.querySelector('#authBtns a');if(a)a.textContent=t.nav_signin;
     var b=document.querySelector('#authBtns button');if(b)b.textContent=t.nav_getstarted;
+    var i=document.getElementById('cmInput');if(i){i.placeholder=t.cm_ph;i.setAttribute('aria-label',t.cm_ph);}
+    window.cmT=t;document.dispatchEvent(new Event('cm-lang'));
   }
   var base=window.setLang;
   window.setLang=function(l){base(l);apply(l);try{localStorage.setItem('cl',l);}catch(e){}};
   var saved;try{saved=localStorage.getItem('cl');}catch(e){}
-  if(D[saved])window.setLang(saved);
+  if(D[saved])window.setLang(saved);else apply('en');
 })();
 </script>
 <script src="/snow.js?v=6" defer></script>
